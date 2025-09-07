@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
@@ -9,8 +10,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import PrimaryNavigation from "@/components/core/navigation/primary-navigation/PrimaryNavigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 export default function Home() {
+  const router = useRouter();
+  const userType = useSearchParams().get("userType");
+
+  const type = useMemo(
+    () => (userType === "talent" ? "Talent" : "Employer"),
+    [userType]
+  );
+
   const [passwordVisible, setPasswordVisible] = useState<boolean>(false);
 
   return (
@@ -42,7 +52,7 @@ export default function Home() {
           </div>
 
           <div className="grid w-full max-w-lg items-center gap-3 p-4">
-            <h1>Employer Login</h1>
+            <h1>{type} Login</h1>
 
             <div>
               <Label className="text-sm" htmlFor="email">
@@ -118,15 +128,20 @@ export default function Home() {
               </Button>
             </div>
 
-            <Button variant="outline" className="gap-1 h-14 rounded-full">
+            <Button
+              onClick={() =>
+                router.push(
+                  `/?userType=${type === "Talent" ? "employer" : "talent"}`
+                )
+              }
+              variant="outline"
+              className="gap-1 h-14 rounded-full"
+            >
               <span className="text-lg">Take me to</span>
-              <b className="text-lg">Talent Sign In</b>
+              <b className="text-lg">{type} Sign In</b>
             </Button>
           </div>
         </div>
-      </div>
-      <div className="container mx-auto">
-        <p className="text-slate-500">Page Still Under Consturction</p>
       </div>
     </div>
   );
