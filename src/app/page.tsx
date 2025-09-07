@@ -43,7 +43,7 @@ export default function Home() {
         <div className="flex container mx-auto gap-8">
           <div>
             <Image
-              src="/images/employer-login.png"
+              src={`/images/${type.toLowerCase()}-login.png`}
               alt="Employer Login"
               width={500}
               height={770}
@@ -85,7 +85,7 @@ export default function Home() {
               Forgot Password
             </Link>
 
-            <Button>Sign In</Button>
+            <Button className="h-14 rounded-full text-lg">Sign In</Button>
 
             <p>
               Don't have an account?{" "}
