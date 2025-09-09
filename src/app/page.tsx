@@ -11,6 +11,9 @@ import Link from "next/link";
 import { useState } from "react";
 import PrimaryNavigation from "@/components/core/navigation/primary-navigation/PrimaryNavigation";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "@/lib/firebase";
 
 export default function Home() {
   const router = useRouter();
@@ -21,7 +24,19 @@ export default function Home() {
     [userType]
   );
 
+  const { register, handleSubmit } = useForm();
+
   const [passwordVisible, setPasswordVisible] = useState<boolean>(false);
+
+  const onSubmit = (data: any) => {
+    signInWithEmailAndPassword(auth, data.email, data.password)
+      .then(() => {
+        router.push("/dashboard");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
 
   return (
     <div className="py-8 flex flex-col justify-between h-screen relative overflow-hidden">
@@ -58,7 +73,10 @@ export default function Home() {
               <Label className="text-sm" htmlFor="email">
                 Email
               </Label>
-              <Input className="text-lg h-14 rounded-full px-6" />
+              <Input
+                {...register("email")}
+                className="text-lg h-14 rounded-full px-6"
+              />
             </div>
 
             <div>
@@ -69,6 +87,7 @@ export default function Home() {
                 <Input
                   type={passwordVisible ? "text" : "password"}
                   className="text-lg h-14 rounded-full px-6"
+                  {...register("password")}
                 />
                 <Button
                   size="icon"
@@ -85,7 +104,12 @@ export default function Home() {
               Forgot Password
             </Link>
 
-            <Button className="h-14 rounded-full text-lg">Sign In</Button>
+            <Button
+              className="h-14 rounded-full text-lg"
+              onClick={handleSubmit(onSubmit)}
+            >
+              Sign In
+            </Button>
 
             <p>
               Don't have an account?{" "}
