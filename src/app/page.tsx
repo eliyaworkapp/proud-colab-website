@@ -39,7 +39,7 @@ export default function Home() {
   };
 
   return (
-    <div className="py-8 flex flex-col justify-between h-screen relative overflow-hidden">
+    <div className="py-8 flex flex-col justify-between min-h-screen relative overflow-hidden">
       {/* balls */}
       <div className="opacity-20 -z-10 absolute w-[1100px] h-[1100px] -right-2/5 -top-3/5 rounded-full bg-[radial-gradient(circle,#F129D2,transparent)] blur-[160px]"></div>
       <div className="opacity-20 -z-10 absolute w-[1100px] h-[1100px] -left-1/5 -bottom-3/5 rounded-full bg-[radial-gradient(circle,#F129D2,transparent)] blur-[160px]"></div>
