@@ -33,13 +33,13 @@ export default function DashboardPage() {
               Welcome back, <span className="font-semibold text-pink-600">{currentUser?.displayName || currentUser?.email}</span>!
             </p>
             <p className="text-gray-500">
-              We're working hard to bring you an amazing dashboard experience.
+              We&apos;re working hard to bring you an amazing dashboard experience.
             </p>
           </div>
 
           {/* Features Preview */}
           <div className="bg-white rounded-2xl shadow-lg p-8 mb-8">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-6">What's Coming</h2>
+            <h2 className="text-2xl font-semibold text-gray-900 mb-6">What&apos;s Coming</h2>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="flex items-start space-x-3">
                 <div className="w-8 h-8 bg-pink-100 rounded-lg flex items-center justify-center flex-shrink-0">
@@ -115,7 +115,7 @@ export default function DashboardPage() {
 
           {/* Footer */}
           <div className="mt-12 text-sm text-gray-400">
-            <p>We'll notify you as soon as the dashboard is ready!</p>
+            <p>We&apos;ll notify you as soon as the dashboard is ready!</p>
           </div>
         </div>
       </div>

@@ -1,10 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: 'standalone', // This optimizes the build for production
-  experimental: {
-    outputFileTracingRoot: undefined,
-  },
+  output: "standalone", // This optimizes the build for production
   // Ensure the app works behind a reverse proxy
   trailingSlash: false,
   // Optimize for production

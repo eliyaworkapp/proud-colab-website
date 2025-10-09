@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
@@ -15,7 +15,7 @@ import { useForm } from "react-hook-form";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 
-export default function Home() {
+function LoginForm() {
   const router = useRouter();
   const userType = useSearchParams().get("userType");
 
@@ -24,11 +24,11 @@ export default function Home() {
     [userType]
   );
 
-  const { register, handleSubmit } = useForm();
+  const { register, handleSubmit } = useForm<{ email: string; password: string }>();
 
   const [passwordVisible, setPasswordVisible] = useState<boolean>(false);
 
-  const onSubmit = (data: any) => {
+  const onSubmit = (data: { email: string; password: string }) => {
     signInWithEmailAndPassword(auth, data.email, data.password)
       .then(() => {
         router.push("/dashboard");
@@ -112,7 +112,7 @@ export default function Home() {
             </Button>
 
             <p>
-              Don't have an account?{" "}
+              Don&apos;t have an account?{" "}
               <Link href="/register" className="font-bold">
                 Register Now
               </Link>
@@ -168,5 +168,37 @@ export default function Home() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={
+      <div className="py-8 flex flex-col justify-between min-h-screen relative overflow-hidden">
+        <div className="flex flex-col gap-8">
+          <div className="flex container mx-auto justify-between">
+            <Image
+              src="/branding/logo.svg"
+              alt="Proud Logo"
+              width={164}
+              height={60}
+            />
+            <PrimaryNavigation />
+          </div>
+          <div className="flex container mx-auto gap-8">
+            <div className="grid w-full max-w-lg items-center gap-3 p-4">
+              <div className="animate-pulse">
+                <div className="h-8 bg-gray-200 rounded mb-4"></div>
+                <div className="h-14 bg-gray-200 rounded-full mb-4"></div>
+                <div className="h-14 bg-gray-200 rounded-full mb-4"></div>
+                <div className="h-14 bg-gray-200 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }>
+      <LoginForm />
+    </Suspense>
   );
 }
