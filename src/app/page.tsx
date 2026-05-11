@@ -2,20 +2,11 @@
 
 import { useMemo, Suspense } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
-import { Label } from "@radix-ui/react-label";
-import { Icon } from "@iconify/react";
 import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
 import PrimaryNavigation from "@/components/core/navigation/primary-navigation/PrimaryNavigation";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "@/lib/firebase";
 
-function LoginForm() {
+function LandingContent() {
   const router = useRouter();
   const userType = useSearchParams().get("userType");
 
@@ -23,20 +14,6 @@ function LoginForm() {
     () => (userType === "talent" ? "Talent" : "Employer"),
     [userType]
   );
-
-  const { register, handleSubmit } = useForm<{ email: string; password: string }>();
-
-  const [passwordVisible, setPasswordVisible] = useState<boolean>(false);
-
-  const onSubmit = (data: { email: string; password: string }) => {
-    signInWithEmailAndPassword(auth, data.email, data.password)
-      .then(() => {
-        router.push("/dashboard");
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-  };
 
   return (
     <div className="py-8 flex flex-col justify-between min-h-screen relative overflow-hidden">
@@ -66,91 +43,18 @@ function LoginForm() {
             />
           </div>
 
-          <div className="grid w-full max-w-lg items-center gap-3 p-4">
-            <h1>{type} Login</h1>
-
-            <div>
-              <Label className="text-sm" htmlFor="email">
-                Email
-              </Label>
-              <Input
-                {...register("email")}
-                className="text-lg h-14 rounded-full px-6"
-              />
-            </div>
-
-            <div>
-              <Label className="text-sm" htmlFor="password">
-                Password
-              </Label>
-              <div className="relative">
-                <Input
-                  type={passwordVisible ? "text" : "password"}
-                  className="text-lg h-14 rounded-full px-6"
-                  {...register("password")}
-                />
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  className="absolute right-0 top-1/2 -translate-y-1/2"
-                  onClick={() => setPasswordVisible(!passwordVisible)}
-                >
-                  <Icon icon="iconamoon:eye" />
-                </Button>
-              </div>
-            </div>
-
-            <Link href="/" className="underline">
-              Forgot Password
-            </Link>
-
+          <div className="grid w-full max-w-lg items-center gap-4 p-4">
+            <h1>{type} Portal</h1>
+            <p className="text-muted-foreground">
+              Proud Colab helps inclusive teams connect, collaborate, and grow.
+              Explore the dashboard preview to see what&apos;s coming next.
+            </p>
             <Button
               className="h-14 rounded-full text-lg"
-              onClick={handleSubmit(onSubmit)}
+              onClick={() => router.push("/dashboard")}
             >
-              Sign In
+              Open Dashboard Preview
             </Button>
-
-            <p>
-              Don&apos;t have an account?{" "}
-              <Link href="/register" className="font-bold">
-                Register Now
-              </Link>
-            </p>
-
-            <Separator className="my-4" />
-
-            <div className="grid grid-cols-3 items-center gap-4">
-              <Button variant="outline" className="h-14 rounded-full">
-                <Image
-                  src="/social/google.svg"
-                  alt="Google"
-                  width={20}
-                  height={20}
-                />
-                Google
-              </Button>
-
-              <Button variant="outline" className="h-14 rounded-full">
-                <Image
-                  src="/social/facebook.svg"
-                  alt="Facebook"
-                  width={20}
-                  height={20}
-                />
-                Facebook
-              </Button>
-
-              <Button variant="outline" className="h-14 rounded-full">
-                <Image
-                  src="/social/linkedin.svg"
-                  alt="LinkedIn"
-                  width={20}
-                  height={20}
-                />
-                LinkedIn
-              </Button>
-            </div>
 
             <Button
               onClick={() =>
@@ -161,8 +65,8 @@ function LoginForm() {
               variant="outline"
               className="gap-1 h-14 rounded-full"
             >
-              <span className="text-lg">Take me to</span>
-              <b className="text-lg">{type} Sign In</b>
+              <span className="text-lg">Switch to</span>
+              <b className="text-lg">{type === "Talent" ? "Employer" : "Talent"} Portal</b>
             </Button>
           </div>
         </div>
@@ -198,7 +102,7 @@ export default function Home() {
         </div>
       </div>
     }>
-      <LoginForm />
+      <LandingContent />
     </Suspense>
   );
 }

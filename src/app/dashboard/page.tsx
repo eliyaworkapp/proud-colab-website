@@ -1,41 +1,28 @@
 'use client';
 
 import React from 'react';
-import { useAuth } from '@/contexts/AuthContext';
-import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@iconify/react';
 
 export default function DashboardPage() {
-  const { currentUser, logout } = useAuth();
-
-  const handleLogout = async () => {
-    try {
-      await logout();
-    } catch (error) {
-      console.error('Logout error:', error);
-    }
-  };
-
   return (
-    <ProtectedRoute>
-      <div className="min-h-screen bg-gradient-to-br from-pink-50 to-purple-50 flex items-center justify-center p-4">
-        <div className="max-w-2xl mx-auto text-center">
-          {/* Header */}
-          <div className="mb-8">
-            <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full flex items-center justify-center">
-              <Icon icon="lucide:construction" className="text-3xl text-white" />
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Coming Soon
-            </h1>
-            <p className="text-xl text-gray-600 mb-2">
-              Welcome back, <span className="font-semibold text-pink-600">{currentUser?.displayName || currentUser?.email}</span>!
-            </p>
-            <p className="text-gray-500">
-              We&apos;re working hard to bring you an amazing dashboard experience.
-            </p>
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 to-purple-50 flex items-center justify-center p-4">
+      <div className="max-w-2xl mx-auto text-center">
+        {/* Header */}
+        <div className="mb-8">
+          <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full flex items-center justify-center">
+            <Icon icon="lucide:construction" className="text-3xl text-white" />
           </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            Coming Soon
+          </h1>
+          <p className="text-xl text-gray-600 mb-2">
+            Welcome to your dashboard preview!
+          </p>
+          <p className="text-gray-500">
+            We&apos;re working hard to bring you an amazing dashboard experience.
+          </p>
+        </div>
 
           {/* Features Preview */}
           <div className="bg-white rounded-2xl shadow-lg p-8 mb-8">
@@ -94,31 +81,22 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Actions */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              onClick={handleLogout}
-              variant="outline"
-              className="px-8 py-3"
-            >
-              <Icon icon="lucide:log-out" className="mr-2" />
-              Sign Out
-            </Button>
-            <Button 
-              onClick={() => window.location.href = '/'}
-              className="px-8 py-3 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700"
-            >
-              <Icon icon="lucide:home" className="mr-2" />
-              Back to Home
-            </Button>
-          </div>
+        {/* Actions */}
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button
+            onClick={() => window.location.href = '/'}
+            className="px-8 py-3 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700"
+          >
+            <Icon icon="lucide:home" className="mr-2" />
+            Back to Home
+          </Button>
+        </div>
 
-          {/* Footer */}
-          <div className="mt-12 text-sm text-gray-400">
-            <p>We&apos;ll notify you as soon as the dashboard is ready!</p>
-          </div>
+        {/* Footer */}
+        <div className="mt-12 text-sm text-gray-400">
+          <p>We&apos;ll notify you as soon as the dashboard is ready!</p>
         </div>
       </div>
-    </ProtectedRoute>
+    </div>
   );
 }
