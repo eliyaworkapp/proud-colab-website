@@ -4,6 +4,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-proud-yellow: #ffb510;
+  --color-proud-dark-blue: #213c50;
+  --color-proud-light-blue: #edfcfb;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
@@ -118,8 +121,5 @@
   }
   body {
     @apply bg-background text-foreground;
-  }
-  h1 {
-    @apply font-extrabold text-5xl leading-12 tracking-tight;
   }
 }
