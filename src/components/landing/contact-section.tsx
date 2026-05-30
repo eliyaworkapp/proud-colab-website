@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { FormConsentNote } from "@/components/forms/form-consent-note";
 import { cn } from "@/lib/utils";
 
 const inputClass =
@@ -12,10 +13,44 @@ const labelClass = "mb-1.5 text-sm font-semibold text-proud-dark-blue";
 
 export function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSubmitted(true);
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    try {
+      const response = await fetch("/api/mailchimp/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          formType: "contact",
+          name: data.get("name"),
+          email: data.get("email"),
+          message: data.get("message"),
+        }),
+      });
+
+      if (!response.ok) {
+        setSubmitError(
+          "We couldn't send your message. Please try again in a moment."
+        );
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSubmitError(
+        "We couldn't send your message. Please try again in a moment."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -86,14 +121,21 @@ export function ContactSection() {
               </div>
             </div>
 
+            {submitError ? (
+              <p className="mt-4 text-sm text-destructive">{submitError}</p>
+            ) : null}
+
             <Button
               type="submit"
               variant="proud"
               size="cta"
+              disabled={isSubmitting}
               className="mt-6 h-auto min-h-11 w-full whitespace-normal py-3 sm:w-auto"
             >
-              Send message
+              {isSubmitting ? "Sending…" : "Send message"}
             </Button>
+
+            <FormConsentNote className="mt-3 text-xs text-proud-dark-blue/60" />
           </form>
         )}
       </div>

@@ -10,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { FormConsentNote } from "@/components/forms/form-consent-note";
 import { cn } from "@/lib/utils";
 import {
   societySizeOptions,
@@ -91,12 +92,14 @@ export function WaitlistForm({
   className?: string;
 }) {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [reason, setReason] = useState("");
   const [country, setCountry] = useState("");
   const [societySize, setSocietySize] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     const errors: Record<string, string> = {};
@@ -113,7 +116,53 @@ export function WaitlistForm({
     }
 
     setFieldErrors({});
-    setSubmitted(true);
+    setSubmitError(null);
+    setIsSubmitting(true);
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    const body =
+      variant === "talent"
+        ? {
+            formType: "talent" as const,
+            firstName: data.get("firstName"),
+            email: data.get("email"),
+            reason: data.get("reason") ?? reason,
+            country: data.get("country") ?? country,
+          }
+        : {
+            formType: "society" as const,
+            firstName: data.get("firstName"),
+            email: data.get("email"),
+            organisation: data.get("organisation"),
+            role: data.get("role"),
+            societySize: data.get("societySize") ?? societySize,
+            challenge: data.get("challenge"),
+          };
+
+    try {
+      const response = await fetch("/api/mailchimp/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+
+      if (!response.ok) {
+        setSubmitError(
+          "We couldn't add you to the waitlist. Please try again in a moment."
+        );
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSubmitError(
+        "We couldn't add you to the waitlist. Please try again in a moment."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   if (submitted) {
@@ -279,14 +328,25 @@ export function WaitlistForm({
         )}
       </div>
 
+      {submitError ? (
+        <p className="mt-4 text-sm text-destructive">{submitError}</p>
+      ) : null}
+
       <Button
         type="submit"
         variant="proud"
         size="cta"
+        disabled={isSubmitting}
         className="mt-6 h-auto min-h-11 w-full whitespace-normal py-3 sm:w-auto"
       >
-        {variant === "talent" ? "Join the waitlist" : "Reserve our place"}
+        {isSubmitting
+          ? "Submitting…"
+          : variant === "talent"
+            ? "Join the waitlist"
+            : "Reserve our place"}
       </Button>
+
+      <FormConsentNote className="mt-3 text-xs text-proud-navy/60" />
     </form>
   );
 }
