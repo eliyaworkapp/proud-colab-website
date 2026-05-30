@@ -2,24 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Menu } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { MobileNavSheet } from "@/components/landing/mobile-nav-sheet";
 
 const navLinks = [
+  { href: "/education", label: "Education Center" },
   { href: "#proud-leadership-coaching", label: "Proud Leadership Coaching" },
   { href: "#job-dating", label: "Job Dating" },
   { href: "#for-enterprises", label: "For Enterprises" },
@@ -28,9 +20,9 @@ const navLinks = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-proud-dark-blue/10 bg-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link href="/" className="shrink-0">
+    <header className="sticky top-0 z-50 border-b border-proud-dark-blue/10 bg-white/95 backdrop-blur-sm supports-[backdrop-filter]:bg-white/90">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
+        <Link href="/" className="min-w-0 shrink-0">
           <Image
             src="/img/logo.png"
             alt="Proud Co Lab"
@@ -58,38 +50,11 @@ export function SiteHeader() {
           </NavigationMenuList>
         </NavigationMenu>
 
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="text-proud-dark-blue xl:hidden"
-            >
-              <Menu className="size-6" />
-              <span className="sr-only">Open menu</span>
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="right" className="w-full sm:max-w-sm">
-            <SheetHeader>
-              <SheetTitle className="text-left text-proud-dark-blue">
-                Menu
-              </SheetTitle>
-            </SheetHeader>
-            <nav aria-label="Mobile" className="mt-6 flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <SheetClose asChild key={link.href}>
-                  <Button
-                    variant="ghost"
-                    className="h-auto justify-start px-0 py-3 text-sm font-semibold uppercase tracking-wide text-proud-dark-blue hover:bg-transparent hover:text-proud-dark-blue/70"
-                    asChild
-                  >
-                    <Link href={link.href}>{link.label}</Link>
-                  </Button>
-                </SheetClose>
-              ))}
-            </nav>
-          </SheetContent>
-        </Sheet>
+        <MobileNavSheet
+          links={navLinks}
+          menuBreakpoint="xl"
+          className="text-proud-dark-blue hover:bg-proud-dark-blue/5"
+        />
       </div>
     </header>
   );
