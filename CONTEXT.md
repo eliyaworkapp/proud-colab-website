@@ -1,0 +1,52 @@
+# Proud Co Lab Website
+
+Public marketing site for Proud Co Lab and the Human Intelligence Amplifier education offering. Captures interest from visitors through on-site forms.
+
+## Language
+
+### Form submissions
+
+**Form submission**:
+A visitor completing one of the site's lead-capture forms (Contact, Talent waitlist, or Society waitlist).
+_Avoid_: Signup, lead (unless speaking about marketing ops generally)
+
+**Contact inquiry**:
+A submission from the landing-page Contact form (name, email, message). Stored in Mailchimp like other submissions, distinguished by audience tagging.
+_Avoid_: Support ticket, help request
+
+**Talent waitlist signup**:
+A submission from the education Talent waitlist form (individual seeking the HI Amplifier programme).
+_Avoid_: Talent application, enrollment
+
+**Society waitlist signup**:
+A submission from the education Societies waitlist form (organisation reserving a cohort place).
+_Avoid_: Society application, B2B lead
+
+### Mailchimp
+
+**Audience**:
+The single Mailchimp audience that holds every website form submission.
+_Avoid_: List (Mailchimp UI may say "Audience" or legacy "list" — treat them as the same container here)
+
+**Submission tag**:
+A Mailchimp tag on a subscriber that records which form they used: contact inquiry, talent waitlist, or society waitlist. A person may carry more than one tag over time.
+_Avoid_: Segment (segments are built from tags and fields; tags are the source of truth we set on submit)
+
+Canonical tag values: `contact-inquiry`, `talent-waitlist`, `society-waitlist`.
+
+**Subscriber merge field**:
+Audience column storing an answer from a form (name, message, country, etc.). Only fields relevant to that submission are set; others stay empty.
+_Avoid_: Custom field (Mailchimp UI wording), property
+
+Canonical merge tags: `FNAME`, `LNAME`, `MESSAGE`, `REASON`, `COUNTRY`, `ORGNAME`, `ROLE`, `SOCSIZE`, `CHALLENGE`.
+
+**Contact name**:
+Split on the first space into `FNAME` and `LNAME`; a single-word name uses `FNAME` only.
+
+**Subscription status**:
+On submit, the subscriber is added as **Subscribed** (single opt-in). No Mailchimp confirmation email before they count as subscribed.
+_Avoid_: Pending (that is double opt-in)
+
+## Flagged ambiguities
+
+(none yet)

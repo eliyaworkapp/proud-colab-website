@@ -37,8 +37,8 @@ const features = [
 export function WhyProudSection() {
   return (
     <section id="why-proud" className="bg-proud-light-blue">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <h2 className="mb-12 text-center text-3xl font-extrabold uppercase tracking-tight text-proud-dark-blue sm:text-4xl lg:mb-16">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+        <h2 className="mb-8 text-balance text-center text-2xl font-extrabold uppercase tracking-tight text-proud-dark-blue sm:mb-12 sm:text-3xl md:text-4xl lg:mb-16">
           Why Proud?
         </h2>
 

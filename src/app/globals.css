@@ -7,6 +7,10 @@
   --color-proud-yellow: #ffb510;
   --color-proud-dark-blue: #213c50;
   --color-proud-light-blue: #edfcfb;
+  --color-proud-navy: #1b2e45;
+  --color-proud-gold: #f5a623;
+  --color-proud-sage: #3d6b52;
+  --color-proud-cream: #f9f5ee;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
