@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { heroContent } from "@/content/landing";
 
 export function HeroSection() {
   return (
@@ -9,7 +10,7 @@ export function HeroSection() {
         <div className="w-full lg:w-1/2">
           <Image
             src="/img/banner.png"
-            alt="Inclusive workplace illustration with diverse team members"
+            alt="Diverse team members showing up authentically at work"
             width={640}
             height={520}
             priority
@@ -18,12 +19,26 @@ export function HeroSection() {
         </div>
 
         <div className="flex w-full flex-col items-start gap-6 text-proud-dark-blue lg:w-1/2">
-          <h1 className="text-balance text-2xl font-extrabold uppercase leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
-            Transform Your Workplace Culture
+          <h1 className="text-balance text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
+            {heroContent.headline.split("rise up").map((part, index, parts) =>
+              index < parts.length - 1 ? (
+                <span key={index}>
+                  {part}
+                  <em className="not-italic text-proud-sage">rise up</em>
+                </span>
+              ) : (
+                <span key={index}>{part}</span>
+              )
+            )}
           </h1>
+          <p className="max-w-lg text-sm italic leading-relaxed text-proud-dark-blue/80 sm:text-base">
+            {heroContent.subheading}
+            <span className="mt-1 block not-italic text-xs text-proud-dark-blue/60">
+              — {heroContent.subheadingSource}
+            </span>
+          </p>
           <p className="max-w-lg text-sm leading-relaxed sm:text-base md:text-lg">
-            HRIS with AI-powered matching, privacy first hiring, and Proud
-            Leadership Coaching
+            {heroContent.body}
           </p>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
             <Button
@@ -32,7 +47,9 @@ export function HeroSection() {
               className="h-auto min-h-11 w-full py-3 sm:w-auto"
               asChild
             >
-              <Link href="/education">Education Center</Link>
+              <Link href={heroContent.primaryCta.href}>
+                {heroContent.primaryCta.label}
+              </Link>
             </Button>
             <Button
               variant="outline"
@@ -40,7 +57,9 @@ export function HeroSection() {
               className="h-auto min-h-11 w-full rounded-full border-proud-dark-blue py-3 text-proud-dark-blue sm:w-auto"
               asChild
             >
-              <Link href="#why-proud">Find Out More</Link>
+              <Link href={heroContent.secondaryCta.href}>
+                {heroContent.secondaryCta.label}
+              </Link>
             </Button>
           </div>
         </div>

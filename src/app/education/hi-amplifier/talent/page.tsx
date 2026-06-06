@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { talentContent } from "@/content/education";
 import {
+  AnnouncementBanner,
   EducationHero,
   EducationSection,
   ProcessStep,
@@ -13,9 +14,9 @@ import {
 import { WaitlistForm } from "@/components/education/waitlist-form";
 
 export const metadata: Metadata = {
-  title: "Proud Talent Coaching | Proud Education Center",
+  title: "Proud Rise | Proud Co.Lab",
   description:
-    "1:1 Human Intelligence Coaching for people at the crossroads — find direction and build the freedom to move in it.",
+    "A 6 week Human Intelligence coaching programme for Talent at the crossroads — discover who you are and build the freedom to live it.",
 };
 
 const ctaButtonClass =
@@ -31,6 +32,12 @@ export default function TalentPage() {
           eyebrow={hero.eyebrow}
           headline={hero.headline}
           subheadline={hero.subheadline}
+          image={{
+            src: hero.image,
+            alt: "Individual at a crossroads seeking direction",
+            width: 640,
+            height: 520,
+          }}
         >
           {hero.body.map((paragraph) => (
             <p key={paragraph.slice(0, 40)}>{paragraph}</p>
@@ -68,31 +75,23 @@ export default function TalentPage() {
         </div>
       </EducationSection>
 
-      <EducationSection tone="gold" padding="compact">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-balance text-xl font-extrabold uppercase leading-tight text-proud-navy sm:text-2xl md:text-3xl">
-            {announcement.headline}
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-proud-navy/90 sm:text-base">
-            {announcement.body}
-          </p>
-          <div className="mx-auto mt-6 flex w-full max-w-md flex-col items-stretch gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4">
-            <Button variant="proud" size="cta" className={ctaButtonClass} asChild>
-              <Link href="#waitlist">{announcement.primaryCta}</Link>
-            </Button>
-            <Link
-              href="#process"
-              className="inline-flex min-h-11 items-center justify-center px-2 text-center text-xs font-semibold uppercase tracking-wide text-proud-navy underline-offset-4 hover:underline sm:text-sm"
-            >
-              {announcement.secondaryCta}
-            </Link>
-          </div>
-        </div>
-      </EducationSection>
+      <AnnouncementBanner
+        cta={announcement.primaryCta}
+        ctaHref="#waitlist"
+        tone="navy"
+      >
+        <p className="text-balance text-lg font-extrabold uppercase leading-tight sm:text-xl md:text-2xl">
+          {announcement.headline}
+        </p>
+        <p className="mt-3 text-sm font-normal normal-case leading-relaxed sm:text-base">
+          {announcement.body}
+        </p>
+      </AnnouncementBanner>
 
-      <EducationSection tone="light" id="testimonials">
-        <p className="text-sm italic text-proud-navy/70 sm:text-base">
-          Testimonials coming soon — add after pilot cohort.
+      <EducationSection tone="mint" id="testimonials">
+        <SectionLabel>What Talent say</SectionLabel>
+        <p className="mt-4 text-sm italic text-proud-navy/70 sm:text-base">
+          Testimonials coming soon — add after pilot cohort is complete.
         </p>
       </EducationSection>
 

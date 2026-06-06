@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { hubContent } from "@/content/education";
+import { educationImages, hubContent } from "@/content/education";
 import {
   AnnouncementBanner,
   DimensionCard,
@@ -11,13 +11,14 @@ import {
   PullQuote,
   SectionHeadline,
   SectionLabel,
+  SplitSection,
 } from "@/components/education/education-ui";
 import { WaitlistForm } from "@/components/education/waitlist-form";
 
 export const metadata: Metadata = {
-  title: "Proud Education Center | Proud Co.Lab",
+  title: "Proud Growth Center | Proud Co.Lab",
   description:
-    "The Human Intelligence Amplifier — coaching for individuals and organisations ready to align with their highest potential.",
+    "The Human Intelligence Amplifier — Proud Rise and Proud Leadership Coaching for Talent and Societies ready to align with their highest potential.",
 };
 
 export default function EducationHubPage() {
@@ -30,7 +31,12 @@ export default function EducationHubPage() {
         <EducationHero
           eyebrow={hero.eyebrow}
           headline={hero.headline}
-          subheadline={hero.subheadline}
+          image={{
+            src: educationImages.hero,
+            alt: "Person working at a desk with laptop and coffee",
+            width: 640,
+            height: 520,
+          }}
         >
           {hero.body.map((paragraph) => (
             <p key={paragraph.slice(0, 40)}>{paragraph}</p>
@@ -39,28 +45,33 @@ export default function EducationHubPage() {
       </EducationSection>
 
       <EducationSection tone="light">
-        <div className="mx-auto max-w-4xl">
+        <SplitSection
+          image={{
+            src: educationImages.frameworkPuzzle,
+            alt: "Four interlocking puzzle pieces representing the Human Intelligence framework",
+            width: 480,
+            height: 400,
+          }}
+        >
           <SectionLabel>{framework.label}</SectionLabel>
           <SectionHeadline>{framework.headline}</SectionHeadline>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-proud-navy/90 sm:mt-6 sm:text-base">
             {framework.intro}
           </p>
-          <p className="mt-4 text-sm font-semibold text-proud-navy sm:text-base">
-            We work across four dimensions:
-          </p>
-        </div>
+        </SplitSection>
         <div className="mx-auto mt-8 grid max-w-5xl gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6">
-          {framework.dimensions.map((dimension) => (
+          {framework.dimensions.map((dimension, index) => (
             <DimensionCard
               key={dimension.title}
               title={dimension.title}
               description={dimension.description}
+              iconSrc={educationImages.dimensionIcons[index]}
             />
           ))}
         </div>
       </EducationSection>
 
-      <EducationSection tone="cream">
+      <EducationSection tone="light-yellow">
         <div className="mx-auto max-w-3xl text-center">
           <SectionLabel>{paths.label}</SectionLabel>
           <SectionHeadline className="mx-auto">{paths.headline}</SectionHeadline>
@@ -70,7 +81,15 @@ export default function EducationHubPage() {
         </div>
         <div className="mx-auto mt-8 grid max-w-5xl gap-6 sm:mt-12 md:grid-cols-2 md:gap-8">
           {paths.cards.map((card) => (
-            <PathCard key={card.eyebrow} {...card} />
+            <PathCard
+              key={card.eyebrow}
+              eyebrow={card.eyebrow}
+              headline={card.headline}
+              body={card.body}
+              cta={card.cta}
+              href={card.href}
+              imageSrc={educationImages[card.imageKey]}
+            />
           ))}
         </div>
       </EducationSection>
@@ -84,10 +103,12 @@ export default function EducationHubPage() {
           quote={founderQuote.quote}
           attribution={founderQuote.attribution}
           role={founderQuote.role}
+          avatarSrc={educationImages.founderAvatar}
+          illustrationSrc={educationImages.founderIllustration}
         />
       </EducationSection>
 
-      <EducationSection tone="light" id="testimonials">
+      <EducationSection tone="mint" id="testimonials">
         <SectionLabel>{testimonials.label}</SectionLabel>
         <p className="mt-4 max-w-xl text-sm italic text-proud-navy/70 sm:text-base">
           {testimonials.placeholder}

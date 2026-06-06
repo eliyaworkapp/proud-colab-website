@@ -1,21 +1,17 @@
-import { SiteHeader } from "@/components/landing/site-header";
 import { HeroSection } from "@/components/landing/hero-section";
-import { ValuePropositionSection } from "@/components/landing/value-proposition-section";
+import { PathSliderSection } from "@/components/landing/path-slider-section";
+import { CredibilityStripSection } from "@/components/landing/credibility-strip-section";
 import { WhyProudSection } from "@/components/landing/why-proud-section";
-import { AboutProudSection } from "@/components/landing/about-proud-section";
-import { ContactSection } from "@/components/landing/contact-section";
+import { WaitlistSection } from "@/components/landing/waitlist-section";
 
 export default function Home() {
   return (
     <>
-      <SiteHeader />
-      <main>
-        <HeroSection />
-        <ValuePropositionSection />
-        <WhyProudSection />
-        <AboutProudSection />
-        <ContactSection />
-      </main>
+      <HeroSection />
+      <PathSliderSection />
+      <CredibilityStripSection />
+      <WhyProudSection />
+      <WaitlistSection />
     </>
   );
 }
