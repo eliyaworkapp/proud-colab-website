@@ -3,7 +3,12 @@ import { NextResponse } from "next/server";
 import type { MailchimpFormType } from "@/lib/mailchimp/constants";
 import { subscribeToMailchimp } from "@/lib/mailchimp/subscribe";
 
-const FORM_TYPES = new Set<MailchimpFormType>(["contact", "talent", "society"]);
+const FORM_TYPES = new Set<MailchimpFormType>([
+  "contact",
+  "talent",
+  "society",
+  "waitlist",
+]);
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
@@ -54,6 +59,8 @@ export async function POST(request: Request) {
     }
 
     payload = { formType: "contact" as const, email, name, message };
+  } else if (formType === "waitlist") {
+    payload = { formType: "waitlist" as const, email };
   } else if (formType === "talent") {
     const firstName =
       "firstName" in body &&

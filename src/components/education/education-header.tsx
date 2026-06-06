@@ -10,12 +10,17 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
 import { MobileNavSheet } from "@/components/landing/mobile-nav-sheet";
-import { educationNavLinks } from "@/content/education";
+import { siteNavCta, siteNavLinks } from "@/content/landing";
 import { cn } from "@/lib/utils";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  ...educationNavLinks,
+const homeLink = { href: "/", label: "Home" };
+
+const mobileLinks = [
+  homeLink,
+  ...siteNavLinks.map((link) => ({
+    href: link.href,
+    label: "badge" in link ? `${link.label} (${link.badge})` : link.label,
+  })),
 ];
 
 export function EducationHeader() {
@@ -37,33 +42,59 @@ export function EducationHeader() {
 
         <NavigationMenu viewport={false} className="hidden lg:flex">
           <NavigationMenuList className="gap-6">
-            {navLinks.map((link) => (
-              <NavigationMenuItem key={link.href}>
-                <NavigationMenuLink asChild>
-                  <Link
-                    href={link.href}
-                    className={cn(
-                      "bg-transparent px-0 py-0 text-xs font-semibold uppercase tracking-wide hover:bg-transparent focus:bg-transparent lg:text-sm",
-                      pathname === link.href
-                        ? "text-proud-sage"
-                        : "text-proud-navy hover:text-proud-navy/70"
-                    )}
-                  >
-                    {link.label}
-                  </Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            ))}
+            {siteNavLinks.map((link) => {
+              const isActive =
+                !link.href.startsWith("http") &&
+                !link.href.startsWith("#") &&
+                pathname === link.href;
+
+              return (
+                <NavigationMenuItem key={link.href}>
+                  <NavigationMenuLink asChild>
+                    <Link
+                      href={link.href}
+                      target={"external" in link ? "_blank" : undefined}
+                      rel={
+                        "external" in link ? "noopener noreferrer" : undefined
+                      }
+                      className={cn(
+                        "bg-transparent px-0 py-0 text-xs font-semibold uppercase tracking-wide hover:bg-transparent focus:bg-transparent lg:text-sm",
+                        isActive
+                          ? "text-proud-sage"
+                          : "text-proud-navy hover:text-proud-navy/70"
+                      )}
+                    >
+                      {link.label}
+                      {"badge" in link ? (
+                        <span className="ml-1.5 text-[10px] font-bold normal-case text-proud-sage">
+                          ({link.badge})
+                        </span>
+                      ) : null}
+                    </Link>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              );
+            })}
+            <NavigationMenuItem>
+              <NavigationMenuLink asChild>
+                <Link
+                  href={siteNavCta.href}
+                  className="rounded-full bg-proud-navy px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-proud-gold hover:bg-proud-navy/90 lg:text-sm"
+                >
+                  {siteNavCta.label}
+                </Link>
+              </NavigationMenuLink>
+            </NavigationMenuItem>
           </NavigationMenuList>
         </NavigationMenu>
 
         <MobileNavSheet
-          links={navLinks}
+          links={mobileLinks}
           activeHref={pathname}
           menuBreakpoint="lg"
           footerLink={{
-            href: "mailto:hello@proudcolab.com",
-            label: "Talk to us",
+            href: siteNavCta.href,
+            label: siteNavCta.label,
           }}
         />
       </div>

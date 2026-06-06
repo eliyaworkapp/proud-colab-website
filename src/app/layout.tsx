@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { EducationHeader } from "@/components/education/education-header";
+import { SiteFooter } from "@/components/landing/site-footer";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Proud Co Lab | Transform Your Workplace Culture",
+  title: "Proud Co.Lab | Feel at Home, at Work",
   description:
-    "HRIS with AI-powered matching, privacy-first hiring, and Proud Leadership Coaching.",
+    "A platform built to transform workplace culture — so every individual can show up fully, speak freely, and bring their best work. Every day.",
 };
 
 export default function RootLayout({
@@ -28,7 +30,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} overflow-x-hidden antialiased`}
       >
-        {children}
+        <EducationHeader />
+        <main className="overflow-x-hidden scroll-pt-[4.5rem]">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

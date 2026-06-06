@@ -175,7 +175,7 @@ export function WaitlistForm({
       >
         <p className="text-lg font-bold text-proud-navy">You&apos;re on the list.</p>
         <p className="mt-2 text-sm text-proud-navy/80">
-          We&apos;ll be in touch when cohort dates are announced.
+          Watch your inbox! Cohort dates landing in 2 weeks.
         </p>
       </div>
     );

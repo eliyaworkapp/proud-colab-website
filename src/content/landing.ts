@@ -1,0 +1,184 @@
+export const siteNavLinks = [
+  { href: "/education", label: "Proud Growth Center" },
+  { href: "#job-dating", label: "Job Dating", badge: "Coming soon" as const },
+  {
+    href: "https://www.instagram.com/proudcolab",
+    label: "IG",
+    external: true,
+  },
+  {
+    href: "https://www.linkedin.com/company/proudcolab",
+    label: "LinkedIn",
+    external: true,
+  },
+] as const;
+
+export const siteNavCta = {
+  href: "#waitlist",
+  label: "Ready to rise up!",
+} as const;
+
+export const heroContent = {
+  headline:
+    "Feel at home, at work. Bring your authentic self to work and rise up to your highest potential",
+  subheading:
+    "When employees are unhappy, it costs the global economy $438 billion. The fix isn't a policy. It's belonging.",
+  subheadingSource: "Gallup, State of the Global Workplace, 2025",
+  body: "Proud Co.Lab is a platform built to transform workplace culture. So every individual inside can show up fully, speak freely, regardless of who they love, how they identify, where they come from, or what they look like, and bring their best work. Every day.",
+  primaryCta: { href: "#waitlist", label: "Ready to rise up" },
+  secondaryCta: { href: "#path-slider", label: "Find your path →" },
+} as const;
+
+export const pathSliderContent = {
+  id: "path-slider",
+  tabs: [
+    {
+      id: "talent",
+      label: "For Talent",
+      slides: [
+        {
+          painLabel: "The feeling you know",
+          pain: "You carry the pain of going to work every day and performing a version of yourself that isn't you.",
+          solutionLabel: "What Proud Rise gives you",
+          solution:
+            "6 weeks to discover who you really are and build a career that belongs to you.",
+          cta: { href: "/education/hi-amplifier/talent", label: "I am ready!" },
+        },
+        {
+          painLabel: "The fear underneath",
+          pain: 'If I express who I really am at work, I lose everything! The income, the title, the security. And I\'m scared to take the next step.',
+          solutionLabel: "What Proud Rise gives you",
+          solution:
+            "Your identity is not a liability. It's your greatest competitive advantage and your path to financial freedom.",
+          cta: { href: "/education/hi-amplifier/talent", label: "I am ready!" },
+        },
+        {
+          painLabel: "The calling you keep ignoring",
+          pain: "I have known for years that a different version of me exists. But I don't know how to meet this version",
+          solutionLabel: "What Proud Rise gives you",
+          solution:
+            "Stop circling it. Start living it. A 6 week programme with a concrete 90 day plan to close the gap.",
+          cta: { href: "/education/hi-amplifier/talent", label: "I am ready!" },
+        },
+      ],
+    },
+    {
+      id: "societies",
+      label: "For Societies",
+      slides: [
+        {
+          painLabel: "What your organisation is losing",
+          pain: "My employees are living a lie at work in fear of losing their jobs. How do I change this?",
+          solutionLabel: "What Proud Leadership Coaching does",
+          solution:
+            "We develop leaders with human intelligence to build cultures where every person actually thrives.",
+          cta: {
+            href: "/education/hi-amplifier/societies",
+            label: "Transform my Society",
+          },
+        },
+        {
+          painLabel: "The gap you keep hitting",
+          pain: "You have the DEI intentions. You've run the training. Nothing actually changed.",
+          solutionLabel: "What Proud Leadership Coaching does",
+          solution:
+            "Inclusion doesn't start with policy. It starts with a leader who knows themselves.",
+          cta: {
+            href: "/education/hi-amplifier/societies",
+            label: "Transform my Society",
+          },
+        },
+        {
+          painLabel: "The business case",
+          pain: "My competitors are outperforming me. The gap isn't technology, budget, or strategy. It's the perspectives in my organisation that do not feel valued.",
+          solutionLabel: "What Proud Leadership Coaching does",
+          solution:
+            "The most diverse leadership teams outperform by 39%. Not because of policy — because every voice in the room is actually heard. Proud Co.Lab builds the culture that closes that gap.",
+          source: "McKinsey, Diversity Matters Even More, 2023",
+          cta: {
+            href: "/education/hi-amplifier/societies",
+            label: "Transform my Society",
+          },
+        },
+      ],
+    },
+  ],
+} as const;
+
+export const credibilityStats = [
+  { value: "4+", label: "Years in development" },
+  { value: "39%", label: "Performance uplift" },
+  { value: "July 2025", label: "First cohort opens" },
+  { value: "12–15", label: "People per cohort" },
+] as const;
+
+export const whyProudContent = {
+  id: "why-proud",
+  headline: "Three Products. One Ecosystem.",
+  subheadline: "Why Proud?",
+  tagline:
+    "Built for humans. Built for the societies. Built for the world they create together.",
+  products: [
+    {
+      number: "01",
+      title: "Built for Inclusion",
+      description:
+        "Every person deserves to show up fully, regardless of who they love, how they identify, where they come from, or what they look like. We connect Talent with organisations that don't just tolerate differences. They're built on it.",
+    },
+    {
+      number: "02",
+      title: "Proud Rise",
+      description:
+        "For the person who knows something needs to change but hasn't had the space, the structure, or the support to act on it. A 6 week coaching programme to discover who you are, align with your calling, and build the financial freedom to live it. For Talent ready to stop surviving their career and start owning it.",
+      href: "/education/hi-amplifier/talent",
+    },
+    {
+      number: "03",
+      title: "Proud Leadership Coaching",
+      description:
+        "Your competitors are outperforming you. The gap isn't technology, budget, or strategy. It's the perspectives in your organisation that don't feel valued yet. A 12 week programme for organisations ready to perform at their highest potential.",
+      href: "/education/hi-amplifier/societies",
+    },
+    {
+      id: "job-dating",
+      number: "04",
+      title: "Job Dating",
+      description:
+        "Anonymous profiles. Skills based matching. Minimum bias in the infrastructure. Talent found for what they can do but not filtered out for who they are. Where skills beat stereotypes. Built into every hire.",
+      badge: "Coming soon",
+    },
+  ],
+} as const;
+
+export const waitlistContent = {
+  id: "waitlist",
+  eyebrow: "First Cohort · July 2025",
+  headline: "Your first step into freedom starts here.",
+  body: [
+    "Whether you're ready to show up fully at work or ready to build the culture where your people can, this is where it begins.",
+    "Join the waitlist. Be the first to know when the doors open.",
+  ],
+  form: {
+    emailPlaceholder: "Your email address",
+    submitLabel: "Take the first step →",
+    note: "You'll receive a personal note from Kayleb the moment you sign up. No spam. No pressure. Just the beginning.",
+  },
+  success: {
+    headline: "You're on the list.",
+    body: "Watch your inbox! Cohort dates landing in 2 weeks.",
+  },
+} as const;
+
+export const footerContent = {
+  productLinks: [
+    { href: "/education/hi-amplifier/talent", label: "Proud Rise" },
+    {
+      href: "/education/hi-amplifier/societies",
+      label: "Leadership Coaching",
+    },
+    { href: "#job-dating", label: "Job Dating" },
+  ],
+  tagline: "Where skills beat stereotypes.",
+  location: "Paris",
+  email: "hello@proudcolab.com",
+} as const;

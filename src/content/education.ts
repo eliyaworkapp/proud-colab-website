@@ -1,16 +1,31 @@
 export const educationNavLinks = [
-  { href: "/education", label: "Education Center" },
-  { href: "/education/hi-amplifier/talent", label: "Talent" },
-  { href: "/education/hi-amplifier/societies", label: "Societies" },
+  { href: "/education", label: "Proud Growth Center" },
+  { href: "/education/hi-amplifier/talent", label: "Proud Rise" },
+  { href: "/education/hi-amplifier/societies", label: "Leadership Coaching" },
 ] as const;
+
+export const educationImages = {
+  hero: "https://placehold.co/640x520/png",
+  frameworkPuzzle: "https://placehold.co/480x400/png",
+  pathIndividual: "https://placehold.co/400x280/png",
+  pathOrganisation: "https://placehold.co/400x280/png",
+  dimensionIcons: [
+    "https://placehold.co/48x48/png",
+    "https://placehold.co/48x48/png",
+    "https://placehold.co/48x48/png",
+    "https://placehold.co/48x48/png",
+  ],
+  founderAvatar: "https://placehold.co/80x80/png",
+  founderIllustration: "https://placehold.co/320x280/png",
+  talentHero: "https://placehold.co/640x520/png",
+  societiesHero: "https://placehold.co/640x520/png",
+} as const;
 
 export const hubContent = {
   hero: {
-    eyebrow: "Proud Education Center",
+    eyebrow: "Proud Growth Center",
     headline:
       "You already have everything you need to become who you're meant to be within you!",
-    subheadline:
-      "Human Intelligence isn't something you learn. It's something you unlock.",
     body: [
       "For four years, our founder Kayleb Hash Bandara worked alongside the holistic coaches and therapists who are his support system, to build a system that helps people from all walks of life align with their higher purpose and extend that understanding outward to every relationship, every person they lead, work with, and become.",
       "The result is the Human Intelligence Amplifier: a framework that transforms how you see yourself, how you lead, build relationships and how your organisation becomes the kind of place where every person can reach their highest potential.",
@@ -35,12 +50,12 @@ export const hubContent = {
       {
         title: "Human to Human Intelligence",
         description:
-          "The emotional intelligence to see, respect, and celebrate people who are different from you. Where diversity becomes innovation and your relationships grow.",
+          "The emotional intelligence to see, respect, and sustain the people who are different from you. Where diversity becomes innovation and your team's edge grows.",
       },
       {
         title: "Prosperity Intelligence",
         description:
-          "Translating self knowledge into real outcomes such as financial stability, genuine freedom, a career built on your terms, and an organisation where people do their best work.",
+          "Translating self-knowledge into real outcomes such as financial stability, personal mastery, increased trust on your teams, and an organisation where people do their best work.",
       },
     ],
   },
@@ -48,22 +63,24 @@ export const hubContent = {
     label: "Who is this for?",
     headline:
       "Whether you're finding your way or building one for others, Proud meets you where you are.",
-    body: "The Education Center serves two distinct communities. Same framework. Same philosophy. Different context.",
+    body: "The Proud Growth Center serves two distinct communities. Same framework. Same philosophy. Different context.",
     cards: [
       {
-        eyebrow: "For Individuals",
+        eyebrow: "For Talent",
         headline:
           "You know something needs to change. We help you figure out what and how to take the next steps.",
-        body: "Proud Talent Coaching is for anyone navigating a crossroads. It could be a career that feels hollow, a purpose that feels close but unclear, an identity you're still learning to own. We help you find your direction and build the financial stability and freedom to move in it. If you've been waiting for the right time, this is it.",
-        cta: "I'm ready! Unleash my Human Intel",
+        body: "Proud Rise is for anyone navigating a crossroads. A career that feels hollow. A purpose that feels close but unclear. An identity you're still learning to own. A 6 week coaching programme to discover who you are, align with your calling, and build the financial freedom to live it. For Talent ready to stop surviving their career and start owning it.",
+        cta: "I am ready!",
         href: "/education/hi-amplifier/talent",
+        imageKey: "pathIndividual" as const,
       },
       {
-        eyebrow: "For Organisations",
+        eyebrow: "For Societies",
         headline:
           "Your team has everything it takes. Build the culture that proves it.",
-        body: 'Proud Leadership Coaching is for organisations, we call them "Societies", that want to move from diversity intentions to inclusive reality. We develop leaders with the Human Intelligence to build teams where every person is seen for who they are and what they can do. And it translates to higher efficiency and ROI for your society.',
-        cta: "Build my Society",
+        body: 'Proud Leadership Coaching is for organisations — we call them Societies — ready to move from diversity intentions to inclusive reality. We develop leaders with Human Intelligence to build cultures where every person is seen for who they are and what they can do. Inclusion doesn\'t start with policy. It starts with a leader who knows themselves.',
+        cta: "Transform my Society",
+        imageKey: "pathOrganisation" as const,
         href: "/education/hi-amplifier/societies",
       },
     ],
@@ -76,7 +93,7 @@ export const hubContent = {
     quote:
       "The moment I discovered my purpose was the moment I developed the courage to step out of my comfort zone and take the necessary steps to live the life I was called to live. I committed my life to giving what I received to as many people as possible. This is when Proud was born.",
     attribution: "Kayleb Hash Bandara",
-    role: "Founder, Proud Co.Lab · Artist · Paris",
+    role: "Founder, Proud Co.Lab - Artist - Poet",
   },
   testimonials: {
     label: "What Talent say",
@@ -92,12 +109,13 @@ export const hubContent = {
 
 export const talentContent = {
   hero: {
-    eyebrow: "Proud Talent Coaching",
-    headline: "The Courage to Live the Life You Know Exists",
-    subheadline: "1:1 Human Intelligence Coaching for people at the crossroads.",
+    eyebrow: "Proud Rise",
+    headline: "Stop surviving your career. Start owning it.",
+    subheadline: "A 6 week Human Intelligence coaching programme for Talent at the crossroads.",
+    image: educationImages.talentHero,
     body: [
       "You're not stuck because something is wrong with you. You're stuck because no one has given you the space, the structure, and the honest mirror to see yourself clearly.",
-      "Proud Talent Coaching doesn't just help you find direction. It helps you build the financial stability and personal freedom to actually move in it.",
+      "Proud Rise doesn't just help you find direction. It helps you build the financial stability and personal freedom to actually move in it — with a concrete 90 day plan to close the gap.",
     ],
   },
   whoFor: {
@@ -158,10 +176,11 @@ export const talentContent = {
 
 export const societiesContent = {
   hero: {
-    eyebrow: "Proud Society Coaching",
+    eyebrow: "Proud Leadership Coaching",
     headline: "Your organisation is a Society. Build it like one.",
     subheadline:
       "Proud Leadership Coaching develops the Human Intelligence your leaders need to build cultures where every person thrives.",
+    image: educationImages.societiesHero,
     body: [
       "You've done the diversity training. You've updated the policies. You've run the workshops and filed the reports.",
       "And something still isn't changing.",

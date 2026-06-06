@@ -16,7 +16,7 @@ import {
 import { WaitlistForm } from "@/components/education/waitlist-form";
 
 export const metadata: Metadata = {
-  title: "Proud Society Coaching | Proud Education Center",
+  title: "Proud Leadership Coaching | Proud Co.Lab",
   description:
     "Proud Leadership Coaching for organisations — develop Human Intelligence in leaders and build cultures where every person thrives.",
 };
@@ -44,6 +44,12 @@ export default function SocietiesPage() {
           eyebrow={hero.eyebrow}
           headline={hero.headline}
           subheadline={hero.subheadline}
+          image={{
+            src: hero.image,
+            alt: "Organisation team collaborating together",
+            width: 640,
+            height: 520,
+          }}
         >
           {hero.body.map((paragraph) => (
             <p key={paragraph.slice(0, 40)}>{paragraph}</p>
@@ -111,7 +117,7 @@ export default function SocietiesPage() {
       <EducationSection tone="white">
         <SectionLabel>{pricing.label}</SectionLabel>
         <div className="mt-6 grid gap-6 sm:mt-10 md:grid-cols-2 md:gap-8">
-          <div className="rounded-xl border border-proud-navy/10 bg-proud-cream p-5 sm:p-6 md:p-8">
+          <div className="rounded-xl border border-proud-navy/10 bg-proud-cream p-5 shadow-md sm:p-6 md:p-8">
             <h3 className="text-base font-extrabold uppercase text-proud-navy sm:text-lg">
               {pricing.cohort.title}
             </h3>
@@ -126,7 +132,7 @@ export default function SocietiesPage() {
               ))}
             </ul>
           </div>
-          <div className="rounded-xl border border-proud-navy/10 bg-proud-light-blue p-5 sm:p-6 md:p-8">
+          <div className="rounded-xl border border-proud-navy/10 bg-proud-light-blue p-5 shadow-md sm:p-6 md:p-8">
             <h3 className="text-base font-extrabold uppercase text-proud-navy sm:text-lg">
               {pricing.premium.title}
             </h3>

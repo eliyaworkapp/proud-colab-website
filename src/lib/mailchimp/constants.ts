@@ -13,6 +13,7 @@ export const MAILCHIMP_SUBMISSION_TAGS = {
   contact: "contact-inquiry",
   talent: "talent-waitlist",
   society: "society-waitlist",
+  waitlist: "landing-waitlist",
 } as const;
 
 export type MailchimpFormType = keyof typeof MAILCHIMP_SUBMISSION_TAGS;

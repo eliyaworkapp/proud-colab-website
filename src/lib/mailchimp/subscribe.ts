@@ -27,6 +27,10 @@ type SubscribePayload =
       message: string;
     }
   | {
+      formType: "waitlist";
+      email: string;
+    }
+  | {
       formType: "talent";
       email: string;
       firstName: string;
@@ -53,6 +57,10 @@ function buildMergeFields(
     mergeFields.FNAME = firstName;
     if (lastName) mergeFields.LNAME = lastName;
     mergeFields[MAILCHIMP_MERGE.MESSAGE] = payload.message;
+    return mergeFields;
+  }
+
+  if (payload.formType === "waitlist") {
     return mergeFields;
   }
 
