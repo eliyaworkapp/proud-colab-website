@@ -31,9 +31,9 @@ export function HeroSection() {
               )
             )}
           </h1>
-          <p className="max-w-lg text-sm italic leading-relaxed text-proud-dark-blue/80 sm:text-base">
+          <p className="max-w-lg text-sm italic leading-relaxed text-proud-text-muted sm:text-base">
             {heroContent.subheading}
-            <span className="mt-1 block not-italic text-xs text-proud-dark-blue/60">
+            <span className="mt-1 block not-italic text-xs text-proud-text-subtle">
               — {heroContent.subheadingSource}
             </span>
           </p>

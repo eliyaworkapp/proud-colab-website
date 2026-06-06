@@ -23,87 +23,88 @@ export const educationImages = {
 
 export const hubContent = {
   hero: {
-    eyebrow: "Proud Growth Center",
-    headline:
-      "You already have everything you need to become who you're meant to be within you!",
-    body: [
-      "For four years, our founder Kayleb Hash Bandara worked alongside the holistic coaches and therapists who are his support system, to build a system that helps people from all walks of life align with their higher purpose and extend that understanding outward to every relationship, every person they lead, work with, and become.",
-      "The result is the Human Intelligence Amplifier: a framework that transforms how you see yourself, how you lead, build relationships and how your organisation becomes the kind of place where every person can reach their highest potential.",
-    ],
-  },
-  framework: {
-    label: "The Human Intelligence Amplifier",
-    headline: "One framework. Four dimensions. Infinite application.",
-    intro:
-      "Human Intelligence is not IQ. It's not a personality test. It's the deepest form of knowing, the capacity to understand yourself so fully that you can understand anyone. Without prejudice. Without threat.",
-    dimensions: [
-      {
-        title: "Self Intelligence",
-        description:
-          "Understanding who you really are: your values, patterns, fears, and gifts. The foundation everything else is built on.",
-      },
-      {
-        title: "Purpose Intelligence",
-        description:
-          "Connecting who you are to how you live and lead. When you find alignment, courage follows.",
-      },
-      {
-        title: "Human to Human Intelligence",
-        description:
-          "The emotional intelligence to see, respect, and sustain the people who are different from you. Where diversity becomes innovation and your team's edge grows.",
-      },
-      {
-        title: "Prosperity Intelligence",
-        description:
-          "Translating self-knowledge into real outcomes such as financial stability, personal mastery, increased trust on your teams, and an organisation where people do their best work.",
-      },
-    ],
+    eyebrow: "Proud Co.Lab · Growth Center",
+    headline: "This is where growth gets real.",
+    subheadline: {
+      talent: "For the person ready to RISE.",
+      society: "For the organisation ready to GROW.",
+    },
+    body: "The Proud Growth Center is where Talent and Societies come to do the work that actually changes things. Not a training programme. Not a compliance exercise. A living ecosystem of coaching, tools, and community built around one belief — when people grow, organisations grow with them.",
+    cta: { href: "#paths", label: "Find your path →" },
   },
   paths: {
-    label: "Who is this for?",
-    headline:
-      "Whether you're finding your way or building one for others, Proud meets you where you are.",
-    body: "The Proud Growth Center serves two distinct communities. Same framework. Same philosophy. Different context.",
+    label: "Two paths, one page",
     cards: [
       {
         eyebrow: "For Talent",
+        pathEyebrow: "Your growth. Your terms.",
         headline:
-          "You know something needs to change. We help you figure out what and how to take the next steps.",
-        body: "Proud Rise is for anyone navigating a crossroads. A career that feels hollow. A purpose that feels close but unclear. An identity you're still learning to own. A 6 week coaching programme to discover who you are, align with your calling, and build the financial freedom to live it. For Talent ready to stop surviving their career and start owning it.",
-        cta: "I am ready!",
+          "You already have everything you need. This is where you learn to use it.",
+        body: "Proud Rise is a 6 week coaching programme for people ready to stop surviving and hiding. It's time to start owning it. Discover who you are. Align with your calling. Build the financial freedom to live it.",
+        cta: "Begin my rise →",
         href: "/education/hi-amplifier/talent",
         imageKey: "pathIndividual" as const,
       },
       {
         eyebrow: "For Societies",
+        pathEyebrow: "Your PEOPLE. Your GROWTH.",
         headline:
-          "Your team has everything it takes. Build the culture that proves it.",
-        body: 'Proud Leadership Coaching is for organisations — we call them Societies — ready to move from diversity intentions to inclusive reality. We develop leaders with Human Intelligence to build cultures where every person is seen for who they are and what they can do. Inclusion doesn\'t start with policy. It starts with a leader who knows themselves.',
-        cta: "Transform my Society",
+          "The cultures that outperform aren't built by accident. It's built with intent.",
+        body: "Proud Leadership Coaching is a 12 week programme for organisations ready to close the gap between the culture they claim and the one their culture actually transforms. Build the leaders. Hear every voice. Grow to your highest potential.",
+        cta: "Transform my Society →",
         imageKey: "pathOrganisation" as const,
         href: "/education/hi-amplifier/societies",
       },
     ],
   },
-  announcement: {
-    text: "The first Proud Leadership Coaching cohort opens in July 2025. Cohort dates will be announced in two weeks. Spaces are limited.",
-    cta: "Join the waitlist",
+  pillarsSection: {
+    label: "What's inside",
+    headline: "Coaching, tools, and community — built to work together.",
   },
-  founderQuote: {
-    quote:
-      "The moment I discovered my purpose was the moment I developed the courage to step out of my comfort zone and take the necessary steps to live the life I was called to live. I committed my life to giving what I received to as many people as possible. This is when Proud was born.",
-    attribution: "Kayleb Hash Bandara",
-    role: "Founder, Proud Co.Lab - Artist - Poet",
-  },
-  testimonials: {
-    label: "What Talent say",
-    placeholder:
-      "Testimonials coming soon — add after pilot cohort is complete.",
-  },
-  finalCta: {
-    headline: "Not sure which path is yours?",
-    body: "Start with a conversation.",
-    cta: "Talk to us",
+  pillars: [
+    {
+      title: "Coaching",
+      body: "1:1 and cohort-based coaching for Talent and Societies. Led by Lucy Vittrup Christensen, MA — psychotherapy and leadership coaching with 25+ years working with founders, executives, and public figures through high functioning collapse. Built on real workplace challenges, lived experience, and four years of rigorous development. Not theory. Reported back from the other side.",
+      icon: "coaching" as const,
+    },
+    {
+      title: "Tools & Frameworks",
+      body: "Practical resources you use the day you receive them. The Proud Purpose Workbook. The Human Intelligence framework. The alignment tools that turn knowing into doing.",
+      icon: "tools" as const,
+    },
+    {
+      title: "Community",
+      body: "A peer network of Talent and leaders doing the same work at the same time. The Proud Buddy System. Live sessions. Real conversations. Because transformation happens through connection but not through consumption of content.",
+      icon: "community" as const,
+    },
+  ],
+  proofStats: [
+    {
+      value: "$438 billion",
+      detail: "lost to disengagement in 2024.",
+      source: "Gallup, State of the Global Workplace, 2025",
+    },
+    {
+      value: "39%",
+      detail: "more likely to outperform — the most diverse leadership teams.",
+      source: "McKinsey, Diversity Matters Even More, 2023",
+    },
+    {
+      value: "230%",
+      detail: "average return on every dollar invested in belonging.",
+      source: "Workplace Options, 2024",
+    },
+  ],
+  waitlist: {
+    eyebrow: "First Cohort · July 2025",
+    headline: "Your first step into GROWTH starts here!",
+    body: [
+      "Whether you're ready to show up fully at work or ready to build the culture where your people can, this is where it begins.",
+      "Join the waitlist. Be the first to know when the doors open.",
+    ],
+    submitLabel: "Begin my rise →",
+    formNote:
+      'You\'ll receive a personal note from our founder "Kayleb" the moment you sign up. No spam. No pressure. Just the beginning.',
   },
 } as const;
 

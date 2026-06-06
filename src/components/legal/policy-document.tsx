@@ -21,11 +21,12 @@ function linkify(text: string) {
     return (
       <a
         href={href}
-        className="font-medium text-proud-sage underline-offset-4 hover:underline"
+        className="rounded-sm font-medium text-proud-sage underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring"
         target="_blank"
         rel="noopener noreferrer"
       >
         {text}
+        <span className="sr-only"> (opens in new tab)</span>
       </a>
     );
   }
@@ -41,7 +42,7 @@ function PolicyParagraph({
   className?: string;
 }) {
   return (
-    <p className={cn("text-sm leading-relaxed text-proud-navy/90 sm:text-base", className)}>
+    <p className={cn("text-sm leading-relaxed text-proud-text-muted sm:text-base", className)}>
       {linkify(children)}
     </p>
   );

@@ -51,7 +51,7 @@ export default function TalentPage() {
           {whoFor.reasons.map((reason) => (
             <li
               key={reason.slice(0, 48)}
-              className="flex gap-3 text-sm leading-relaxed text-proud-navy/90 sm:gap-4 sm:text-base"
+              className="flex gap-3 text-sm leading-relaxed text-proud-text-muted sm:gap-4 sm:text-base"
             >
               <span className="mt-0.5 shrink-0 font-bold text-proud-gold">—</span>
               <span>{reason}</span>
@@ -90,7 +90,7 @@ export default function TalentPage() {
 
       <EducationSection tone="mint" id="testimonials">
         <SectionLabel>What Talent say</SectionLabel>
-        <p className="mt-4 text-sm italic text-proud-navy/70 sm:text-base">
+        <p className="mt-4 text-sm italic text-proud-text-subtle sm:text-base">
           Testimonials coming soon — add after pilot cohort is complete.
         </p>
       </EducationSection>

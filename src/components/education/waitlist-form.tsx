@@ -18,12 +18,12 @@ import {
 } from "@/content/education";
 
 const inputClass =
-  "min-h-11 w-full rounded-lg border border-proud-navy/20 bg-white px-4 py-2.5 text-base text-proud-navy outline-none transition-colors placeholder:text-proud-navy/40 focus:border-proud-sage focus:ring-2 focus:ring-proud-sage/20 sm:text-sm";
+  "min-h-11 w-full rounded-lg border border-proud-navy/20 bg-white px-4 py-2.5 text-base text-proud-navy outline-none transition-colors placeholder:text-proud-placeholder focus-visible:border-proud-sage focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring sm:text-sm";
 
 const labelClass = "mb-1.5 text-sm font-semibold text-proud-navy";
 
 const selectTriggerClass =
-  "h-11 w-full min-h-11 border-proud-navy/20 bg-white text-proud-navy shadow-xs focus-visible:border-proud-sage focus-visible:ring-proud-sage/20 data-[placeholder]:text-proud-navy/40";
+  "h-11 w-full min-h-11 border-proud-navy/20 bg-white text-proud-navy shadow-xs focus-visible:border-proud-sage focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring data-[placeholder]:text-proud-placeholder";
 
 const countryOptions = [
   { value: "AU", label: "Australia" },
@@ -45,6 +45,7 @@ function FormSelectField({
   onValueChange,
   options,
   error,
+  required = true,
 }: {
   id: string;
   label: string;
@@ -54,7 +55,10 @@ function FormSelectField({
   onValueChange: (value: string) => void;
   options: { value: string; label: string }[];
   error?: string;
+  required?: boolean;
 }) {
+  const errorId = `${id}-error`;
+
   return (
     <div className="space-y-2">
       <Label htmlFor={id} className={labelClass}>
@@ -65,6 +69,8 @@ function FormSelectField({
           id={id}
           className={cn(selectTriggerClass, error && "border-destructive")}
           aria-invalid={!!error}
+          aria-required={required}
+          aria-describedby={error ? errorId : undefined}
         >
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
@@ -78,7 +84,9 @@ function FormSelectField({
       </Select>
       <input type="hidden" name={name} value={value} readOnly />
       {error ? (
-        <p className="mt-1.5 text-xs text-destructive">{error}</p>
+        <p id={errorId} className="mt-1.5 text-xs text-destructive">
+          {error}
+        </p>
       ) : null}
     </div>
   );
@@ -87,9 +95,15 @@ function FormSelectField({
 export function WaitlistForm({
   variant,
   className,
+  submitLabel,
+  formNote,
+  hideHeading,
 }: {
   variant: WaitlistVariant;
   className?: string;
+  submitLabel?: string;
+  formNote?: string;
+  hideHeading?: boolean;
 }) {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -168,13 +182,15 @@ export function WaitlistForm({
   if (submitted) {
     return (
       <div
+        role="status"
+        aria-live="polite"
         className={cn(
           "rounded-xl border border-proud-sage/30 bg-white p-8 text-center",
           className
         )}
       >
         <p className="text-lg font-bold text-proud-navy">You&apos;re on the list.</p>
-        <p className="mt-2 text-sm text-proud-navy/80">
+        <p className="mt-2 text-sm text-proud-text-muted">
           Watch your inbox! Cohort dates landing in 2 weeks.
         </p>
       </div>
@@ -188,10 +204,15 @@ export function WaitlistForm({
         "rounded-xl border border-proud-navy/10 bg-white p-4 shadow-sm sm:p-6 md:p-8",
         className
       )}
+      noValidate
     >
-      <h3 className="mb-6 text-lg font-extrabold uppercase text-proud-navy">
-        {variant === "talent" ? "Join the waitlist" : "Reserve your Society's place"}
-      </h3>
+      {hideHeading ? null : (
+        <h3 className="mb-6 text-lg font-extrabold uppercase text-proud-navy">
+          {variant === "talent"
+            ? "Join the waitlist"
+            : "Reserve your Society's place"}
+        </h3>
+      )}
 
       <div className="grid min-w-0 gap-5 sm:grid-cols-2 sm:gap-6">
         <div className="space-y-2">
@@ -316,7 +337,7 @@ export function WaitlistForm({
           <div className="space-y-2 sm:col-span-2">
             <Label htmlFor="challenge" className={labelClass}>
               What&apos;s your biggest challenge right now?{" "}
-              <span className="font-normal text-proud-navy/60">(optional)</span>
+              <span className="font-normal text-proud-text-subtle">(optional)</span>
             </Label>
             <textarea
               id="challenge"
@@ -328,9 +349,11 @@ export function WaitlistForm({
         )}
       </div>
 
-      {submitError ? (
-        <p className="mt-4 text-sm text-destructive">{submitError}</p>
-      ) : null}
+      <div role="status" aria-live="polite">
+        {submitError ? (
+          <p className="mt-4 text-sm text-destructive">{submitError}</p>
+        ) : null}
+      </div>
 
       <Button
         type="submit"
@@ -341,12 +364,16 @@ export function WaitlistForm({
       >
         {isSubmitting
           ? "Submitting…"
-          : variant === "talent"
-            ? "Join the waitlist"
-            : "Reserve our place"}
+          : submitLabel ??
+            (variant === "talent"
+              ? "Join the waitlist"
+              : "Reserve our place")}
       </Button>
 
-      <FormConsentNote className="mt-3 text-xs text-proud-navy/60" />
+      {formNote ? (
+        <p className="mt-3 text-xs text-proud-text-subtle">{formNote}</p>
+      ) : null}
+      <FormConsentNote className="mt-3 text-xs text-proud-text-subtle" />
     </form>
   );
 }

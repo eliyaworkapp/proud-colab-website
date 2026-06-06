@@ -5,6 +5,7 @@ import { societiesContent } from "@/content/education";
 import {
   AnnouncementBanner,
   CheckList,
+  ComparisonGrid,
   ComparisonRow,
   EducationHero,
   EducationSection,
@@ -60,27 +61,29 @@ export default function SocietiesPage() {
       <EducationSection tone="navy">
         <SectionLabel onDark>{problem.label}</SectionLabel>
         <SectionHeadline onDark>{problem.headline}</SectionHeadline>
-        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/90 sm:mt-6 sm:text-base">
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-proud-on-navy-muted sm:mt-6 sm:text-base">
           {problem.body}
         </p>
         <p className="mt-6 text-sm font-semibold text-proud-gold sm:mt-8">
           The difference:
         </p>
-        <div className="mt-4 flex flex-col gap-3 sm:mt-6 sm:gap-4">
+        <div className="mt-4 sm:mt-6">
+        <ComparisonGrid>
           {problem.comparisons.map((row) => (
             <ComparisonRow key={row.positive} {...row} />
           ))}
+        </ComparisonGrid>
         </div>
       </EducationSection>
 
       <EducationSection tone="light">
-        <SectionLabel>{stats.label}</SectionLabel>
+        <SectionHeadline>{stats.label}</SectionHeadline>
         <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {stats.items.map((stat) => (
             <StatCard key={stat.value} {...stat} />
           ))}
         </div>
-        <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-proud-navy/90 sm:mt-10 sm:text-base">
+        <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-proud-text-muted sm:mt-10 sm:text-base">
           {stats.body}
         </p>
       </EducationSection>
@@ -99,7 +102,7 @@ export default function SocietiesPage() {
         <div className="mx-auto max-w-3xl">
           <SectionLabel>{buddy.label}</SectionLabel>
           <SectionHeadline>{buddy.headline}</SectionHeadline>
-          <div className="mt-4 space-y-4 text-sm leading-relaxed text-proud-navy/90 sm:mt-6 sm:text-base">
+          <div className="mt-4 space-y-4 text-sm leading-relaxed text-proud-text-muted sm:mt-6 sm:text-base">
             {buddy.body.map((paragraph) => (
               <p key={paragraph.slice(0, 40)}>{paragraph}</p>
             ))}
@@ -109,6 +112,7 @@ export default function SocietiesPage() {
 
       <EducationSection tone="sage">
         <SectionLabel onDark>{included.label}</SectionLabel>
+        <SectionHeadline onDark>What&apos;s included</SectionHeadline>
         <div className="mt-6 max-w-2xl sm:mt-8">
           <CheckList items={included.items} />
         </div>
@@ -125,7 +129,7 @@ export default function SocietiesPage() {
               {pricing.cohort.tiers.map((tier) => (
                 <li
                   key={tier}
-                  className="text-sm leading-relaxed text-proud-navy/90 sm:text-base"
+                  className="text-sm leading-relaxed text-proud-text-muted sm:text-base"
                 >
                   {tier}
                 </li>
@@ -136,20 +140,20 @@ export default function SocietiesPage() {
             <h3 className="text-base font-extrabold uppercase text-proud-navy sm:text-lg">
               {pricing.premium.title}
             </h3>
-            <p className="mt-2 text-sm text-proud-navy/80">
+            <p className="mt-2 text-sm text-proud-text-muted">
               {pricing.premium.subtitle}
             </p>
             <ul className="mt-4 space-y-2">
               {pricing.premium.tiers.map((tier) => (
                 <li
                   key={tier}
-                  className="text-sm leading-relaxed text-proud-navy/90 sm:text-base"
+                  className="text-sm leading-relaxed text-proud-text-muted sm:text-base"
                 >
                   {tier}
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-xs italic text-proud-navy/70">
+            <p className="mt-4 text-xs italic text-proud-text-subtle">
               {pricing.premium.note}
             </p>
           </div>
@@ -172,7 +176,7 @@ export default function SocietiesPage() {
       <EducationSection tone="cream" id="waitlist" className="scroll-mt-20">
         <div className="mx-auto max-w-3xl text-center">
           <SectionHeadline>{closing.headline}</SectionHeadline>
-          <p className="mt-4 text-sm leading-relaxed text-proud-navy/90 sm:mt-6 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-proud-text-muted sm:mt-6 sm:text-base">
             {closing.body}
           </p>
           <Button variant="proud" size="cta" className={`mt-6 ${ctaButtonClass}`} asChild>

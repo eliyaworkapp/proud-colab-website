@@ -1,6 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Rocket } from "lucide-react";
+import {
+  BookOpen,
+  Rocket,
+  Sparkles,
+  Users,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -92,28 +97,40 @@ export function EducationHero({
   subheadline,
   image,
   children,
+  cta,
 }: {
-  eyebrow: string;
+  eyebrow: React.ReactNode;
   headline: string;
-  subheadline?: string;
+  subheadline?: React.ReactNode;
   image?: HeroImage;
   children?: React.ReactNode;
+  cta?: { href: string; label: string };
 }) {
   const textContent = (
     <div className={cn(!image && "mx-auto max-w-4xl")}>
-      <Eyebrow>{eyebrow}</Eyebrow>
+      {typeof eyebrow === "string" ? <Eyebrow>{eyebrow}</Eyebrow> : eyebrow}
       <h1 className="mt-3 text-balance text-2xl font-extrabold uppercase leading-[1.15] tracking-tight text-proud-navy sm:mt-4 sm:text-3xl md:text-4xl lg:text-5xl">
         {headline}
       </h1>
       {subheadline ? (
-        <p className="mt-4 text-base font-medium leading-snug text-proud-sage sm:mt-6 sm:text-lg md:text-xl">
+        <div className="mt-4 space-y-1 text-base font-medium leading-snug text-proud-sage sm:mt-6 sm:text-lg md:text-xl">
           {subheadline}
-        </p>
+        </div>
       ) : null}
       {children ? (
-        <div className="mt-6 space-y-4 text-sm leading-relaxed text-proud-navy/90 sm:mt-8 sm:text-base">
+        <div className="mt-6 space-y-4 text-sm leading-relaxed text-proud-text-muted sm:mt-8 sm:text-base">
           {children}
         </div>
+      ) : null}
+      {cta ? (
+        <Button
+          variant="proud"
+          size="cta"
+          className="mt-6 h-auto min-h-11 w-full py-3 sm:mt-8 sm:w-auto"
+          asChild
+        >
+          <Link href={cta.href}>{cta.label}</Link>
+        </Button>
       ) : null}
     </div>
   );
@@ -297,7 +314,7 @@ export function PullQuote({
         <footer
           className={cn(
             "text-xs font-semibold sm:text-sm md:text-base",
-            onDark && "text-white/90"
+            onDark && "text-proud-on-navy-muted"
           )}
         >
           <span>— {attribution}</span>
@@ -336,7 +353,7 @@ export function PullQuote({
               {attribution}
             </p>
             {role ? (
-              <p className="mt-1 text-xs text-proud-navy/70 sm:text-sm">{role}</p>
+              <p className="mt-1 text-xs text-proud-text-subtle sm:text-sm">{role}</p>
             ) : null}
           </div>
         </footer>
@@ -364,6 +381,7 @@ export function PullQuote({
 
 export function PathCard({
   eyebrow,
+  pathEyebrow,
   headline,
   body,
   cta,
@@ -371,6 +389,7 @@ export function PathCard({
   imageSrc,
 }: {
   eyebrow: string;
+  pathEyebrow?: string;
   headline: string;
   body: string;
   cta: string;
@@ -392,13 +411,18 @@ export function PathCard({
           </div>
         ) : null}
         <div className="flex flex-1 flex-col gap-4 p-6 sm:p-8">
-          <p className="text-xs font-bold uppercase tracking-wide text-proud-sage">
+          <p className="text-xs font-bold uppercase tracking-wide text-proud-text-subtle">
             {eyebrow}
           </p>
+          {pathEyebrow ? (
+            <p className="-mt-2 text-xs font-bold uppercase tracking-[0.12em] text-proud-sage">
+              {pathEyebrow}
+            </p>
+          ) : null}
           <CardTitle className="text-balance text-base font-extrabold uppercase leading-snug text-proud-navy sm:text-lg md:text-xl">
             {headline}
           </CardTitle>
-          <CardDescription className="flex-1 text-sm leading-relaxed text-proud-navy/90 sm:text-base">
+          <CardDescription className="flex-1 text-sm leading-relaxed text-proud-text-muted sm:text-base">
             {body}
           </CardDescription>
           <Button
@@ -438,7 +462,7 @@ export function DimensionCard({
       <h3 className="mb-2 text-base font-bold text-proud-sage sm:text-lg">
         {title}
       </h3>
-      <p className="text-sm leading-relaxed text-proud-navy/90 sm:text-base">
+      <p className="text-sm leading-relaxed text-proud-text-muted sm:text-base">
         {description}
       </p>
     </div>
@@ -462,9 +486,25 @@ export function ProcessStep({
       <h3 className="mt-1 mb-3 text-base font-extrabold uppercase text-proud-navy sm:text-lg">
         {label}
       </h3>
-      <p className="text-sm leading-relaxed text-proud-navy/90 sm:text-base">
+      <p className="text-sm leading-relaxed text-proud-text-muted sm:text-base">
         {description}
       </p>
+    </div>
+  );
+}
+
+export function ComparisonGrid({ children }: { children: React.ReactNode }) {
+  return (
+    <div>
+      <div className="mb-3 hidden gap-6 px-4 sm:grid sm:grid-cols-2 sm:gap-4">
+        <p className="text-xs font-bold uppercase tracking-wide text-proud-gold-accessible">
+          Common approach
+        </p>
+        <p className="text-xs font-bold uppercase tracking-wide text-proud-gold-accessible">
+          Proud approach
+        </p>
+      </div>
+      <div className="flex flex-col gap-3 sm:gap-4">{children}</div>
     </div>
   );
 }
@@ -479,13 +519,15 @@ export function ComparisonRow({
   return (
     <div className="flex flex-col gap-3 rounded-xl bg-white/10 p-4 shadow-sm sm:gap-4 sm:p-5 md:grid md:grid-cols-2 md:gap-6">
       <p className="text-sm leading-relaxed sm:text-base">
-        <span className="mr-2 inline-block shrink-0 text-proud-gold" aria-hidden>
+        <span className="sr-only">Common approach: </span>
+        <span className="mr-2 inline-block shrink-0 text-proud-gold-accessible" aria-hidden>
           ✕
         </span>
         {negative}
       </p>
       <p className="text-sm leading-relaxed sm:text-base">
-        <span className="mr-2 inline-block shrink-0 text-proud-gold" aria-hidden>
+        <span className="sr-only">Proud approach: </span>
+        <span className="mr-2 inline-block shrink-0 text-proud-gold-accessible" aria-hidden>
           ✓
         </span>
         {positive}
@@ -513,10 +555,10 @@ export function StatCard({
       <p className="mt-2 text-sm font-bold uppercase tracking-wide text-proud-navy">
         {label}
       </p>
-      <p className="mt-2 text-sm leading-relaxed text-proud-navy/80">
+      <p className="mt-2 text-sm leading-relaxed text-proud-text-muted">
         {detail}
       </p>
-      <p className="mt-3 text-xs text-proud-navy/60 italic">({source})</p>
+      <p className="mt-3 text-xs text-proud-text-subtle italic">({source})</p>
     </div>
   );
 }
@@ -530,13 +572,78 @@ export function PhaseCard({
 }) {
   return (
     <div className="rounded-xl border border-white/20 bg-white/5 p-5 shadow-md sm:p-6">
-      <h3 className="mb-3 text-base font-bold text-proud-gold sm:text-lg">
+      <h3 className="mb-3 text-base font-bold text-proud-gold-accessible sm:text-lg">
         {title}
       </h3>
-      <p className="text-sm leading-relaxed text-white/90 sm:text-base">
+      <p className="text-sm leading-relaxed text-proud-on-navy-muted sm:text-base">
         {description}
       </p>
     </div>
+  );
+}
+
+export function ProofStat({
+  value,
+  detail,
+  source,
+}: {
+  value: string;
+  detail: string;
+  source: string;
+}) {
+  return (
+    <div className="text-center">
+      <p className="text-2xl font-extrabold text-proud-navy sm:text-3xl">
+        {value}
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-proud-text-muted sm:text-base">
+        {detail}
+      </p>
+      <p className="mt-2 text-xs italic text-proud-text-subtle">— {source}</p>
+    </div>
+  );
+}
+
+const pillarIcons = {
+  coaching: Sparkles,
+  tools: BookOpen,
+  community: Users,
+} as const;
+
+export function PillarCard({
+  index,
+  title,
+  body,
+  icon,
+}: {
+  index: number;
+  title: string;
+  body: string;
+  icon: keyof typeof pillarIcons;
+}) {
+  const Icon = pillarIcons[icon];
+
+  return (
+    <article className="relative flex h-full flex-col overflow-hidden rounded-xl bg-white p-5 ring-1 ring-proud-navy/[0.06] sm:p-6">
+      <div
+        className="absolute inset-y-0 left-0 w-1 bg-proud-gold"
+        aria-hidden
+      />
+      <div className="flex items-center gap-3 pl-2">
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-proud-sage/10 text-proud-sage">
+          <Icon className="size-5" strokeWidth={1.75} aria-hidden />
+        </div>
+        <span className="text-[11px] font-bold tabular-nums tracking-[0.2em] text-proud-gold">
+          {String(index).padStart(2, "0")}
+        </span>
+      </div>
+      <h3 className="mt-4 pl-2 text-sm font-extrabold uppercase tracking-wide text-proud-navy sm:text-base">
+        {title}
+      </h3>
+      <p className="mt-2 flex-1 pl-2 text-[13px] leading-relaxed text-proud-text-muted sm:text-sm">
+        {body}
+      </p>
+    </article>
   );
 }
 
@@ -548,8 +655,16 @@ export function CheckList({ items }: { items: readonly string[] }) {
           key={item}
           className="flex gap-3 text-sm leading-relaxed sm:text-base"
         >
-          <span className="mt-0.5 shrink-0 font-bold text-proud-gold">—</span>
-          <span>{item}</span>
+          <span
+            className="mt-0.5 shrink-0 font-bold text-proud-gold-accessible"
+            aria-hidden
+          >
+            ✓
+          </span>
+          <span>
+            <span className="sr-only">Included: </span>
+            {item}
+          </span>
         </li>
       ))}
     </ul>
