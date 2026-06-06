@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, Menu, X } from "lucide-react";
+import { SocialNavLink } from "@/components/landing/social-nav-link";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -14,8 +15,11 @@ import {
 import { cn } from "@/lib/utils";
 
 export type MobileNavLink = {
-  href: string;
+  href?: string;
   label: string;
+  badge?: string;
+  disabled?: boolean;
+  icon?: "instagram" | "linkedin";
 };
 
 type MobileNavSheetProps = {
@@ -94,34 +98,85 @@ export function MobileNavSheet({
             Navigate
           </p>
           <ul className="flex flex-col gap-2">
-            {links.map((link) => {
-              const isActive = activeHref === link.href;
-              return (
-                <li key={link.href}>
-                  <SheetClose asChild>
-                    <Link
-                      href={link.href}
-                      className={cn(
-                        "flex min-h-12 items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-sm font-semibold transition-colors",
-                        isActive
-                          ? "border-proud-sage/40 bg-proud-sage/10 text-proud-sage"
-                          : "border-proud-navy/10 bg-white text-proud-navy hover:border-proud-sage/30 hover:bg-proud-light-blue"
-                      )}
-                    >
-                      <span className="leading-snug">{link.label}</span>
-                      <ChevronRight
+            {links
+              .filter((link) => !link.icon)
+              .map((link) => {
+                const isActive = link.href ? activeHref === link.href : false;
+
+                if (link.disabled || !link.href) {
+                  return (
+                    <li key={link.label}>
+                      <span className="flex min-h-12 cursor-default items-center justify-between gap-3 rounded-xl border border-proud-navy/10 bg-proud-cream/80 px-4 py-3.5 text-sm font-semibold text-proud-on-cream-disabled">
+                        <span className="min-w-0 flex-1 whitespace-nowrap leading-snug uppercase tracking-wide">
+                          {link.label}
+                          {link.badge ? (
+                            <span className="ml-1.5 font-semibold normal-case tracking-normal text-proud-sage">
+                              ({link.badge})
+                            </span>
+                          ) : null}
+                        </span>
+                      </span>
+                    </li>
+                  );
+                }
+
+                return (
+                  <li key={link.href}>
+                    <SheetClose asChild>
+                      <Link
+                        href={link.href}
                         className={cn(
-                          "size-4 shrink-0 opacity-60",
-                          isActive && "text-proud-sage opacity-100"
+                          "flex min-h-12 items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring",
+                          isActive
+                            ? "border-proud-sage/40 bg-proud-sage/10 text-proud-sage"
+                            : "border-proud-navy/10 bg-white text-proud-navy hover:border-proud-sage/30 hover:bg-proud-light-blue"
                         )}
-                        aria-hidden
-                      />
-                    </Link>
-                  </SheetClose>
-                </li>
-              );
-            })}
+                      >
+                        <span className="min-w-0 flex-1 whitespace-nowrap leading-snug uppercase tracking-wide">
+                          {link.label}
+                          {link.badge ? (
+                            <span className="ml-1.5 font-semibold normal-case tracking-normal text-proud-sage">
+                              ({link.badge})
+                            </span>
+                          ) : null}
+                        </span>
+                        <ChevronRight
+                          className={cn(
+                            "size-4 shrink-0 opacity-60",
+                            isActive && "text-proud-sage opacity-100"
+                          )}
+                          aria-hidden
+                        />
+                      </Link>
+                    </SheetClose>
+                  </li>
+                );
+              })}
           </ul>
+
+          {links.some((link) => link.icon) ? (
+            <div className="mt-4 flex justify-center gap-3 px-2">
+              {links
+                .filter(
+                  (
+                    link
+                  ): link is MobileNavLink & {
+                    href: string;
+                    icon: "instagram" | "linkedin";
+                  } => Boolean(link.icon && link.href)
+                )
+                .map((link) => (
+                  <SheetClose key={link.href} asChild>
+                    <SocialNavLink
+                      href={link.href}
+                      label={link.label}
+                      icon={link.icon}
+                      className="size-11 border border-proud-navy/10 bg-white hover:bg-proud-light-blue"
+                    />
+                  </SheetClose>
+                ))}
+            </div>
+          ) : null}
         </nav>
 
         {footerLink ? (

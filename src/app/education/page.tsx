@@ -1,89 +1,95 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import Image from "next/image";
 import { educationImages, hubContent } from "@/content/education";
 import {
-  AnnouncementBanner,
-  DimensionCard,
   EducationHero,
   EducationSection,
+  Eyebrow,
   PathCard,
-  PullQuote,
+  PillarCard,
+  ProofStat,
   SectionHeadline,
   SectionLabel,
-  SplitSection,
 } from "@/components/education/education-ui";
 import { WaitlistForm } from "@/components/education/waitlist-form";
 
 export const metadata: Metadata = {
   title: "Proud Growth Center | Proud Co.Lab",
   description:
-    "The Human Intelligence Amplifier — Proud Rise and Proud Leadership Coaching for Talent and Societies ready to align with their highest potential.",
+    "Where growth gets real — Proud Rise and Proud Leadership Coaching for Talent and Societies ready to stop surviving and start growing.",
 };
 
 export default function EducationHubPage() {
-  const { hero, framework, paths, announcement, founderQuote, testimonials, finalCta } =
+  const { hero, paths, pillarsSection, pillars, proofStats, waitlist } =
     hubContent;
 
   return (
     <>
       <EducationSection tone="cream">
         <EducationHero
-          eyebrow={hero.eyebrow}
+          eyebrow={
+            <div className="flex items-center gap-3">
+              <Image
+                src="/img/logo.png"
+                alt="Proud Co.Lab"
+                width={100}
+                height={38}
+                className="h-8 w-auto sm:h-9"
+              />
+              <Eyebrow className="mb-0">Growth Center</Eyebrow>
+            </div>
+          }
           headline={hero.headline}
+          subheadline={
+            <>
+              <p>
+                {hero.subheadline.talent.split("RISE").map((part, index, parts) =>
+                  index < parts.length - 1 ? (
+                    <span key={index}>
+                      {part}
+                      <span className="font-extrabold text-proud-navy">RISE</span>
+                    </span>
+                  ) : (
+                    <span key={index}>{part}</span>
+                  )
+                )}
+              </p>
+              <p>
+                {hero.subheadline.society.split("GROW").map((part, index, parts) =>
+                  index < parts.length - 1 ? (
+                    <span key={index}>
+                      {part}
+                      <span className="font-extrabold text-proud-navy">GROW</span>
+                    </span>
+                  ) : (
+                    <span key={index}>{part}</span>
+                  )
+                )}
+              </p>
+            </>
+          }
           image={{
             src: educationImages.hero,
-            alt: "Person working at a desk with laptop and coffee",
+            alt: "Talent and leaders growing together at the Proud Growth Center",
             width: 640,
             height: 520,
           }}
+          cta={hero.cta}
         >
-          {hero.body.map((paragraph) => (
-            <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-          ))}
+          <p>{hero.body}</p>
         </EducationHero>
       </EducationSection>
 
-      <EducationSection tone="light">
-        <SplitSection
-          image={{
-            src: educationImages.frameworkPuzzle,
-            alt: "Four interlocking puzzle pieces representing the Human Intelligence framework",
-            width: 480,
-            height: 400,
-          }}
-        >
-          <SectionLabel>{framework.label}</SectionLabel>
-          <SectionHeadline>{framework.headline}</SectionHeadline>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-proud-navy/90 sm:mt-6 sm:text-base">
-            {framework.intro}
-          </p>
-        </SplitSection>
-        <div className="mx-auto mt-8 grid max-w-5xl gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6">
-          {framework.dimensions.map((dimension, index) => (
-            <DimensionCard
-              key={dimension.title}
-              title={dimension.title}
-              description={dimension.description}
-              iconSrc={educationImages.dimensionIcons[index]}
-            />
-          ))}
-        </div>
-      </EducationSection>
-
-      <EducationSection tone="light-yellow">
+      <EducationSection tone="light-yellow" id="paths" className="scroll-mt-20">
         <div className="mx-auto max-w-3xl text-center">
           <SectionLabel>{paths.label}</SectionLabel>
-          <SectionHeadline className="mx-auto">{paths.headline}</SectionHeadline>
-          <p className="mt-4 text-sm leading-relaxed text-proud-navy/90 sm:mt-6 sm:text-base">
-            {paths.body}
-          </p>
         </div>
         <div className="mx-auto mt-8 grid max-w-5xl gap-6 sm:mt-12 md:grid-cols-2 md:gap-8">
           {paths.cards.map((card) => (
             <PathCard
               key={card.eyebrow}
               eyebrow={card.eyebrow}
+              pathEyebrow={card.pathEyebrow}
               headline={card.headline}
               body={card.body}
               cta={card.cta}
@@ -94,44 +100,58 @@ export default function EducationHubPage() {
         </div>
       </EducationSection>
 
-      <AnnouncementBanner cta={announcement.cta} ctaHref="#waitlist" tone="navy">
-        {announcement.text}
-      </AnnouncementBanner>
-
-      <EducationSection tone="white">
-        <PullQuote
-          quote={founderQuote.quote}
-          attribution={founderQuote.attribution}
-          role={founderQuote.role}
-          avatarSrc={educationImages.founderAvatar}
-          illustrationSrc={educationImages.founderIllustration}
-        />
+      <EducationSection tone="light">
+        <div className="mx-auto max-w-5xl">
+          <SectionLabel>{pillarsSection.label}</SectionLabel>
+          <SectionHeadline className="max-w-2xl">
+            {pillarsSection.headline}
+          </SectionHeadline>
+          <ul className="mt-8 grid gap-4 sm:mt-10 lg:grid-cols-3 lg:gap-5">
+            {pillars.map((pillar, index) => (
+              <li key={pillar.title} className="h-full">
+                <PillarCard
+                  index={index + 1}
+                  title={pillar.title}
+                  body={pillar.body}
+                  icon={pillar.icon}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
       </EducationSection>
 
-      <EducationSection tone="mint" id="testimonials">
-        <SectionLabel>{testimonials.label}</SectionLabel>
-        <p className="mt-4 max-w-xl text-sm italic text-proud-navy/70 sm:text-base">
-          {testimonials.placeholder}
-        </p>
+      <EducationSection tone="cream" padding="compact">
+        <h2 className="sr-only">Research highlights</h2>
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+          {proofStats.map((stat) => (
+            <ProofStat
+              key={stat.source}
+              value={stat.value}
+              detail={stat.detail}
+              source={stat.source}
+            />
+          ))}
+        </div>
       </EducationSection>
 
       <EducationSection tone="navy" id="waitlist" className="scroll-mt-20">
         <div className="grid gap-8 md:gap-10 lg:grid-cols-2 lg:items-start lg:gap-12">
           <div>
-            <SectionHeadline onDark>{finalCta.headline}</SectionHeadline>
-            <p className="mt-4 text-sm leading-relaxed text-white/90 sm:text-base">
-              {finalCta.body}
-            </p>
-            <Button
-              variant="proud"
-              size="cta"
-              className="mt-6 h-auto min-h-11 w-full whitespace-normal bg-proud-gold py-3 text-proud-navy hover:bg-proud-gold/90 sm:w-auto"
-              asChild
-            >
-              <Link href="mailto:hello@proudcolab.com">{finalCta.cta}</Link>
-            </Button>
+            <SectionLabel onDark>{waitlist.eyebrow}</SectionLabel>
+            <SectionHeadline onDark>{waitlist.headline}</SectionHeadline>
+            <div className="mt-4 space-y-3 text-sm leading-relaxed text-proud-on-navy-muted sm:text-base">
+              {waitlist.body.map((paragraph) => (
+                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+              ))}
+            </div>
           </div>
-          <WaitlistForm variant="talent" />
+          <WaitlistForm
+            variant="talent"
+            hideHeading
+            submitLabel={waitlist.submitLabel}
+            formNote={waitlist.formNote}
+          />
         </div>
       </EducationSection>
     </>

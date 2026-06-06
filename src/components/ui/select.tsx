@@ -147,13 +147,14 @@ function SelectScrollUpButton({
   return (
     <SelectPrimitive.ScrollUpButton
       data-slot="select-scroll-up-button"
+      aria-label="Scroll up"
       className={cn(
         "flex cursor-default items-center justify-center py-1",
         className
       )}
       {...props}
     >
-      <ChevronUpIcon className="size-4" />
+      <ChevronUpIcon className="size-4" aria-hidden />
     </SelectPrimitive.ScrollUpButton>
   )
 }
@@ -165,13 +166,14 @@ function SelectScrollDownButton({
   return (
     <SelectPrimitive.ScrollDownButton
       data-slot="select-scroll-down-button"
+      aria-label="Scroll down"
       className={cn(
         "flex cursor-default items-center justify-center py-1",
         className
       )}
       {...props}
     >
-      <ChevronDownIcon className="size-4" />
+      <ChevronDownIcon className="size-4" aria-hidden />
     </SelectPrimitive.ScrollDownButton>
   )
 }

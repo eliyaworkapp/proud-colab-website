@@ -12,13 +12,20 @@ export function SiteFooter() {
         >
           <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
             {footerContent.productLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="text-sm text-white/90 underline-offset-4 hover:text-proud-gold hover:underline"
-                >
-                  {link.label}
-                </Link>
+              <li key={link.label}>
+                {"disabled" in link && link.disabled ? (
+                  <span className="cursor-default text-sm text-proud-on-navy-disabled">
+                    {link.label}{" "}
+                    <span className="font-normal normal-case">(coming soon)</span>
+                  </span>
+                ) : "href" in link ? (
+                  <Link
+                    href={link.href}
+                    className="rounded-sm text-sm text-proud-on-navy-muted underline-offset-4 hover:text-proud-gold-accessible hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring"
+                  >
+                    {link.label}
+                  </Link>
+                ) : null}
               </li>
             ))}
             {footerPolicyLinks
@@ -29,7 +36,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/90 underline-offset-4 hover:text-proud-gold hover:underline"
+                    className="rounded-sm text-sm text-proud-on-navy-muted underline-offset-4 hover:text-proud-gold-accessible hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring"
                   >
                     {link.label}
                   </Link>
@@ -38,7 +45,7 @@ export function SiteFooter() {
             <li>
               <a
                 href={`mailto:${footerContent.email}`}
-                className="text-sm text-white/90 underline-offset-4 hover:text-proud-gold hover:underline"
+                className="rounded-sm text-sm text-proud-on-navy-muted underline-offset-4 hover:text-proud-gold-accessible hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring"
               >
                 Contact
               </a>
@@ -46,11 +53,11 @@ export function SiteFooter() {
           </ul>
         </nav>
 
-        <p className="mt-8 border-t border-white/10 pt-6 text-xs text-white/60">
+        <p className="mt-8 border-t border-white/10 pt-6 text-xs text-proud-on-navy-muted">
           © {new Date().getFullYear()} Proud Co.Lab · {footerContent.location} ·{" "}
           <a
             href="https://proudcolab.com"
-            className="underline-offset-4 hover:text-proud-gold hover:underline"
+            className="rounded-sm underline-offset-4 hover:text-proud-gold-accessible hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring"
           >
             proudcolab.com
           </a>{" "}

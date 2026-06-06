@@ -1,15 +1,23 @@
 export const siteNavLinks = [
+  { href: "/", label: "Proud" },
   { href: "/education", label: "Proud Growth Center" },
-  { href: "#job-dating", label: "Job Dating", badge: "Coming soon" as const },
+  {
+    label: "Job Dating",
+    badge: "coming soon" as const,
+    disabled: true as const,
+  },
+] as const;
+
+export const siteSocialLinks = [
   {
     href: "https://www.instagram.com/proudcolab",
-    label: "IG",
-    external: true,
+    label: "Instagram",
+    icon: "instagram" as const,
   },
   {
     href: "https://www.linkedin.com/company/proudcolab",
     label: "LinkedIn",
-    external: true,
+    icon: "linkedin" as const,
   },
 ] as const;
 
@@ -31,6 +39,7 @@ export const heroContent = {
 
 export const pathSliderContent = {
   id: "path-slider",
+  headline: "Paths for Talent and Societies",
   tabs: [
     {
       id: "talent",
@@ -122,27 +131,37 @@ export const whyProudContent = {
     {
       number: "01",
       title: "Built for Inclusion",
+      image: "/img/build-for-inclusion.png",
+      imageAlt: "Illustration of diverse people connected in an inclusive workplace",
       description:
         "Every person deserves to show up fully, regardless of who they love, how they identify, where they come from, or what they look like. We connect Talent with organisations that don't just tolerate differences. They're built on it.",
     },
     {
       number: "02",
       title: "Proud Rise",
+      image: "/img/smart-discovery.png",
+      imageAlt: "Illustration representing personal discovery and growth",
       description:
         "For the person who knows something needs to change but hasn't had the space, the structure, or the support to act on it. A 6 week coaching programme to discover who you are, align with your calling, and build the financial freedom to live it. For Talent ready to stop surviving their career and start owning it.",
       href: "/education/hi-amplifier/talent",
+      linkLabel: "Learn more about Proud Rise",
     },
     {
       number: "03",
       title: "Proud Leadership Coaching",
+      image: "/img/proud-leadership-coaching.png",
+      imageAlt: "Illustration of inclusive leadership coaching",
       description:
         "Your competitors are outperforming you. The gap isn't technology, budget, or strategy. It's the perspectives in your organisation that don't feel valued yet. A 12 week programme for organisations ready to perform at their highest potential.",
       href: "/education/hi-amplifier/societies",
+      linkLabel: "Learn more about Proud Leadership Coaching",
     },
     {
       id: "job-dating",
       number: "04",
       title: "Job Dating",
+      image: "/img/privacy-first-matching.png",
+      imageAlt: "Illustration of anonymous skills-based job matching",
       description:
         "Anonymous profiles. Skills based matching. Minimum bias in the infrastructure. Talent found for what they can do but not filtered out for who they are. Where skills beat stereotypes. Built into every hire.",
       badge: "Coming soon",
@@ -159,6 +178,7 @@ export const waitlistContent = {
     "Join the waitlist. Be the first to know when the doors open.",
   ],
   form: {
+    emailLabel: "Email address",
     emailPlaceholder: "Your email address",
     submitLabel: "Take the first step →",
     note: "You'll receive a personal note from Kayleb the moment you sign up. No spam. No pressure. Just the beginning.",
@@ -176,7 +196,7 @@ export const footerContent = {
       href: "/education/hi-amplifier/societies",
       label: "Leadership Coaching",
     },
-    { href: "#job-dating", label: "Job Dating" },
+    { label: "Job Dating", disabled: true as const },
   ],
   tagline: "Where skills beat stereotypes.",
   location: "Paris",

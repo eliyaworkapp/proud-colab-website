@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { whyProudContent } from "@/content/landing";
 import { cn } from "@/lib/utils";
@@ -5,55 +6,79 @@ import { cn } from "@/lib/utils";
 export function WhyProudSection() {
   return (
     <section id={whyProudContent.id} className="bg-proud-light-blue">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold uppercase tracking-wide text-proud-sage">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-proud-sage">
             {whyProudContent.subheadline}
           </p>
-          <h2 className="mt-2 text-balance text-2xl font-extrabold uppercase tracking-tight text-proud-dark-blue sm:text-3xl md:text-4xl">
+          <h2 className="mt-2 text-balance text-2xl font-extrabold uppercase tracking-tight text-proud-dark-blue sm:text-3xl">
             {whyProudContent.headline}
           </h2>
-          <p className="mt-4 text-proud-dark-blue/80 italic">
+          <p className="mt-3 text-sm leading-relaxed text-proud-text-muted italic sm:text-base">
             {whyProudContent.tagline}
           </p>
         </div>
 
-        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:gap-10">
-          {whyProudContent.products.map((product) => (
-            <article
-              key={product.title}
-              id={"id" in product ? product.id : undefined}
-              className="rounded-2xl border border-proud-dark-blue/10 bg-white p-6 shadow-sm sm:p-8"
-            >
-              <div className="mb-3 flex items-center gap-3">
-                <span className="text-sm font-bold text-proud-gold">
-                  {product.number}
-                </span>
-                <h3 className="text-lg font-bold text-proud-dark-blue sm:text-xl">
-                  {product.title}
-                </h3>
-                {"badge" in product && product.badge ? (
-                  <span className="rounded-full bg-proud-navy/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-proud-navy">
-                    {product.badge}
-                  </span>
-                ) : null}
-              </div>
-              <p className="text-sm leading-relaxed text-proud-dark-blue/80 sm:text-base">
-                {product.description}
-              </p>
-              {"href" in product && product.href ? (
-                <Link
-                  href={product.href}
+        <ul className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4">
+          {whyProudContent.products.map((product) => {
+            const hasLink = "href" in product && product.href;
+
+            return (
+              <li key={product.title} id={"id" in product ? product.id : undefined}>
+                <article
                   className={cn(
-                    "mt-4 inline-block text-sm font-semibold text-proud-sage underline-offset-4 hover:underline"
+                    "group h-full rounded-xl bg-white p-4 ring-1 ring-proud-navy/[0.06] transition-[box-shadow,ring-color] sm:p-5",
+                    hasLink && "hover:ring-proud-sage/25 hover:shadow-sm"
                   )}
                 >
-                  Learn more →
-                </Link>
-              ) : null}
-            </article>
-          ))}
-        </div>
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
+                    <Image
+                      src={product.image}
+                      alt={product.imageAlt}
+                      width={64}
+                      height={64}
+                      className="size-14 shrink-0 object-contain sm:size-16"
+                    />
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                        <span className="text-[11px] font-bold tabular-nums tracking-widest text-proud-gold">
+                          {product.number}
+                        </span>
+                        <h3 className="text-sm font-bold leading-snug text-proud-dark-blue sm:text-[15px]">
+                          {product.title}
+                        </h3>
+                        {"badge" in product && product.badge ? (
+                          <span className="text-[11px] font-semibold normal-case text-proud-sage">
+                            ({product.badge})
+                          </span>
+                        ) : null}
+                      </div>
+
+                      <p className="mt-2 text-[13px] leading-relaxed text-proud-text-muted sm:text-sm">
+                        {product.description}
+                      </p>
+
+                      {hasLink ? (
+                        <Link
+                          href={product.href}
+                          className="mt-3 inline-flex items-center gap-1 rounded-sm text-[11px] font-semibold uppercase tracking-wider text-proud-sage transition-colors group-hover:text-proud-navy focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring"
+                        >
+                          {"linkLabel" in product
+                            ? product.linkLabel
+                            : "Learn more"}
+                          <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
+                            →
+                          </span>
+                        </Link>
+                      ) : null}
+                    </div>
+                  </div>
+                </article>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
