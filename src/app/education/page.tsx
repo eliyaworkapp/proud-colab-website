@@ -71,8 +71,8 @@ export default function EducationHubPage() {
           image={{
             src: educationImages.hero,
             alt: "Talent and leaders growing together at the Proud Growth Center",
-            width: 640,
-            height: 520,
+            width: 555,
+            height: 380,
           }}
           cta={hero.cta}
         >
@@ -95,6 +95,7 @@ export default function EducationHubPage() {
               cta={card.cta}
               href={card.href}
               imageSrc={educationImages[card.imageKey]}
+              imageBg={card.imageBg}
             />
           ))}
         </div>

@@ -379,6 +379,11 @@ export function PullQuote({
   );
 }
 
+const pathCardImageBg = {
+  talent: "bg-proud-talent-card-bg",
+  societies: "bg-proud-societies-card-bg",
+} as const;
+
 export function PathCard({
   eyebrow,
   pathEyebrow,
@@ -387,6 +392,7 @@ export function PathCard({
   cta,
   href,
   imageSrc,
+  imageBg = "talent",
 }: {
   eyebrow: string;
   pathEyebrow?: string;
@@ -395,18 +401,21 @@ export function PathCard({
   cta: string;
   href: string;
   imageSrc?: string;
+  imageBg?: keyof typeof pathCardImageBg;
 }) {
   return (
-    <Card className="h-full overflow-hidden border-proud-navy/15 bg-white shadow-md">
+    <Card className="h-full gap-0 overflow-hidden border-proud-navy/15 bg-white py-0 shadow-md">
       <CardContent className="flex h-full flex-col gap-4 p-0">
         {imageSrc ? (
-          <div className="relative aspect-[10/7] w-full overflow-hidden bg-proud-light-blue/50">
+          <div
+            className={`relative aspect-[10/7] w-full overflow-hidden ${pathCardImageBg[imageBg]}`}
+          >
             <Image
               src={imageSrc}
               alt=""
-              width={400}
-              height={280}
-              className="h-full w-full object-cover"
+              width={490}
+              height={504}
+              className="h-full w-full object-contain p-4 sm:p-6"
             />
           </div>
         ) : null}

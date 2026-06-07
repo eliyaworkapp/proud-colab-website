@@ -1,14 +1,14 @@
 export const educationNavLinks = [
   { href: "/education", label: "Proud Growth Center" },
-  { href: "/education/hi-amplifier/talent", label: "Proud Rise" },
-  { href: "/education/hi-amplifier/societies", label: "Leadership Coaching" },
+  { href: "/education#waitlist", label: "Proud Rise" },
+  { href: "/education#waitlist", label: "Leadership Coaching" },
 ] as const;
 
 export const educationImages = {
-  hero: "https://placehold.co/640x520/png",
+  hero: "/img/banner-2.png",
   frameworkPuzzle: "https://placehold.co/480x400/png",
-  pathIndividual: "https://placehold.co/400x280/png",
-  pathOrganisation: "https://placehold.co/400x280/png",
+  pathIndividual: "/img/talent.png",
+  pathOrganisation: "/img/societies.png",
   dimensionIcons: [
     "https://placehold.co/48x48/png",
     "https://placehold.co/48x48/png",
@@ -42,8 +42,9 @@ export const hubContent = {
           "You already have everything you need. This is where you learn to use it.",
         body: "Proud Rise is a 6 week coaching programme for people ready to stop surviving and hiding. It's time to start owning it. Discover who you are. Align with your calling. Build the financial freedom to live it.",
         cta: "Begin my rise →",
-        href: "/education/hi-amplifier/talent",
+        href: "#waitlist",
         imageKey: "pathIndividual" as const,
+        imageBg: "talent" as const,
       },
       {
         eyebrow: "For Societies",
@@ -53,7 +54,8 @@ export const hubContent = {
         body: "Proud Leadership Coaching is a 12 week programme for organisations ready to close the gap between the culture they claim and the one their culture actually transforms. Build the leaders. Hear every voice. Grow to your highest potential.",
         cta: "Transform my Society →",
         imageKey: "pathOrganisation" as const,
-        href: "/education/hi-amplifier/societies",
+        imageBg: "societies" as const,
+        href: "#waitlist",
       },
     ],
   },
