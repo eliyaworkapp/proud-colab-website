@@ -1,4 +1,5 @@
 import { credibilityStats } from "@/content/landing";
+import { cn } from "@/lib/utils";
 
 export function CredibilityStripSection() {
   return (
@@ -10,16 +11,27 @@ export function CredibilityStripSection() {
         Credibility highlights
       </h2>
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-2 sm:gap-10 sm:px-6 lg:px-8">
-        {credibilityStats.map((stat) => (
-          <div key={stat.label} className="text-center">
-            <p className="text-2xl font-extrabold text-proud-navy sm:text-3xl">
-              {stat.value}
-            </p>
-            <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-proud-text-subtle sm:text-sm">
-              {stat.label}
-            </p>
-          </div>
-        ))}
+        {credibilityStats.map((stat) => {
+          const isLongLabel = stat.value === "39%";
+
+          return (
+            <div key={stat.label} className="text-center">
+              <p className="text-2xl font-extrabold text-proud-navy sm:text-3xl">
+                {stat.value}
+              </p>
+              <p
+                className={cn(
+                  "mt-1 text-proud-text-subtle",
+                  isLongLabel
+                    ? "mx-auto max-w-xs text-sm font-medium normal-case leading-relaxed"
+                    : "text-xs font-semibold uppercase tracking-wide sm:text-sm"
+                )}
+              >
+                {stat.label}
+              </p>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

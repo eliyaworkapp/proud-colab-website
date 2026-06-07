@@ -10,12 +10,12 @@ export const siteNavLinks = [
 
 export const siteSocialLinks = [
   {
-    href: "https://www.instagram.com/proudcolab",
+    href: "https://www.instagram.com/proud_co.lab?igsh=MTl3YXV4OHJwYXUyaA%3D%3D&utm_source=qr",
     label: "Instagram",
     icon: "instagram" as const,
   },
   {
-    href: "https://www.linkedin.com/company/proudcolab",
+    href: "https://www.linkedin.com/company/proud-co-lab/",
     label: "LinkedIn",
     icon: "linkedin" as const,
   },
@@ -32,7 +32,7 @@ export const heroContent = {
   subheading:
     "When employees are unhappy, it costs the global economy $438 billion. The fix isn't a policy. It's belonging.",
   subheadingSource: "Gallup, State of the Global Workplace, 2025",
-  body: "Proud Co.Lab is a platform built to transform workplace culture. So every individual inside can show up fully, speak freely, regardless of who they love, how they identify, where they come from, or what they look like, and bring their best work. Every day.",
+  body: "Proud Co.Lab is a platform built to transform workplace culture. So every individual inside can show up fully, speak freely, regardless of who they love, how they identify, where they come from, what they look like, or how their mind and body work and bring their best work. Every day.",
   primaryCta: { href: "#waitlist", label: "Ready to rise up" },
   secondaryCta: { href: "#path-slider", label: "Find your path →" },
 } as const;
@@ -83,7 +83,7 @@ export const pathSliderContent = {
             "We develop leaders with human intelligence to build cultures where every person actually thrives.",
           cta: {
             href: "/education/hi-amplifier/societies",
-            label: "Transform my Society",
+            label: "Transform my companies",
           },
         },
         {
@@ -94,7 +94,7 @@ export const pathSliderContent = {
             "Inclusion doesn't start with policy. It starts with a leader who knows themselves.",
           cta: {
             href: "/education/hi-amplifier/societies",
-            label: "Transform my Society",
+            label: "Transform my companies",
           },
         },
         {
@@ -102,11 +102,11 @@ export const pathSliderContent = {
           pain: "My competitors are outperforming me. The gap isn't technology, budget, or strategy. It's the perspectives in my organisation that do not feel valued.",
           solutionLabel: "What Proud Leadership Coaching does",
           solution:
-            "The most diverse leadership teams outperform by 39%. Not because of policy — because every voice in the room is actually heard. Proud Co.Lab builds the culture that closes that gap.",
+            "The most diverse leadership teams outperform by 39%. Not because of policy, because every voice in the room is actually heard. Proud Co.Lab builds the culture that closes that gap.",
           source: "McKinsey, Diversity Matters Even More, 2023",
           cta: {
             href: "/education/hi-amplifier/societies",
-            label: "Transform my Society",
+            label: "Transform my companies",
           },
         },
       ],
@@ -116,9 +116,13 @@ export const pathSliderContent = {
 
 export const credibilityStats = [
   { value: "4+", label: "Years in development" },
-  { value: "39%", label: "Performance uplift" },
+  {
+    value: "39%",
+    label:
+      "The most diverse leadership teams most likely outperforms by 39%!",
+  },
   { value: "July 2025", label: "First cohort opens" },
-  { value: "12–15", label: "People per cohort" },
+  { value: "LIVE sessions", label: "and community" },
 ] as const;
 
 export const whyProudContent = {
@@ -126,7 +130,7 @@ export const whyProudContent = {
   headline: "Three Products. One Ecosystem.",
   subheadline: "Why Proud?",
   tagline:
-    "Built for humans. Built for the societies. Built for the world they create together.",
+    "Built for humans. Built for societies. Built for the world they create together.",
   products: [
     {
       number: "01",
@@ -167,6 +171,23 @@ export const whyProudContent = {
       badge: "Coming soon",
     },
   ],
+} as const;
+
+export const aboutProudContent = {
+  id: "about-proud",
+  headline: "About Proud",
+  body: [
+    "Proud Co Lab is a human resources platform built on the belief that workplaces thrive when people are seen for who they are and what they can do.",
+    "We combine AI-powered matching, privacy-first hiring, and Proud Leadership Coaching to help organisations build cultures where diversity is celebrated and talent is valued for skills over stereotypes.",
+    "Founded with a mission to transform workplace culture, we connect inclusive employers with exceptional talent across gender, culture, ability, age, and identity.",
+  ],
+  cta: { href: "/about", label: "Meet the Team" },
+  image: {
+    src: "/img/about-the-team.png",
+    alt: "Proud Co.Lab team members",
+    width: 640,
+    height: 520,
+  },
 } as const;
 
 export const waitlistContent = {

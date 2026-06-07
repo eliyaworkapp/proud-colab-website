@@ -51,7 +51,7 @@ export const hubContent = {
         headline:
           "The cultures that outperform aren't built by accident. It's built with intent.",
         body: "Proud Leadership Coaching is a 12 week programme for organisations ready to close the gap between the culture they claim and the one their culture actually transforms. Build the leaders. Hear every voice. Grow to your highest potential.",
-        cta: "Transform my Society →",
+        cta: "Transform my companies →",
         imageKey: "pathOrganisation" as const,
         imageBg: "societies" as const,
         href: "#waitlist-society",
@@ -82,12 +82,13 @@ export const hubContent = {
   proofStats: [
     {
       value: "$438 billion",
-      detail: "lost to disengagement in 2024.",
+      detail: "Lost globally…",
       source: "Gallup, State of the Global Workplace, 2025",
     },
     {
       value: "39%",
-      detail: "more likely to outperform. The most diverse leadership teams.",
+      detail:
+        "The most diverse leadership teams most likely outperforms by 39%!",
       source: "McKinsey, Diversity Matters Even More, 2023",
     },
     {

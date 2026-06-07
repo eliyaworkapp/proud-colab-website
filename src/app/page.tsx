@@ -1,3 +1,4 @@
+import { AboutProudSection } from "@/components/landing/about-proud-section";
 import { HeroSection } from "@/components/landing/hero-section";
 import { PathSliderSection } from "@/components/landing/path-slider-section";
 import { CredibilityStripSection } from "@/components/landing/credibility-strip-section";
@@ -11,6 +12,7 @@ export default function Home() {
       <PathSliderSection />
       <CredibilityStripSection />
       <WhyProudSection />
+      <AboutProudSection />
       <WaitlistSection />
     </>
   );
