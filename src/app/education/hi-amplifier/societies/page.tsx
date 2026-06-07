@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function SocietiesPage() {
-  redirect("/education");
+  redirect("/education#waitlist-society");
 }

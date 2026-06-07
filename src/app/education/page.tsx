@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { educationImages, hubContent } from "@/content/education";
 import {
   EducationHero,
   EducationSection,
-  Eyebrow,
   PathCard,
   PillarCard,
   ProofStat,
   SectionHeadline,
   SectionLabel,
 } from "@/components/education/education-ui";
-import { WaitlistForm } from "@/components/education/waitlist-form";
+import {
+  WAITLIST_SECTION_ID,
+  WaitlistTabs,
+} from "@/components/education/waitlist-tabs";
 
 export const metadata: Metadata = {
   title: "Proud Growth Center | Proud Co.Lab",
   description:
-    "Where growth gets real — Proud Rise and Proud Leadership Coaching for Talent and Societies ready to stop surviving and start growing.",
+    "Where growth gets real. Proud Rise and Proud Leadership Coaching for Talent and Societies ready to stop surviving and start growing.",
 };
 
 export default function EducationHubPage() {
@@ -27,18 +28,7 @@ export default function EducationHubPage() {
     <>
       <EducationSection tone="cream">
         <EducationHero
-          eyebrow={
-            <div className="flex items-center gap-3">
-              <Image
-                src="/img/logo.png"
-                alt="Proud Co.Lab"
-                width={100}
-                height={38}
-                className="h-8 w-auto sm:h-9"
-              />
-              <Eyebrow className="mb-0">Growth Center</Eyebrow>
-            </div>
-          }
+          eyebrow="Growth Center"
           headline={hero.headline}
           subheadline={
             <>
@@ -81,10 +71,7 @@ export default function EducationHubPage() {
       </EducationSection>
 
       <EducationSection tone="light-yellow" id="paths" className="scroll-mt-20">
-        <div className="mx-auto max-w-3xl text-center">
-          <SectionLabel>{paths.label}</SectionLabel>
-        </div>
-        <div className="mx-auto mt-8 grid max-w-5xl gap-6 sm:mt-12 md:grid-cols-2 md:gap-8">
+        <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 md:gap-8">
           {paths.cards.map((card) => (
             <PathCard
               key={card.eyebrow}
@@ -136,7 +123,11 @@ export default function EducationHubPage() {
         </div>
       </EducationSection>
 
-      <EducationSection tone="navy" id="waitlist" className="scroll-mt-20">
+      <EducationSection
+        tone="navy"
+        id={WAITLIST_SECTION_ID}
+        className="scroll-mt-20"
+      >
         <div className="grid gap-8 md:gap-10 lg:grid-cols-2 lg:items-start lg:gap-12">
           <div>
             <SectionLabel onDark>{waitlist.eyebrow}</SectionLabel>
@@ -147,9 +138,7 @@ export default function EducationHubPage() {
               ))}
             </div>
           </div>
-          <WaitlistForm
-            variant="talent"
-            hideHeading
+          <WaitlistTabs
             submitLabel={waitlist.submitLabel}
             formNote={waitlist.formNote}
           />
