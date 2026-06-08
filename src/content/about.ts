@@ -163,6 +163,7 @@ export const aboutPageContent = {
         name: "Lucy Vittrup Christensen, MA",
         title: "Chief of Growth",
         photoPlaceholderLabel: "Lucy Vittrup Christensen",
+        photo: "/headshots/lucy.jpg",
         bio: [
           "Lucy is a psychotherapist and leadership coach with 25+ years working with founders, executives, and public figures through high-functioning collapse.",
           "She designed the Proud growth center together with Kayleb, grounded in emotional intelligence, psychological safety, and real workplace transformation. Not compliance training. Behavioural change that lasts. The person in the room when the real work begins.",
