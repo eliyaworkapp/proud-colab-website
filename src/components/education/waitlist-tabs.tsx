@@ -2,51 +2,41 @@
 
 import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
 import { WaitlistForm } from "@/components/education/waitlist-form";
+import {
+  audienceFromHash,
+  hashForAudience,
+  isWaitlistHash,
+  scrollToWaitlistSection,
+  type WaitlistAudience,
+} from "@/lib/waitlist-navigation";
 import { cn } from "@/lib/utils";
 
-export const WAITLIST_SECTION_ID = "waitlist";
-
-export type WaitlistAudience = "talent" | "organisation";
+export { WAITLIST_SECTION_ID } from "@/lib/waitlist-navigation";
 
 const TABS: { id: WaitlistAudience; label: string }[] = [
   { id: "talent", label: "For Talent" },
   { id: "organisation", label: "For organisations" },
 ];
 
-const WAITLIST_HASHES = new Set([
-  "waitlist",
-  "waitlist-talent",
-  "waitlist-organisation",
-  "waitlist-society",
-]);
-
-function audienceFromHash(hash: string): WaitlistAudience {
-  const normalized = hash.replace(/^#/, "");
-  if (
-    normalized === "waitlist-organisation" ||
-    normalized === "waitlist-society"
-  ) {
-    return "organisation";
+function readAudienceFromLocation(): WaitlistAudience {
+  if (typeof window === "undefined") {
+    return "talent";
   }
-  return "talent";
-}
 
-function hashForAudience(audience: WaitlistAudience): string {
-  return audience === "talent" ? "waitlist-talent" : "waitlist-organisation";
-}
-
-function isWaitlistHash(hash: string): boolean {
-  return WAITLIST_HASHES.has(hash.replace(/^#/, ""));
+  return isWaitlistHash(window.location.hash)
+    ? audienceFromHash(window.location.hash)
+    : "talent";
 }
 
 export function WaitlistTabs({
-  submitLabel,
+  submitLabels,
   formNote,
 }: {
-  submitLabel: string;
+  submitLabels: { talent: string; organisation: string };
   formNote: string;
 }) {
-  const [activeAudience, setActiveAudience] = useState<WaitlistAudience>("talent");
+  const [activeAudience, setActiveAudience] =
+    useState<WaitlistAudience>(readAudienceFromLocation);
 
   const syncFromHash = useCallback((hash: string, scroll: boolean) => {
     if (!isWaitlistHash(hash)) {
@@ -56,9 +46,7 @@ export function WaitlistTabs({
     setActiveAudience(audienceFromHash(hash));
 
     if (scroll) {
-      document
-        .getElementById(WAITLIST_SECTION_ID)
-        ?.scrollIntoView({ behavior: "smooth" });
+      scrollToWaitlistSection();
     }
   }, []);
 
@@ -152,7 +140,7 @@ export function WaitlistTabs({
           key={activeAudience}
           variant={activeAudience}
           hideHeading
-          submitLabel={submitLabel}
+          submitLabel={submitLabels[activeAudience]}
           formNote={formNote}
         />
       </div>

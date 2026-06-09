@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { WaitlistRedirect } from "@/components/education/waitlist-redirect";
 
 export default function OrganisationsPage() {
-  redirect("/education#waitlist-organisation");
+  return <WaitlistRedirect audience="organisation" />;
 }
