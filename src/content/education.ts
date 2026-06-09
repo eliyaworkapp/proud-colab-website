@@ -109,7 +109,10 @@ export const hubContent = {
       "Whether you're ready to grow into your potential or build a culture where others can do the same, this is where it begins.",
       "Join the waitlist and be first to hear when applications open.",
     ],
-    submitLabel: "Begin my rise →",
+    submitLabels: {
+      talent: "Begin my rise →",
+      organisation: "Transform my organisation →",
+    },
     formNote:
       'You\'ll receive a personal note from our founder "Kayleb" the moment you sign up. No spam. No pressure. Just the beginning.',
   },

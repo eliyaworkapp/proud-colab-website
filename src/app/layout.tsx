@@ -18,6 +18,15 @@ export const metadata: Metadata = {
   title: "Proud Co.Lab | Feel at Home, at Work",
   description:
     "A platform built to transform workplace culture — so every individual can show up fully, speak freely, and bring their best work. Every day.",
+  icons: {
+    icon: [
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicon-512x512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/favicon-192x192.png",
+    shortcut: "/favicon.png",
+  },
 };
 
 export default function RootLayout({

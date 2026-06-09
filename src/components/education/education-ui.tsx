@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { WaitlistHashLink } from "@/components/education/waitlist-hash-link";
+import { isWaitlistHashHref } from "@/lib/waitlist-navigation";
 import {
   BookOpen,
   Rocket,
@@ -440,7 +442,11 @@ export function PathCard({
             className="h-auto min-h-11 w-full whitespace-normal px-4 py-3 text-center text-xs leading-snug sm:text-sm"
             asChild
           >
-            <Link href={href}>{cta}</Link>
+            {isWaitlistHashHref(href) ? (
+              <WaitlistHashLink href={href}>{cta}</WaitlistHashLink>
+            ) : (
+              <Link href={href}>{cta}</Link>
+            )}
           </Button>
         </div>
       </CardContent>

@@ -144,7 +144,7 @@ export default function EducationHubPage() {
             </div>
           </div>
           <WaitlistTabs
-            submitLabel={waitlist.submitLabel}
+            submitLabels={waitlist.submitLabels}
             formNote={waitlist.formNote}
           />
         </div>
