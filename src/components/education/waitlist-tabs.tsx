@@ -2,16 +2,12 @@
 
 import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
 import { WaitlistForm } from "@/components/education/waitlist-form";
+import type { SiteContent } from "@/content";
 import { cn } from "@/lib/utils";
 
 export const WAITLIST_SECTION_ID = "waitlist";
 
 export type WaitlistAudience = "talent" | "organisation";
-
-const TABS: { id: WaitlistAudience; label: string }[] = [
-  { id: "talent", label: "For Talent" },
-  { id: "organisation", label: "For organisations" },
-];
 
 const WAITLIST_HASHES = new Set([
   "waitlist",
@@ -42,10 +38,23 @@ function isWaitlistHash(hash: string): boolean {
 export function WaitlistTabs({
   submitLabel,
   formNote,
+  formsContent,
+  talentWaitlistReasons,
+  organisationSizeOptions,
+  locale,
 }: {
   submitLabel: string;
   formNote: string;
+  formsContent: SiteContent["formsContent"];
+  talentWaitlistReasons: readonly string[];
+  organisationSizeOptions: readonly string[];
+  locale: string;
 }) {
+  const tabs: { id: WaitlistAudience; label: string }[] = [
+    { id: "talent", label: formsContent.waitlistTabs.talent },
+    { id: "organisation", label: formsContent.waitlistTabs.organisation },
+  ];
+
   const [activeAudience, setActiveAudience] = useState<WaitlistAudience>("talent");
 
   const syncFromHash = useCallback((hash: string, scroll: boolean) => {
@@ -91,23 +100,23 @@ export function WaitlistTabs({
 
     switch (event.key) {
       case "ArrowLeft":
-        nextIndex = (index - 1 + TABS.length) % TABS.length;
+        nextIndex = (index - 1 + tabs.length) % tabs.length;
         break;
       case "ArrowRight":
-        nextIndex = (index + 1) % TABS.length;
+        nextIndex = (index + 1) % tabs.length;
         break;
       case "Home":
         nextIndex = 0;
         break;
       case "End":
-        nextIndex = TABS.length - 1;
+        nextIndex = tabs.length - 1;
         break;
       default:
         return;
     }
 
     event.preventDefault();
-    const nextAudience = TABS[nextIndex].id;
+    const nextAudience = tabs[nextIndex].id;
     selectAudience(nextAudience);
     document.getElementById(`waitlist-tab-${nextAudience}`)?.focus();
   }
@@ -116,10 +125,10 @@ export function WaitlistTabs({
     <div>
       <div
         role="tablist"
-        aria-label="Waitlist audience"
+        aria-label={formsContent.waitlistTabs.ariaLabel}
         className="mb-4 flex flex-wrap gap-2"
       >
-        {TABS.map((tab, index) => (
+        {tabs.map((tab, index) => (
           <button
             key={tab.id}
             id={`waitlist-tab-${tab.id}`}
@@ -154,6 +163,10 @@ export function WaitlistTabs({
           hideHeading
           submitLabel={submitLabel}
           formNote={formNote}
+          formsContent={formsContent}
+          talentWaitlistReasons={talentWaitlistReasons}
+          organisationSizeOptions={organisationSizeOptions}
+          locale={locale}
         />
       </div>
     </div>

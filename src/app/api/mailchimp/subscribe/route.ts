@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { getContent } from "@/content";
 import type { MailchimpFormType } from "@/lib/mailchimp/constants";
 import { subscribeToMailchimp } from "@/lib/mailchimp/subscribe";
 
@@ -14,22 +15,44 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
+function getLocale(body: unknown): string | undefined {
+  if (
+    typeof body === "object" &&
+    body !== null &&
+    "locale" in body &&
+    isNonEmptyString((body as { locale: unknown }).locale)
+  ) {
+    return (body as { locale: string }).locale;
+  }
+  return undefined;
+}
+
+function apiErrors(locale?: string) {
+  return getContent(locale ?? "en").chromeContent.apiErrors;
+}
+
 export async function POST(request: Request) {
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+    return NextResponse.json(
+      { error: apiErrors().invalidJson },
+      { status: 400 }
+    );
   }
 
+  const locale = getLocale(body);
+  const errors = apiErrors(locale);
+
   if (typeof body !== "object" || body === null || !("formType" in body)) {
-    return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
+    return NextResponse.json({ error: errors.invalidPayload }, { status: 400 });
   }
 
   const { formType } = body as { formType: unknown };
 
   if (!isNonEmptyString(formType) || !FORM_TYPES.has(formType as MailchimpFormType)) {
-    return NextResponse.json({ error: "Invalid form type" }, { status: 400 });
+    return NextResponse.json({ error: errors.invalidFormType }, { status: 400 });
   }
 
   const email =
@@ -38,7 +61,10 @@ export async function POST(request: Request) {
       : null;
 
   if (!email || !email.includes("@")) {
-    return NextResponse.json({ error: "Valid email is required" }, { status: 400 });
+    return NextResponse.json(
+      { error: errors.validEmailRequired },
+      { status: 400 }
+    );
   }
 
   let payload;
@@ -55,12 +81,18 @@ export async function POST(request: Request) {
         : null;
 
     if (!name || !message) {
-      return NextResponse.json({ error: "Missing fields" }, { status: 400 });
+      return NextResponse.json({ error: errors.missingFields }, { status: 400 });
     }
 
-    payload = { formType: "contact" as const, email, name, message };
+    payload = {
+      formType: "contact" as const,
+      email,
+      name,
+      message,
+      locale,
+    };
   } else if (formType === "waitlist") {
-    payload = { formType: "waitlist" as const, email };
+    payload = { formType: "waitlist" as const, email, locale };
   } else if (formType === "talent") {
     const firstName =
       "firstName" in body &&
@@ -79,7 +111,7 @@ export async function POST(request: Request) {
         : null;
 
     if (!firstName || !reason || !country) {
-      return NextResponse.json({ error: "Missing fields" }, { status: 400 });
+      return NextResponse.json({ error: errors.missingFields }, { status: 400 });
     }
 
     payload = {
@@ -88,6 +120,7 @@ export async function POST(request: Request) {
       firstName,
       reason,
       country,
+      locale,
     };
   } else {
     const firstName =
@@ -116,7 +149,7 @@ export async function POST(request: Request) {
         : undefined;
 
     if (!firstName || !organisation || !role || !organisationSize) {
-      return NextResponse.json({ error: "Missing fields" }, { status: 400 });
+      return NextResponse.json({ error: errors.missingFields }, { status: 400 });
     }
 
     payload = {
@@ -127,6 +160,7 @@ export async function POST(request: Request) {
       role,
       organisationSize,
       challenge,
+      locale,
     };
   }
 
@@ -134,10 +168,7 @@ export async function POST(request: Request) {
 
   if (!result.ok) {
     const status = result.reason === "config" ? 503 : 502;
-    return NextResponse.json(
-      { error: "Unable to save your details. Please try again later." },
-      { status }
-    );
+    return NextResponse.json({ error: errors.unableToSave }, { status });
   }
 
   return NextResponse.json({ ok: true });

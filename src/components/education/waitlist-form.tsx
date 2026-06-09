@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { FormConsentNote } from "@/components/forms/form-consent-note";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
@@ -10,12 +11,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { FormConsentNote } from "@/components/forms/form-consent-note";
+import type { SiteContent } from "@/content";
 import { cn } from "@/lib/utils";
-import {
-  organisationSizeOptions,
-  talentWaitlistReasons,
-} from "@/content/education";
 
 const inputClass =
   "min-h-11 w-full rounded-lg border border-proud-navy/20 bg-white px-4 py-2.5 text-base text-proud-navy outline-none transition-colors placeholder:text-proud-placeholder focus-visible:border-proud-sage focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring sm:text-sm";
@@ -24,15 +21,6 @@ const labelClass = "mb-1.5 text-sm font-semibold text-proud-navy";
 
 const selectTriggerClass =
   "h-11 w-full min-h-11 border-proud-navy/20 bg-white text-proud-navy shadow-xs focus-visible:border-proud-sage focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring data-[placeholder]:text-proud-placeholder";
-
-const countryOptions = [
-  { value: "AU", label: "Australia" },
-  { value: "NZ", label: "New Zealand" },
-  { value: "US", label: "United States" },
-  { value: "GB", label: "United Kingdom" },
-  { value: "FR", label: "France" },
-  { value: "OTHER", label: "Other" },
-] as const;
 
 type WaitlistVariant = "talent" | "organisation";
 
@@ -98,13 +86,22 @@ export function WaitlistForm({
   submitLabel,
   formNote,
   hideHeading,
+  formsContent,
+  talentWaitlistReasons,
+  organisationSizeOptions,
+  locale,
 }: {
   variant: WaitlistVariant;
   className?: string;
   submitLabel?: string;
   formNote?: string;
   hideHeading?: boolean;
+  formsContent: SiteContent["formsContent"];
+  talentWaitlistReasons: readonly string[];
+  organisationSizeOptions: readonly string[];
+  locale: string;
 }) {
+  const { waitlist } = formsContent;
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -118,10 +115,10 @@ export function WaitlistForm({
 
     const errors: Record<string, string> = {};
     if (variant === "talent") {
-      if (!reason) errors.reason = "Please select what brings you here.";
-      if (!country) errors.country = "Please select your country.";
+      if (!reason) errors.reason = waitlist.validation.reason;
+      if (!country) errors.country = waitlist.validation.country;
     } else if (!organisationSize) {
-      errors.organisationSize = "Please select your organisation size.";
+      errors.organisationSize = waitlist.validation.organisationSize;
     }
 
     if (Object.keys(errors).length > 0) {
@@ -144,6 +141,7 @@ export function WaitlistForm({
             email: data.get("email"),
             reason: data.get("reason") ?? reason,
             country: data.get("country") ?? country,
+            locale,
           }
         : {
             formType: "organisation" as const,
@@ -153,6 +151,7 @@ export function WaitlistForm({
             role: data.get("role"),
             organisationSize: data.get("organisationSize") ?? organisationSize,
             challenge: data.get("challenge"),
+            locale,
           };
 
     try {
@@ -163,17 +162,13 @@ export function WaitlistForm({
       });
 
       if (!response.ok) {
-        setSubmitError(
-          "We couldn't add you to the waitlist. Please try again in a moment."
-        );
+        setSubmitError(formsContent.submitError);
         return;
       }
 
       setSubmitted(true);
     } catch {
-      setSubmitError(
-        "We couldn't add you to the waitlist. Please try again in a moment."
-      );
+      setSubmitError(formsContent.submitError);
     } finally {
       setIsSubmitting(false);
     }
@@ -189,9 +184,11 @@ export function WaitlistForm({
           className
         )}
       >
-        <p className="text-lg font-bold text-proud-navy">You&apos;re on the list.</p>
+        <p className="text-lg font-bold text-proud-navy">
+          {waitlist.success.headline}
+        </p>
         <p className="mt-2 text-sm text-proud-text-muted">
-          Watch your inbox! Cohort dates landing in 2 weeks.
+          {waitlist.success.body}
         </p>
       </div>
     );
@@ -209,15 +206,15 @@ export function WaitlistForm({
       {hideHeading ? null : (
         <h3 className="mb-6 text-lg font-extrabold uppercase text-proud-navy">
           {variant === "talent"
-            ? "Join the waitlist"
-            : "Reserve your organisation's place"}
+            ? waitlist.talentHeading
+            : waitlist.organisationHeading}
         </h3>
       )}
 
       <div className="grid min-w-0 gap-5 sm:grid-cols-2 sm:gap-6">
         <div className="space-y-2">
           <Label htmlFor={`${variant}-first-name`} className={labelClass}>
-            First name
+            {waitlist.firstName}
           </Label>
           <input
             id={`${variant}-first-name`}
@@ -230,7 +227,7 @@ export function WaitlistForm({
 
         <div className="space-y-2">
           <Label htmlFor={`${variant}-email`} className={labelClass}>
-            Email
+            {waitlist.email}
           </Label>
           <input
             id={`${variant}-email`}
@@ -245,7 +242,7 @@ export function WaitlistForm({
           <>
             <div className="space-y-2">
               <Label htmlFor="organisation" className={labelClass}>
-                Organisation name
+                {waitlist.organisationName}
               </Label>
               <input
                 id="organisation"
@@ -257,7 +254,7 @@ export function WaitlistForm({
             </div>
             <div className="space-y-2">
               <Label htmlFor="role" className={labelClass}>
-                Role / title
+                {waitlist.roleTitle}
               </Label>
               <input
                 id="role"
@@ -269,9 +266,9 @@ export function WaitlistForm({
             </div>
             <FormSelectField
               id="organisation-size"
-              label="Organisation size"
+              label={waitlist.organisationSize}
               name="organisationSize"
-              placeholder="Select size"
+              placeholder={waitlist.selectSize}
               value={organisationSize}
               onValueChange={(value) => {
                 setOrganisationSize(value);
@@ -283,7 +280,7 @@ export function WaitlistForm({
               }}
               options={organisationSizeOptions.map((size) => ({
                 value: size,
-                label: `${size} Talent`,
+                label: `${size}${waitlist.organisationSizeSuffix}`,
               }))}
               error={fieldErrors.organisationSize}
             />
@@ -294,9 +291,9 @@ export function WaitlistForm({
           <>
             <FormSelectField
               id="reason"
-              label="What brings you here?"
+              label={waitlist.whatBringsYou}
               name="reason"
-              placeholder="Select one"
+              placeholder={waitlist.selectOne}
               value={reason}
               onValueChange={(value) => {
                 setReason(value);
@@ -314,9 +311,9 @@ export function WaitlistForm({
             />
             <FormSelectField
               id="country"
-              label="Where are you based?"
+              label={waitlist.whereBased}
               name="country"
-              placeholder="Select country"
+              placeholder={waitlist.selectCountry}
               value={country}
               onValueChange={(value) => {
                 setCountry(value);
@@ -326,7 +323,7 @@ export function WaitlistForm({
                   return next;
                 });
               }}
-              options={countryOptions.map((c) => ({
+              options={formsContent.countries.map((c) => ({
                 value: c.value,
                 label: c.label,
               }))}
@@ -336,8 +333,10 @@ export function WaitlistForm({
         ) : (
           <div className="space-y-2 sm:col-span-2">
             <Label htmlFor="challenge" className={labelClass}>
-              What&apos;s your biggest challenge right now?{" "}
-              <span className="font-normal text-proud-text-subtle">(optional)</span>
+              {waitlist.challengeOptional}{" "}
+              <span className="font-normal text-proud-text-subtle">
+                {waitlist.optional}
+              </span>
             </Label>
             <textarea
               id="challenge"
@@ -363,17 +362,20 @@ export function WaitlistForm({
         className="mt-6 h-auto min-h-11 w-full whitespace-normal py-3 sm:w-auto"
       >
         {isSubmitting
-          ? "Submitting…"
+          ? formsContent.submitting
           : submitLabel ??
             (variant === "talent"
-              ? "Join the waitlist"
-              : "Reserve our place")}
+              ? waitlist.submit.talent
+              : waitlist.submit.organisation)}
       </Button>
 
       {formNote ? (
         <p className="mt-3 text-xs text-proud-text-subtle">{formNote}</p>
       ) : null}
-      <FormConsentNote className="mt-3 text-xs text-proud-text-subtle" />
+      <FormConsentNote
+        text={formsContent.consent}
+        className="mt-3 text-xs text-proud-text-subtle"
+      />
     </form>
   );
 }

@@ -15,16 +15,19 @@ import {
   getTeamMemberShortName,
   type TeamMember,
 } from "@/components/about/team-member-utils";
+import type { SiteContent } from "@/content";
 
 function TeamMemberAvatar({
   name,
   photo,
   photoPlaceholderLabel,
+  photoComingSoonLabel,
   size = "md",
 }: {
   name: string;
   photo?: string;
   photoPlaceholderLabel: string;
+  photoComingSoonLabel: string;
   size?: "sm" | "md";
 }) {
   const initials = getTeamMemberInitials(name);
@@ -66,12 +69,20 @@ function TeamMemberAvatar({
       >
         {initials}
       </span>
-      <span className="sr-only">Photo coming soon: {photoPlaceholderLabel}</span>
+      <span className="sr-only">
+        {photoComingSoonLabel.replace("{name}", photoPlaceholderLabel)}
+      </span>
     </div>
   );
 }
 
-function TeamMemberDetail({ member }: { member: TeamMember }) {
+function TeamMemberDetail({
+  member,
+  photoComingSoonLabel,
+}: {
+  member: TeamMember;
+  photoComingSoonLabel: string;
+}) {
   return (
     <div className="pt-2">
       <div className="mx-auto mb-6 flex justify-center">
@@ -79,6 +90,7 @@ function TeamMemberDetail({ member }: { member: TeamMember }) {
           name={member.name}
           photo={member.photo}
           photoPlaceholderLabel={member.photoPlaceholderLabel}
+          photoComingSoonLabel={photoComingSoonLabel}
           size="md"
         />
       </div>
@@ -109,9 +121,11 @@ function TeamMemberDetail({ member }: { member: TeamMember }) {
 
 export function TeamSection({
   members,
+  chrome,
   className,
 }: {
   members: readonly TeamMember[];
+  chrome: SiteContent["chromeContent"];
   className?: string;
 }) {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
@@ -134,12 +148,16 @@ export function TeamSection({
               className="group flex w-full flex-col items-center text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-proud-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-proud-cream"
               aria-haspopup="dialog"
               aria-expanded={selectedSlug === member.slug}
-              aria-label={`View profile for ${member.name}`}
+              aria-label={chrome.aria.viewProfileFor.replace(
+                "{name}",
+                member.name
+              )}
             >
               <TeamMemberAvatar
                 name={member.name}
                 photo={member.photo}
                 photoPlaceholderLabel={member.photoPlaceholderLabel}
+                photoComingSoonLabel={chrome.aria.photoComingSoon}
                 size="sm"
               />
               <span className="mt-3 block text-xs font-extrabold uppercase leading-snug tracking-tight text-proud-navy sm:text-sm">
@@ -167,7 +185,10 @@ export function TeamSection({
                 {selectedMember.title}
               </DialogDescription>
             </DialogHeader>
-            <TeamMemberDetail member={selectedMember} />
+            <TeamMemberDetail
+              member={selectedMember}
+              photoComingSoonLabel={chrome.aria.photoComingSoon}
+            />
           </DialogContent>
         ) : null}
       </Dialog>

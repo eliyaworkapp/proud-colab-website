@@ -4,6 +4,20 @@ Public marketing site for Proud Co Lab and the Human Intelligence Amplifier educ
 
 ## Language
 
+### Site locale
+
+**Site locale**:
+The language a visitor is browsing in (`en` or `fr`), reflected in the URL prefix (e.g. `/en/about`, `/fr/about`).
+_Avoid_: Language code (too generic), i18n (implementation term)
+
+**Localized content**:
+The visitor-facing copy for a given site locale.
+_Avoid_: Translation file, message catalog
+
+**Locale preference**:
+How the site picks a locale when none is in the URL — browser `Accept-Language`, with English as fallback.
+_Avoid_: Language detection (too vague)
+
 ### Form submissions
 
 **Form submission**:

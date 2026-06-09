@@ -1,3 +1,4 @@
+import { getContent } from "@/content";
 import {
   MAILCHIMP_MERGE,
   MAILCHIMP_SUBMISSION_TAGS,
@@ -10,16 +11,9 @@ import {
 } from "@/lib/mailchimp/client";
 import { splitFullName } from "@/lib/split-full-name";
 
-const COUNTRY_LABELS: Record<string, string> = {
-  AU: "Australia",
-  NZ: "New Zealand",
-  US: "United States",
-  GB: "United Kingdom",
-  FR: "France",
-  OTHER: "Other",
-};
-
-type SubscribePayload =
+type SubscribePayload = {
+  locale?: string;
+} & (
   | {
       formType: "contact";
       email: string;
@@ -45,12 +39,21 @@ type SubscribePayload =
       role: string;
       organisationSize: string;
       challenge?: string;
-    };
+    }
+);
 
-function buildMergeFields(
-  payload: SubscribePayload
-): Record<string, string> {
+function getCountryLabel(code: string, locale?: string): string {
+  const { formsContent } = getContent(locale ?? "en");
+  const match = formsContent.countries.find((country) => country.value === code);
+  return match?.label ?? code;
+}
+
+function buildMergeFields(payload: SubscribePayload): Record<string, string> {
   const mergeFields: Record<string, string> = {};
+
+  if (payload.locale) {
+    mergeFields[MAILCHIMP_MERGE.LOCALE] = payload.locale;
+  }
 
   if (payload.formType === "contact") {
     const { firstName, lastName } = splitFullName(payload.name);
@@ -68,8 +71,10 @@ function buildMergeFields(
 
   if (payload.formType === "talent") {
     mergeFields[MAILCHIMP_MERGE.REASON] = payload.reason;
-    mergeFields[MAILCHIMP_MERGE.COUNTRY] =
-      COUNTRY_LABELS[payload.country] ?? payload.country;
+    mergeFields[MAILCHIMP_MERGE.COUNTRY] = getCountryLabel(
+      payload.country,
+      payload.locale
+    );
     return mergeFields;
   }
 

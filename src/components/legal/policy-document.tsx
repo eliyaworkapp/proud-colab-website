@@ -1,8 +1,8 @@
-import type { PolicyDocument } from "@/content/policies";
-import { policyLastUpdated } from "@/content/policies";
+import type { PolicyDocument } from "@/content/types";
+import type { SiteContent } from "@/content";
 import { cn } from "@/lib/utils";
 
-function linkify(text: string) {
+function linkify(text: string, opensInNewTabLabel: string) {
   const emailMatch = text.match(/^([\w.+-]+@[\w.-]+\.\w+)$/);
   if (emailMatch) {
     return (
@@ -26,7 +26,7 @@ function linkify(text: string) {
         rel="noopener noreferrer"
       >
         {text}
-        <span className="sr-only"> (opens in new tab)</span>
+        <span className="sr-only"> {opensInNewTabLabel}</span>
       </a>
     );
   }
@@ -36,29 +36,35 @@ function linkify(text: string) {
 
 function PolicyParagraph({
   children,
+  opensInNewTabLabel,
   className,
 }: {
   children: string;
+  opensInNewTabLabel: string;
   className?: string;
 }) {
   return (
     <p className={cn("text-sm leading-relaxed text-proud-text-muted sm:text-base", className)}>
-      {linkify(children)}
+      {linkify(children, opensInNewTabLabel)}
     </p>
   );
 }
 
 export function PolicyDocumentView({
   policy,
+  chrome,
+  policyLastUpdated,
   className,
 }: {
   policy: PolicyDocument;
+  chrome: SiteContent["chromeContent"];
+  policyLastUpdated: string;
   className?: string;
 }) {
   return (
     <article className={cn("mx-auto max-w-3xl", className)}>
       <p className="text-xs font-semibold uppercase tracking-wide text-proud-sage">
-        Last updated: {policyLastUpdated}
+        {chrome.policy.lastUpdated} {policyLastUpdated}
       </p>
       <h1 className="mt-3 text-balance text-2xl font-extrabold uppercase leading-tight text-proud-navy sm:text-3xl md:text-4xl">
         {policy.title}
@@ -67,7 +73,11 @@ export function PolicyDocumentView({
       {policy.intro.length > 0 ? (
         <div className="mt-6 space-y-4 rounded-xl border border-proud-navy/10 bg-proud-cream p-5 sm:p-6">
           {policy.intro.map((paragraph, index) => (
-            <PolicyParagraph key={`intro-${index}`} className="text-proud-navy">
+            <PolicyParagraph
+              key={`intro-${index}`}
+              opensInNewTabLabel={chrome.aria.opensInNewTab}
+              className="text-proud-navy"
+            >
               {paragraph}
             </PolicyParagraph>
           ))}
@@ -80,7 +90,10 @@ export function PolicyDocumentView({
             <h2 className="text-lg font-bold text-proud-sage sm:text-xl">{section.title}</h2>
             <div className="mt-4 space-y-3">
               {section.paragraphs.map((paragraph, paragraphIndex) => (
-                <PolicyParagraph key={`${sectionIndex}-${paragraphIndex}`}>
+                <PolicyParagraph
+                  key={`${sectionIndex}-${paragraphIndex}`}
+                  opensInNewTabLabel={chrome.aria.opensInNewTab}
+                >
                   {paragraph}
                 </PolicyParagraph>
               ))}

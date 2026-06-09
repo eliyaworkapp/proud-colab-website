@@ -1,16 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { FormConsentNote } from "@/components/forms/form-consent-note";
+import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { waitlistContent } from "@/content/landing";
+import type { SiteContent } from "@/content";
 import { cn } from "@/lib/utils";
 
 const inputClass =
   "min-h-11 w-full rounded-lg border border-proud-navy/20 bg-white px-4 py-2.5 text-base text-proud-navy outline-none transition-colors placeholder:text-proud-placeholder focus-visible:border-proud-sage focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring sm:text-sm";
 
-export function WaitlistSection() {
+export function WaitlistSection({
+  content,
+  locale,
+}: {
+  content: SiteContent;
+  locale: string;
+}) {
+  const { waitlistContent, formsContent } = content;
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -30,21 +37,18 @@ export function WaitlistSection() {
         body: JSON.stringify({
           formType: "waitlist",
           email: data.get("email"),
+          locale,
         }),
       });
 
       if (!response.ok) {
-        setSubmitError(
-          "We couldn't add you to the waitlist. Please try again in a moment."
-        );
+        setSubmitError(formsContent.submitError);
         return;
       }
 
       setSubmitted(true);
     } catch {
-      setSubmitError(
-        "We couldn't add you to the waitlist. Please try again in a moment."
-      );
+      setSubmitError(formsContent.submitError);
     } finally {
       setIsSubmitting(false);
     }
@@ -111,7 +115,7 @@ export function WaitlistSection() {
                   className="h-auto min-h-11 shrink-0 whitespace-normal py-3"
                 >
                   {isSubmitting
-                    ? "Submitting…"
+                    ? formsContent.submitting
                     : waitlistContent.form.submitLabel}
                 </Button>
               </div>
@@ -128,7 +132,10 @@ export function WaitlistSection() {
               <p className="mt-4 text-left text-xs text-proud-text-subtle">
                 {waitlistContent.form.note}
               </p>
-              <FormConsentNote className="mt-2 text-left text-xs text-proud-text-subtle" />
+              <FormConsentNote
+                text={formsContent.consent}
+                className="mt-2 text-left text-xs text-proud-text-subtle"
+              />
             </form>
           )}
         </div>

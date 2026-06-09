@@ -1,29 +1,12 @@
 import Image from "next/image";
-import Link from "next/link";
+import { HeroEmphasisText } from "@/components/content/emphasis-text";
 import { Button } from "@/components/ui/button";
-import { heroContent } from "@/content/landing";
+import type { SiteContent } from "@/content";
+import { Link } from "@/i18n/navigation";
 
-function renderHeadlineRemainder(text: string) {
-  return text.split("rise up").map((part, index, parts) =>
-    index < parts.length - 1 ? (
-      <span key={index}>
-        {part}
-        <em className="not-italic text-proud-sage">rise up</em>
-      </span>
-    ) : (
-      <span key={index}>{part}</span>
-    )
-  );
-}
-
-export function HeroSection() {
-  const periodIndex = heroContent.headline.indexOf(". ");
-  const opening =
-    periodIndex !== -1 ? heroContent.headline.slice(0, periodIndex + 1) : "";
-  const remainder =
-    periodIndex !== -1
-      ? heroContent.headline.slice(periodIndex + 2)
-      : heroContent.headline;
+export function HeroSection({ content }: { content: SiteContent }) {
+  const { heroContent, chromeContent } = content;
+  const { headline } = heroContent;
 
   return (
     <section className="bg-proud-light-blue">
@@ -31,7 +14,7 @@ export function HeroSection() {
         <div className="w-full lg:w-1/2">
           <Image
             src="/img/banner.png"
-            alt="Diverse team members showing up authentically at work"
+            alt={chromeContent.images.heroBanner}
             width={640}
             height={520}
             priority
@@ -41,9 +24,14 @@ export function HeroSection() {
 
         <div className="flex w-full flex-col items-start gap-6 text-proud-dark-blue lg:w-1/2">
           <h1 className="text-balance text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
-            {opening ? <em className="italic">{opening}</em> : null}
-            {opening && remainder ? " " : null}
-            {renderHeadlineRemainder(remainder)}
+            {headline.opening ? (
+              <em className="italic">{headline.opening}</em>
+            ) : null}
+            {headline.opening && headline.remainder ? " " : null}
+            <HeroEmphasisText
+              remainder={headline.remainder}
+              emphasis={headline.emphasis}
+            />
           </h1>
           <p className="max-w-lg text-sm italic leading-relaxed text-proud-text-muted sm:text-base">
             {heroContent.subheading}

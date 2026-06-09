@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { pathSliderContent } from "@/content/landing";
+import type { SiteContent } from "@/content";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-export function PathSliderSection() {
+export function PathSliderSection({ content }: { content: SiteContent }) {
+  const { pathSliderContent, chromeContent } = content;
   const [activeTab, setActiveTab] = useState(0);
   const [activeSlide, setActiveSlide] = useState(0);
 
@@ -58,16 +59,13 @@ export function PathSliderSection() {
       aria-labelledby={sectionHeadingId}
     >
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <h2
-          id={sectionHeadingId}
-          className="sr-only"
-        >
+        <h2 id={sectionHeadingId} className="sr-only">
           {pathSliderContent.headline}
         </h2>
 
         <div
           role="tablist"
-          aria-label="Audience"
+          aria-label={chromeContent.aria.audience}
           className="mb-8 flex flex-wrap justify-center gap-2 sm:mb-10"
         >
           {pathSliderContent.tabs.map((tab, index) => (
@@ -136,14 +134,16 @@ export function PathSliderSection() {
 
         <div
           role="group"
-          aria-label="Slide navigation"
+          aria-label={chromeContent.aria.slideNavigation}
           className="mt-6 flex justify-center gap-1"
         >
           {currentTab.slides.map((_, index) => (
             <button
               key={index}
               type="button"
-              aria-label={`Go to slide ${index + 1} of ${currentTab.slides.length}`}
+              aria-label={chromeContent.pathSlider.goToSlide
+                .replace("{current}", String(index + 1))
+                .replace("{total}", String(currentTab.slides.length))}
               aria-current={activeSlide === index ? "true" : undefined}
               onClick={() => goToSlide(index)}
               className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring"

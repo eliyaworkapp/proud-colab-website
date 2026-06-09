@@ -1,9 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
-import { whyProudContent } from "@/content/landing";
+import type { SiteContent } from "@/content";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-export function WhyProudSection() {
+export function WhyProudSection({ content }: { content: SiteContent }) {
+  const { whyProudContent, chromeContent } = content;
+
   return (
     <section id={whyProudContent.id} className="bg-proud-light-blue">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
@@ -66,8 +68,11 @@ export function WhyProudSection() {
                         >
                           {"linkLabel" in product
                             ? product.linkLabel
-                            : "Learn more"}
-                          <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
+                            : chromeContent.whyProud.learnMoreFallback}
+                          <span
+                            aria-hidden
+                            className="transition-transform group-hover:translate-x-0.5"
+                          >
                             →
                           </span>
                         </Link>

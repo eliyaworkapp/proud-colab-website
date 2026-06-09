@@ -7,6 +7,7 @@ export const MAILCHIMP_MERGE = {
   ROLE: "MERGE7",
   ORGANISATION_SIZE: "MERGE8",
   CHALLENGE: "MERGE9",
+  LOCALE: "MERGE10",
 } as const;
 
 export const MAILCHIMP_SUBMISSION_TAGS = {
