@@ -38,12 +38,12 @@ type SubscribePayload =
       country: string;
     }
   | {
-      formType: "society";
+      formType: "organisation";
       email: string;
       firstName: string;
       organisation: string;
       role: string;
-      societySize: string;
+      organisationSize: string;
       challenge?: string;
     };
 
@@ -75,7 +75,7 @@ function buildMergeFields(
 
   mergeFields[MAILCHIMP_MERGE.ORGANISATION] = payload.organisation;
   mergeFields[MAILCHIMP_MERGE.ROLE] = payload.role;
-  mergeFields[MAILCHIMP_MERGE.SOCIETY_SIZE] = payload.societySize;
+  mergeFields[MAILCHIMP_MERGE.ORGANISATION_SIZE] = payload.organisationSize;
   if (payload.challenge?.trim()) {
     mergeFields[MAILCHIMP_MERGE.CHALLENGE] = payload.challenge.trim();
   }

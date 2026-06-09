@@ -18,7 +18,7 @@ export const educationImages = {
   founderAvatar: "https://placehold.co/80x80/png",
   founderIllustration: "https://placehold.co/320x280/png",
   talentHero: "https://placehold.co/640x520/png",
-  societiesHero: "https://placehold.co/640x520/png",
+  organisationsHero: "https://placehold.co/640x520/png",
 } as const;
 
 export const hubContent = {
@@ -27,9 +27,14 @@ export const hubContent = {
     headline: "This is where growth gets real.",
     subheadline: {
       talent: "For the person ready to RISE.",
-      society: "For the organisation ready to GROW.",
+      organisation: "For the organisation ready to GrOW.",
     },
-    body: 'The Proud Growth Center is where Talent and Societies come to do the work that actually changes things. Not a training programme. Not a compliance exercise. A living ecosystem of coaching, tools, and community built around one belief: "when people grow, organisations grow with them."',
+    body: [
+      "The Proud Growth Center is where people and organisations come to do the work that creates real change.",
+      "Not another training programme.\nNot another box to tick.",
+      "A living ecosystem of coaching, tools, and community built on a simple truth:",
+    ],
+    bodyEmphasis: "When people grow, organisations grow with them.",
     cta: { href: "#paths", label: "Find your path →" },
   },
   paths: {
@@ -38,7 +43,7 @@ export const hubContent = {
         eyebrow: "For Talent",
         pathEyebrow: "Your growth. Your terms.",
         headline:
-          "You already have everything you need. This is where you learn to use it.",
+          "You already have what you need. This is where it grows.",
         body: "Proud Rise is a 6 week coaching programme for people ready to stop surviving and hiding. It's time to start owning it. Discover who you are. Align with your calling. Build the financial freedom to live it.",
         cta: "Begin my rise →",
         href: "#waitlist-talent",
@@ -46,15 +51,15 @@ export const hubContent = {
         imageBg: "talent" as const,
       },
       {
-        eyebrow: "For Societies",
-        pathEyebrow: "Your PEOPLE. Your GROWTH.",
+        eyebrow: "For Organisations",
+        pathEyebrow: "Your PEOPLE. Your FUTURE.",
         headline:
-          "The cultures that outperform aren't built by accident. It's built with intent.",
-        body: "Proud Leadership Coaching is a 12 week programme for organisations ready to close the gap between the culture they claim and the one their culture actually transforms. Build the leaders. Hear every voice. Grow to your highest potential.",
-        cta: "Transform my companies →",
+          "Healthy and thriving cultures don't happen by accident.",
+        body: "Proud Leadership Coaching is a 12 week programme for organisations ready to close the gap between the culture they claim and the one their culture actually transforms. Build the leaders. Hear every voice. Grow to your highest potential.\n\nProud Leadership Coaching helps leaders create the conditions where people can thrive, contribute, and grow. Because culture isn't what you say.\nIt's what people experience every day.",
+        cta: "Transform my Society →",
         imageKey: "pathOrganisation" as const,
-        imageBg: "societies" as const,
-        href: "#waitlist-society",
+        imageBg: "organisations" as const,
+        href: "#waitlist-organisation",
       },
     ],
   },
@@ -65,30 +70,30 @@ export const hubContent = {
   pillars: [
     {
       title: "Coaching",
-      body: "1:1 and cohort-based coaching for Talent and Societies. Led by Lucy Vittrup Christensen, MA in psychotherapy and leadership coaching with 25+ years working with founders, executives, and public figures through high functioning collapse. Built on real workplace challenges, lived experience, and four years of rigorous development. Not theory. Reported back from the other side.",
+      body: "1:1 and cohort-based coaching for people and organisations.\n\nLed by Lucy Vittrup Christensen, MA, psychotherapist and leadership coach, bestselling author with more than 25 years supporting founders, executives, leaders, and public figures through periods of growth, change, and high-functioning collapse.\n\nBuilt from lived experience.\nRefined through four years of development.\nGrounded in what actually works.",
       icon: "coaching" as const,
     },
     {
       title: "Tools & Frameworks",
-      body: "Practical resources you use the day you receive them. The Proud Purpose Workbook. The Human Intelligence framework. The alignment tools that turn knowing into doing.",
+      body: "Practical resources you use the day you receive them. The Proud Purpose Workbook. The Human Intelligence framework. The alignment tools that turn knowing into doing.\n\nPractical tools designed to move insight into action.\n\nThe Proud Purpose Workbook.\nThe Proud Human Intelligence™ Framework.\nDecision-making, alignment, and growth frameworks you can use immediately.\n\nLess theory.\nMore traction.",
       icon: "tools" as const,
     },
     {
       title: "Community",
-      body: "A peer network of Talent and leaders doing the same work at the same time. The Proud Buddy System. Live sessions. Real conversations. Because transformation happens through connection but not through consumption of content.",
+      body: "A peer network of Talent and leaders doing the same work at the same time. The Proud Buddy System. Live sessions. Real conversations. Because transformation happens through connection but not through consumption of content.\n\nGrowth happens faster together.\n\nJoin a network of people and leaders doing the work alongside you.\n\nBuddy partnerships.\nLive conversations.\nShared learning.\n\nBecause real growth happens in connection, not isolation.",
       icon: "community" as const,
     },
   ],
   proofStats: [
     {
       value: "$438 billion",
-      detail: "Lost globally…",
+      detail: "lost to disengagement in 2024.",
       source: "Gallup, State of the Global Workplace, 2025",
     },
     {
       value: "39%",
       detail:
-        "The most diverse leadership teams most likely outperforms by 39%!",
+        "more likely to outperform — the most diverse leadership teams.",
       source: "McKinsey, Diversity Matters Even More, 2023",
     },
     {
@@ -101,8 +106,8 @@ export const hubContent = {
     eyebrow: "First Cohort · July 2025",
     headline: "Your first step into GROWTH starts here!",
     body: [
-      "Whether you're ready to show up fully at work or ready to build the culture where your people can, this is where it begins.",
-      "Join the waitlist. Be the first to know when the doors open.",
+      "Whether you're ready to grow into your potential or build a culture where others can do the same, this is where it begins.",
+      "Join the waitlist and be first to hear when applications open.",
     ],
     submitLabel: "Begin my rise →",
     formNote:
@@ -177,18 +182,18 @@ export const talentContent = {
   },
 } as const;
 
-export const societiesContent = {
+export const organisationsContent = {
   hero: {
     eyebrow: "Proud Leadership Coaching",
-    headline: "Your organisation is a Society. Build it like one.",
+    headline: "Your organisation deserves to thrive. Build it with intent.",
     subheadline:
       "Proud Leadership Coaching develops the Human Intelligence your leaders need to build cultures where every person thrives.",
-    image: educationImages.societiesHero,
+    image: educationImages.organisationsHero,
     body: [
       "You've done the diversity training. You've updated the policies. You've run the workshops and filed the reports.",
       "And something still isn't changing.",
       "Because sustainable inclusion doesn't start with policy. It starts with leaders who know themselves well enough to genuinely see and value everyone else.",
-      "That's what Proud Society Coaching builds.",
+      "That's what Proud Leadership Coaching builds.",
     ],
   },
   problem: {
@@ -208,9 +213,9 @@ export const societiesContent = {
           "12 weeks of cohort learning creates behavioural change that lasts.",
       },
       {
-        negative: "Generic DEI content treats every Society the same.",
+        negative: "Generic DEI content treats every organisation the same.",
         positive:
-          "Proud builds from your Society's real challenges, not academic case studies.",
+          "Proud builds from your organisation's real challenges, not academic case studies.",
       },
     ],
   },
@@ -226,7 +231,7 @@ export const societiesContent = {
       {
         value: "84%",
         label: "Employee engagement",
-        detail: "when people believe their company values diversity.",
+        detail: "when people believe their organisation values diversity.",
         source: "Culture Amp, 2024",
       },
       {
@@ -236,7 +241,7 @@ export const societiesContent = {
         source: "Engagedly, 2024",
       },
     ],
-    body: "These aren't diversity statistics. They're performance statistics. Proud Society Coaching is the most direct path to them.",
+    body: "These aren't diversity statistics. They're performance statistics. Proud Leadership Coaching is the most direct path to them.",
   },
   programme: {
     label: "Proud Leadership Coaching, 12 weeks",
@@ -268,22 +273,22 @@ export const societiesContent = {
     label: "What makes this different",
     headline: "Your leaders won't learn alone.",
     body: [
-      "Every leader in the programme is paired with a buddy, a peer from within or outside their Society, for the full 12 weeks. Three times a week, between live sessions, they meet for 10 minutes to practise new skills in real time.",
+      "Every leader in the programme is paired with a buddy, a peer from within or outside their organisation, for the full 12 weeks. Three times a week, between live sessions, they meet for 10 minutes to practise new skills in real time.",
       "This is unparalleled in the market. No other leadership development programme builds this kind of peer accountability into the learning experience.",
       "The result: skills that don't just stick. They compound.",
     ],
   },
   included: {
-    label: "The Proud Society Coaching Programme",
+    label: "The Proud Leadership Coaching Programme",
     items: [
       "12 weekly live 60-minute cohort sessions (virtual)",
       "Small cohorts of 12–15 leaders for authentic connection",
       "The Proud Buddy System: peer accountability built into every week",
-      "Private Society community for between-session support",
+      "Private organisation community for between-session support",
       "Weekly reflection and integration exercises",
-      "Real-time coaching on live Society challenges",
+      "Real-time coaching on live organisation challenges",
       "Pre and post-programme Human Intelligence assessment",
-      "Quarterly Society impact reports (for 1:1 coaching tier)",
+      "Quarterly organisation impact reports (for 1:1 coaching tier)",
     ],
   },
   pricing: {
@@ -297,29 +302,29 @@ export const societiesContent = {
       ],
     },
     premium: {
-      title: "1:1 Society Coaching (Premium)",
+      title: "1:1 Leadership Coaching (Premium)",
       subtitle:
         "For CHROs, CDOs, and founders navigating complex culture change.",
       tiers: [
-        "Emerging Society (10–50 Talent): $4,000/month",
-        "Growth Society (51–200 Talent): $6,000/month",
-        "Enterprise Society (201+ Talent): $8,000/month",
+        "Emerging organisation (10–50 Talent): $4,000/month",
+        "Growth organisation (51–200 Talent): $6,000/month",
+        "Enterprise organisation (201+ Talent): $8,000/month",
       ],
-      note: "Includes bi-weekly executive coaching sessions, custom culture diagnostics, and quarterly Society impact reporting.",
+      note: "Includes bi-weekly executive coaching sessions, custom culture diagnostics, and quarterly organisation impact reporting.",
     },
   },
   announcement: {
     headline:
       "First cohort opens July 2025. Cohort dates announced in two weeks.",
-    body: "Spots are limited. Societies who join the first cohort will also shape the curriculum. Your real challenges become the framework the rest of the world learns from.",
-    primaryCta: "Reserve our Society's place",
+    body: "Spots are limited. Organisations who join the first cohort will also shape the curriculum. Your real challenges become the framework the rest of the world learns from.",
+    primaryCta: "Reserve our organisation's place",
     secondaryCta: "Book a discovery call first",
   },
   closing: {
     headline:
-      "A Society that invests in Human Intelligence doesn't just become more inclusive. It becomes more powerful.",
-    body: 'The research is clear. The logic is simple. When every person is seen for who they are and what they can do, not the labels they carry, the whole Society wins. Proud Society Coaching is how you get there. Not in theory. In practice. In your people.',
-    cta: "Let's build your Society",
+      "An organisation that invests in Human Intelligence doesn't just become more inclusive. It becomes more powerful.",
+    body: 'The research is clear. The logic is simple. When every person is seen for who they are and what they can do, not the labels they carry, the whole organisation wins. Proud Leadership Coaching is how you get there. Not in theory. In practice. In your people.',
+    cta: "Let's build your organisation",
   },
 } as const;
 
@@ -331,4 +336,4 @@ export const talentWaitlistReasons = [
   "Not sure yet",
 ] as const;
 
-export const societySizeOptions = ["10–50", "51–200", "201+"] as const;
+export const organisationSizeOptions = ["10–50", "51–200", "201+"] as const;

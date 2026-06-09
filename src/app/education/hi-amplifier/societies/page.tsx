@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function SocietiesPage() {
-  redirect("/education#waitlist-society");
+  redirect("/education/hi-amplifier/organisations");
 }

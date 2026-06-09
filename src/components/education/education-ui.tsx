@@ -381,7 +381,7 @@ export function PullQuote({
 
 const pathCardImageBg = {
   talent: "bg-proud-talent-card-bg",
-  societies: "bg-proud-societies-card-bg",
+  organisations: "bg-proud-organisations-card-bg",
 } as const;
 
 export function PathCard({
@@ -431,7 +431,7 @@ export function PathCard({
           <CardTitle className="text-balance text-base font-extrabold uppercase leading-snug text-proud-navy sm:text-lg md:text-xl">
             {headline}
           </CardTitle>
-          <CardDescription className="flex-1 text-sm leading-relaxed text-proud-text-muted sm:text-base">
+          <CardDescription className="flex-1 whitespace-pre-line text-sm leading-relaxed text-proud-text-muted sm:text-base">
             {body}
           </CardDescription>
           <Button
@@ -649,7 +649,7 @@ export function PillarCard({
       <h3 className="mt-4 pl-2 text-sm font-extrabold uppercase tracking-wide text-proud-navy sm:text-base">
         {title}
       </h3>
-      <p className="mt-2 flex-1 pl-2 text-[13px] leading-relaxed text-proud-text-muted sm:text-sm">
+      <p className="mt-2 flex-1 whitespace-pre-line pl-2 text-[13px] leading-relaxed text-proud-text-muted sm:text-sm">
         {body}
       </p>
     </article>

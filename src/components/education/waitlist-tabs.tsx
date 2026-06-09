@@ -6,26 +6,33 @@ import { cn } from "@/lib/utils";
 
 export const WAITLIST_SECTION_ID = "waitlist";
 
-export type WaitlistAudience = "talent" | "society";
+export type WaitlistAudience = "talent" | "organisation";
 
 const TABS: { id: WaitlistAudience; label: string }[] = [
   { id: "talent", label: "For Talent" },
-  { id: "society", label: "For Societies" },
+  { id: "organisation", label: "For organisations" },
 ];
 
 const WAITLIST_HASHES = new Set([
   "waitlist",
   "waitlist-talent",
+  "waitlist-organisation",
   "waitlist-society",
 ]);
 
 function audienceFromHash(hash: string): WaitlistAudience {
   const normalized = hash.replace(/^#/, "");
-  return normalized === "waitlist-society" ? "society" : "talent";
+  if (
+    normalized === "waitlist-organisation" ||
+    normalized === "waitlist-society"
+  ) {
+    return "organisation";
+  }
+  return "talent";
 }
 
 function hashForAudience(audience: WaitlistAudience): string {
-  return audience === "talent" ? "waitlist-talent" : "waitlist-society";
+  return audience === "talent" ? "waitlist-talent" : "waitlist-organisation";
 }
 
 function isWaitlistHash(hash: string): boolean {

@@ -6,7 +6,7 @@ import { subscribeToMailchimp } from "@/lib/mailchimp/subscribe";
 const FORM_TYPES = new Set<MailchimpFormType>([
   "contact",
   "talent",
-  "society",
+  "organisation",
   "waitlist",
 ]);
 
@@ -104,10 +104,10 @@ export async function POST(request: Request) {
       "role" in body && isNonEmptyString((body as { role: unknown }).role)
         ? (body as { role: string }).role
         : null;
-    const societySize =
-      "societySize" in body &&
-      isNonEmptyString((body as { societySize: unknown }).societySize)
-        ? (body as { societySize: string }).societySize
+    const organisationSize =
+      "organisationSize" in body &&
+      isNonEmptyString((body as { organisationSize: unknown }).organisationSize)
+        ? (body as { organisationSize: string }).organisationSize
         : null;
     const challenge =
       "challenge" in body &&
@@ -115,17 +115,17 @@ export async function POST(request: Request) {
         ? (body as { challenge: string }).challenge
         : undefined;
 
-    if (!firstName || !organisation || !role || !societySize) {
+    if (!firstName || !organisation || !role || !organisationSize) {
       return NextResponse.json({ error: "Missing fields" }, { status: 400 });
     }
 
     payload = {
-      formType: "society" as const,
+      formType: "organisation" as const,
       email,
       firstName,
       organisation,
       role,
-      societySize,
+      organisationSize,
       challenge,
     };
   }

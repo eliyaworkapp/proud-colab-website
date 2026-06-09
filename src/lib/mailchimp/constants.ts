@@ -5,14 +5,14 @@ export const MAILCHIMP_MERGE = {
   COUNTRY: "MERGE5",
   ORGANISATION: "MERGE6",
   ROLE: "MERGE7",
-  SOCIETY_SIZE: "MERGE8",
+  ORGANISATION_SIZE: "MERGE8",
   CHALLENGE: "MERGE9",
 } as const;
 
 export const MAILCHIMP_SUBMISSION_TAGS = {
   contact: "contact-inquiry",
   talent: "talent-waitlist",
-  society: "society-waitlist",
+  organisation: "organisation-waitlist",
   waitlist: "landing-waitlist",
 } as const;
 

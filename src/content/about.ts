@@ -27,7 +27,7 @@ export const aboutPageContent = {
       "He had spent years navigating workplaces and systems that weren't built for people like him.",
       "He knew what it felt like to edit yourself before every meeting. To calculate the risk before speaking. To be measured against a template you were never part of.",
       "He also knew what happened to organisations that allowed that culture to persist. The talent that quietly left. The ideas that never got heard. The performance gap that kept getting blamed on strategy.",
-      "He tested different methods at his companies, with hundreds of people he collaborated with over the years. And this is why Proud Co.Lab was born. It is the platform he built during his MA thesis because he couldn't find it anywhere else.",
+      "He tested different methods at his organisations, with hundreds of people he collaborated with over the years. And this is why Proud Co.Lab was born. It is the platform he built during his MA thesis because he couldn't find it anywhere else.",
     ],
     pullQuote: {
       quote:
@@ -80,7 +80,7 @@ export const aboutPageContent = {
         title: "Proud Leadership Coaching",
         description:
           "The perspectives that would change everything aren't being heard yet. We build the leaders who change that and the cultures that keep it that way. For organisations ready to outperform.",
-        href: "/education/hi-amplifier/societies",
+        href: "/education/hi-amplifier/organisations",
         linkLabel: "Learn more about Proud Leadership Coaching",
       },
       {
@@ -109,7 +109,7 @@ export const aboutPageContent = {
         bio: [
           "Kayleb is a Sri Lankan Entrepreneur, brand strategist, and Artist who built Sri Lanka's first skateboarding brand at 22 and went on to work with Nike, Jimmy Carter Foundation and the US Embassy.",
           "With an MA in Design Management & Entrepreneurship and 14+ years across design, tech, and human rights advocacy, he left everything he had built and moved to Paris alone to create the platform he couldn't find anywhere else. Proud Co.Lab is that platform.",
-          "At Proud Co.Lab, he leads the company as CEO and drives the brand as CMO, shaping the marketing strategy and the visual identity that makes Proud unmistakably PROUD.",
+          "At Proud Co.Lab, he leads the organisation as CEO and drives the brand as CMO, shaping the marketing strategy and the visual identity that makes Proud unmistakably PROUD.",
         ],
       },
       {
@@ -143,7 +143,7 @@ export const aboutPageContent = {
         bio: [
           "First Class Honours in Computer Science. University of Westminster Prize for Outstanding Achievement. MSc in Advanced Software Engineering — currently reading.",
           "Dillon has spent 5+ years building complex, real-time, full-stack systems from the ground up. From authentication infrastructure to live data analytics to the reusable component libraries that make fast, scalable products possible.",
-          "At Proud Co.Lab, he leads the engineering team translating the vision of bias-free, skills-based matching into the technology Talent and Societies actually use. Where design meets architecture, where mission meets code. Dillon is the person who makes it real.",
+          "At Proud Co.Lab, he leads the engineering team translating the vision of bias-free, skills-based matching into the technology Talent and organisations actually use. Where design meets architecture, where mission meets code. Dillon is the person who makes it real.",
         ],
       },
       {

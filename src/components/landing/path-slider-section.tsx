@@ -116,7 +116,9 @@ export function PathSliderSection() {
             <p className="text-balance text-lg leading-relaxed sm:text-xl">
               {currentSlide.solution}
             </p>
-            {"source" in currentSlide && currentSlide.source ? (
+            {"source" in currentSlide &&
+            typeof currentSlide.source === "string" &&
+            currentSlide.source ? (
               <p className="mt-3 text-sm italic text-proud-on-navy-muted">
                 {currentSlide.source}
               </p>

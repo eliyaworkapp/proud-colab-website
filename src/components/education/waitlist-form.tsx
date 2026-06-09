@@ -13,7 +13,7 @@ import {
 import { FormConsentNote } from "@/components/forms/form-consent-note";
 import { cn } from "@/lib/utils";
 import {
-  societySizeOptions,
+  organisationSizeOptions,
   talentWaitlistReasons,
 } from "@/content/education";
 
@@ -34,7 +34,7 @@ const countryOptions = [
   { value: "OTHER", label: "Other" },
 ] as const;
 
-type WaitlistVariant = "talent" | "society";
+type WaitlistVariant = "talent" | "organisation";
 
 function FormSelectField({
   id,
@@ -110,7 +110,7 @@ export function WaitlistForm({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [reason, setReason] = useState("");
   const [country, setCountry] = useState("");
-  const [societySize, setSocietySize] = useState("");
+  const [organisationSize, setOrganisationSize] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -120,8 +120,8 @@ export function WaitlistForm({
     if (variant === "talent") {
       if (!reason) errors.reason = "Please select what brings you here.";
       if (!country) errors.country = "Please select your country.";
-    } else if (!societySize) {
-      errors.societySize = "Please select your society size.";
+    } else if (!organisationSize) {
+      errors.organisationSize = "Please select your organisation size.";
     }
 
     if (Object.keys(errors).length > 0) {
@@ -146,12 +146,12 @@ export function WaitlistForm({
             country: data.get("country") ?? country,
           }
         : {
-            formType: "society" as const,
+            formType: "organisation" as const,
             firstName: data.get("firstName"),
             email: data.get("email"),
             organisation: data.get("organisation"),
             role: data.get("role"),
-            societySize: data.get("societySize") ?? societySize,
+            organisationSize: data.get("organisationSize") ?? organisationSize,
             challenge: data.get("challenge"),
           };
 
@@ -210,7 +210,7 @@ export function WaitlistForm({
         <h3 className="mb-6 text-lg font-extrabold uppercase text-proud-navy">
           {variant === "talent"
             ? "Join the waitlist"
-            : "Reserve your Society's place"}
+            : "Reserve your organisation's place"}
         </h3>
       )}
 
@@ -241,7 +241,7 @@ export function WaitlistForm({
           />
         </div>
 
-        {variant === "society" ? (
+        {variant === "organisation" ? (
           <>
             <div className="space-y-2">
               <Label htmlFor="organisation" className={labelClass}>
@@ -268,24 +268,24 @@ export function WaitlistForm({
               />
             </div>
             <FormSelectField
-              id="society-size"
-              label="Society size"
-              name="societySize"
+              id="organisation-size"
+              label="Organisation size"
+              name="organisationSize"
               placeholder="Select size"
-              value={societySize}
+              value={organisationSize}
               onValueChange={(value) => {
-                setSocietySize(value);
+                setOrganisationSize(value);
                 setFieldErrors((prev) => {
                   const next = { ...prev };
-                  delete next.societySize;
+                  delete next.organisationSize;
                   return next;
                 });
               }}
-              options={societySizeOptions.map((size) => ({
+              options={organisationSizeOptions.map((size) => ({
                 value: size,
                 label: `${size} Talent`,
               }))}
-              error={fieldErrors.societySize}
+              error={fieldErrors.organisationSize}
             />
           </>
         ) : null}

@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: "Proud Growth Center | Proud Co.Lab",
   description:
-    "Where growth gets real. Proud Rise and Proud Leadership Coaching for Talent and Societies ready to stop surviving and start growing.",
+    "Where growth gets real. Proud Rise and Proud Leadership Coaching for people and organisations ready to create real change.",
 };
 
 export default function EducationHubPage() {
@@ -28,7 +28,7 @@ export default function EducationHubPage() {
     <>
       <EducationSection tone="cream">
         <EducationHero
-          eyebrow="Growth Center"
+          eyebrow={hero.eyebrow}
           headline={hero.headline}
           subheadline={
             <>
@@ -45,11 +45,11 @@ export default function EducationHubPage() {
                 )}
               </p>
               <p>
-                {hero.subheadline.society.split("GROW").map((part, index, parts) =>
+                {hero.subheadline.organisation.split("GrOW").map((part, index, parts) =>
                   index < parts.length - 1 ? (
                     <span key={index}>
                       {part}
-                      <span className="font-extrabold text-proud-navy">GROW</span>
+                      <span className="font-extrabold text-proud-navy">GrOW</span>
                     </span>
                   ) : (
                     <span key={index}>{part}</span>
@@ -66,7 +66,12 @@ export default function EducationHubPage() {
           }}
           cta={hero.cta}
         >
-          <p>{hero.body}</p>
+          {hero.body.map((paragraph) => (
+            <p key={paragraph.slice(0, 40)} className="whitespace-pre-line">
+              {paragraph}
+            </p>
+          ))}
+          <p className="font-bold text-proud-navy">{hero.bodyEmphasis}</p>
         </EducationHero>
       </EducationSection>
 

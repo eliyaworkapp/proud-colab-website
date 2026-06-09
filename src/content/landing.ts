@@ -40,74 +40,82 @@ export const heroContent = {
 
 export const pathSliderContent = {
   id: "path-slider",
-  headline: "Paths for Talent and Societies",
+  headline: "Paths for Talent and organisations",
   tabs: [
     {
       id: "talent",
       label: "For Talent",
       slides: [
         {
-          painLabel: "The feeling you know",
-          pain: "You carry the pain of going to work every day and performing a version of yourself that isn't you.",
-          solutionLabel: "What Proud Rise gives you",
+          painLabel: "The weight you carry",
+          pain: "You spend your days adapting, filtering, and fitting in. Over time, it costs energy, confidence, and joy.",
+          solutionLabel: "What Rise Up Proud offers",
           solution:
-            "6 weeks to discover who you really are and build a career that belongs to you.",
-          cta: { href: "/education/hi-amplifier/talent", label: "I am ready!" },
+            "A six-week experience designed to help you reconnect with who you are and build a career that grows from there.",
+          cta: {
+            href: "/education/hi-amplifier/talent",
+            label: "I'm ready to rise up!",
+          },
         },
         {
-          painLabel: "The fear underneath",
+          painLabel: "The fear beneath",
           pain: 'If I express who I really am at work, I lose everything! The income, the title, the security. And I\'m scared to take the next step.',
-          solutionLabel: "What Proud Rise gives you",
+          solutionLabel: "What Rise Up Proud offers",
           solution:
-            "Your identity is not a liability. It's your greatest competitive advantage and your path to financial freedom.",
-          cta: { href: "/education/hi-amplifier/talent", label: "I am ready!" },
+            "What makes you different is often what makes you valuable. Learn how to turn authenticity into confidence, contribution, and opportunity.",
+          cta: {
+            href: "/education/hi-amplifier/talent",
+            label: "I'm ready to rise up!",
+          },
         },
         {
-          painLabel: "The calling you keep ignoring",
+          painLabel: "The life waiting for you",
           pain: "I have known for years that a different version of me exists. But I don't know how to meet this version",
-          solutionLabel: "What Proud Rise gives you",
+          solutionLabel: "What Rise Up Proud offers",
           solution:
-            "Stop circling it. Start living it. A 6 week programme with a concrete 90 day plan to close the gap.",
-          cta: { href: "/education/hi-amplifier/talent", label: "I am ready!" },
+            "Stop standing at the edge of it. Build a practical 90 day plan to start living it.",
+          cta: {
+            href: "/education/hi-amplifier/talent",
+            label: "I'm ready to rise up!",
+          },
         },
       ],
     },
     {
-      id: "societies",
-      label: "For Societies",
+      id: "organisations",
+      label: "For organisations",
       slides: [
         {
-          painLabel: "What your organisation is losing",
-          pain: "My employees are living a lie at work in fear of losing their jobs. How do I change this?",
-          solutionLabel: "What Proud Leadership Coaching does",
+          painLabel: "What's being left on the table",
+          pain: "When people spend energy fitting in, they have less energy for creativity, innovation, and contribution.",
+          solutionLabel: "What Proud Leadership Coaching cultivates",
           solution:
-            "We develop leaders with human intelligence to build cultures where every person actually thrives.",
+            "We develop leaders who know how to create environments where people can do their best work because they can be themselves.",
           cta: {
-            href: "/education/hi-amplifier/societies",
-            label: "Transform my companies",
+            href: "/education/hi-amplifier/organisations",
+            label: "Transform my organisation",
           },
         },
         {
-          painLabel: "The gap you keep hitting",
-          pain: "You have the DEI intentions. You've run the training. Nothing actually changed.",
-          solutionLabel: "What Proud Leadership Coaching does",
+          painLabel: "The missing piece",
+          pain: "Policies matter. Training matters. But culture changes through people.",
+          solutionLabel: "What Proud Leadership Coaching cultivates",
           solution:
-            "Inclusion doesn't start with policy. It starts with a leader who knows themselves.",
+            "Human Intelligence: the ability to lead with awareness, curiosity, trust, and connection.",
           cta: {
-            href: "/education/hi-amplifier/societies",
-            label: "Transform my companies",
+            href: "/education/hi-amplifier/organisations",
+            label: "Transform my organisation",
           },
         },
         {
-          painLabel: "The business case",
-          pain: "My competitors are outperforming me. The gap isn't technology, budget, or strategy. It's the perspectives in my organisation that do not feel valued.",
-          solutionLabel: "What Proud Leadership Coaching does",
+          painLabel: "The opportunity",
+          pain: "",
+          solutionLabel: "What Proud Leadership Coaching cultivates",
           solution:
-            "The most diverse leadership teams outperform by 39%. Not because of policy, because every voice in the room is actually heard. Proud Co.Lab builds the culture that closes that gap.",
-          source: "McKinsey, Diversity Matters Even More, 2023",
+            "Cultures where talent grows, people stay, and performance follows naturally.",
           cta: {
-            href: "/education/hi-amplifier/societies",
-            label: "Transform my companies",
+            href: "/education/hi-amplifier/organisations",
+            label: "Transform my organisation",
           },
         },
       ],
@@ -131,7 +139,7 @@ export const whyProudContent = {
   headline: "Three Products. One Ecosystem.",
   subheadline: "Why Proud?",
   tagline:
-    "Built for humans. Built for societies. Built for the world they create together.",
+    "Built for humans. Built for organisations. Built for the world they create together.",
   products: [
     {
       number: "01",
@@ -143,13 +151,13 @@ export const whyProudContent = {
     },
     {
       number: "02",
-      title: "Proud Rise",
+      title: "Rise Up Proud",
       image: "/img/smart-discovery.png",
       imageAlt: "Illustration representing personal discovery and growth",
       description:
-        "For the person who knows something needs to change but hasn't had the space, the structure, or the support to act on it. A 6 week coaching programme to discover who you are, align with your calling, and build the financial freedom to live it. For Talent ready to stop surviving their career and start owning it.",
+        "For people ready to stop shrinking and start rising up into the life and versions of themselves they know is possible. A six-week coaching experience focused on unfolding the fullest potential with purpose, confidence, belonging, and meaningful work.",
       href: "/education/hi-amplifier/talent",
-      linkLabel: "Learn more about Proud Rise",
+      linkLabel: "Learn more about Rise Up Proud",
     },
     {
       number: "03",
@@ -157,8 +165,8 @@ export const whyProudContent = {
       image: "/img/proud-leadership-coaching.png",
       imageAlt: "Illustration of inclusive leadership coaching",
       description:
-        "Your competitors are outperforming you. The gap isn't technology, budget, or strategy. It's the perspectives in your organisation that don't feel valued yet. A 12 week programme for organisations ready to perform at their highest potential.",
-      href: "/education/hi-amplifier/societies",
+        "For leaders who want to build teams where people thrive, contribute fully, and grow together. A twelve-week programme rooted in Human Intelligence, emotional awareness, and practical leadership.",
+      href: "/education/hi-amplifier/organisations",
       linkLabel: "Learn more about Proud Leadership Coaching",
     },
     {
@@ -168,7 +176,7 @@ export const whyProudContent = {
       image: "/img/privacy-first-matching.png",
       imageAlt: "Illustration of anonymous skills-based job matching",
       description:
-        "Anonymous profiles. Skills based matching. Minimum bias in the infrastructure. Talent found for what they can do but not filtered out for who they are. Where skills beat stereotypes. Built into every hire.",
+        "A new way to connect talent and organisations. Skills over stereotypes. Human potential over assumptions. Privacy built in from day one.",
       badge: "Coming soon",
     },
   ],
@@ -215,12 +223,13 @@ export const footerContent = {
   productLinks: [
     { href: "/education/hi-amplifier/talent", label: "Proud Rise" },
     {
-      href: "/education/hi-amplifier/societies",
+      href: "/education/hi-amplifier/organisations",
       label: "Leadership Coaching",
     },
     { label: "Job Dating", disabled: true as const },
   ],
-  tagline: "Where skills beat stereotypes.",
+  tagline:
+    "Where skills beat stereotypes. Where people belong. Where growth is real.",
   location: "Paris",
   email: "hello@proudcolab.com",
 } as const;
