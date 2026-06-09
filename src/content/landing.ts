@@ -1,5 +1,6 @@
 export const siteNavLinks = [
   { href: "/", label: "Proud" },
+  { href: "/about", label: "About Us" },
   { href: "/education", label: "Proud Growth Center" },
   {
     label: "Job Dating",
@@ -185,8 +186,8 @@ export const aboutProudContent = {
   image: {
     src: "/img/about-the-team.png",
     alt: "Proud Co.Lab team members",
-    width: 640,
-    height: 520,
+    width: 512,
+    height: 416,
   },
 } as const;
 

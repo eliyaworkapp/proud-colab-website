@@ -31,13 +31,13 @@ export function AboutProudSection() {
           </Button>
         </div>
 
-        <div className="w-full lg:w-1/2">
+        <div className="flex w-full justify-center lg:w-1/2">
           <Image
             src={aboutProudContent.image.src}
             alt={aboutProudContent.image.alt}
             width={aboutProudContent.image.width}
             height={aboutProudContent.image.height}
-            className="mx-auto h-auto w-full max-w-xl lg:max-w-none"
+            className="h-auto w-4/5 max-w-xl lg:max-w-none"
           />
         </div>
       </div>
