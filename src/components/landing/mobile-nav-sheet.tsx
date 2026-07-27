@@ -32,6 +32,10 @@ type MobileNavSheetProps = {
     href: string;
     label: string;
   };
+  extraFooterLink?: {
+    href: string;
+    label: string;
+  };
 };
 
 export function MobileNavSheet({
@@ -43,6 +47,7 @@ export function MobileNavSheet({
     href: "/education",
     label: "Explore Education Center",
   },
+  extraFooterLink,
 }: MobileNavSheetProps) {
   const hiddenClass = menuBreakpoint === "lg" ? "lg:hidden" : "xl:hidden";
 
@@ -179,13 +184,29 @@ export function MobileNavSheet({
           ) : null}
         </nav>
 
-        {footerLink ? (
-          <div className="mt-auto border-t border-proud-navy/10 px-4 py-5">
-            <SheetClose asChild>
-              <Button variant="proud" size="cta" className="w-full" asChild>
-                <Link href={footerLink.href}>{footerLink.label}</Link>
-              </Button>
-            </SheetClose>
+        {extraFooterLink || footerLink ? (
+          <div className="mt-auto flex flex-col gap-3 border-t border-proud-navy/10 px-4 py-5">
+            {extraFooterLink ? (
+              <SheetClose asChild>
+                <Button variant="proud" size="cta" className="w-full" asChild>
+                  <Link href={extraFooterLink.href}>
+                    {extraFooterLink.label}
+                  </Link>
+                </Button>
+              </SheetClose>
+            ) : null}
+            {footerLink ? (
+              <SheetClose asChild>
+                <Button
+                  variant="outline"
+                  size="cta"
+                  className="w-full border-proud-navy bg-proud-navy font-bold uppercase tracking-wide text-proud-gold-accessible hover:bg-proud-navy/90 hover:text-proud-gold-accessible"
+                  asChild
+                >
+                  <Link href={footerLink.href}>{footerLink.label}</Link>
+                </Button>
+              </SheetClose>
+            ) : null}
           </div>
         ) : null}
       </SheetContent>

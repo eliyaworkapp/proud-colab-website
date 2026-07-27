@@ -1,5 +1,6 @@
 import {
   MAILCHIMP_MERGE,
+  MAILCHIMP_NEWSLETTER_TAG,
   MAILCHIMP_SUBMISSION_TAGS,
   type MailchimpFormType,
 } from "@/lib/mailchimp/constants";
@@ -9,6 +10,7 @@ import {
   subscriberHash,
 } from "@/lib/mailchimp/client";
 import { splitFullName } from "@/lib/split-full-name";
+import { riseUpProudFormContent } from "@/content/rise-up-proud";
 
 const COUNTRY_LABELS: Record<string, string> = {
   AU: "Australia",
@@ -45,11 +47,36 @@ type SubscribePayload =
       role: string;
       organisationSize: string;
       challenge?: string;
+    }
+  | {
+      formType: "rise-up-proud";
+      email: string;
+      name: string;
+      country: string;
+      interestTrack: string;
+      organisation?: string;
+      role?: string;
+      hearAbout?: string;
+      linkedin?: string;
+      marketingConsent: boolean;
+      photoConsent: boolean;
     };
 
-function buildMergeFields(
-  payload: SubscribePayload
-): Record<string, string> {
+function getInterestTrackLabel(value: string): string {
+  const match = riseUpProudFormContent.interestTracks.find(
+    (track) => track.value === value
+  );
+  return match?.label ?? value;
+}
+
+function getHearAboutLabel(value: string): string {
+  const match = riseUpProudFormContent.hearAboutOptions.find(
+    (option) => option.value === value
+  );
+  return match?.label ?? value;
+}
+
+function buildMergeFields(payload: SubscribePayload): Record<string, string> {
   const mergeFields: Record<string, string> = {};
 
   if (payload.formType === "contact") {
@@ -61,6 +88,35 @@ function buildMergeFields(
   }
 
   if (payload.formType === "waitlist") {
+    return mergeFields;
+  }
+
+  if (payload.formType === "rise-up-proud") {
+    const { firstName, lastName } = splitFullName(payload.name);
+    mergeFields.FNAME = firstName;
+    if (lastName) mergeFields.LNAME = lastName;
+    mergeFields[MAILCHIMP_MERGE.COUNTRY] =
+      COUNTRY_LABELS[payload.country] ?? payload.country;
+    mergeFields[MAILCHIMP_MERGE.INTEREST_TRACK] = getInterestTrackLabel(
+      payload.interestTrack
+    );
+    if (payload.organisation?.trim()) {
+      mergeFields[MAILCHIMP_MERGE.ORGANISATION] = payload.organisation.trim();
+    }
+    if (payload.role?.trim()) {
+      mergeFields[MAILCHIMP_MERGE.ROLE] = payload.role.trim();
+    }
+    if (payload.hearAbout?.trim()) {
+      mergeFields[MAILCHIMP_MERGE.HEAR_ABOUT] = getHearAboutLabel(
+        payload.hearAbout
+      );
+    }
+    if (payload.linkedin?.trim()) {
+      mergeFields[MAILCHIMP_MERGE.LINKEDIN] = payload.linkedin.trim();
+    }
+    mergeFields[MAILCHIMP_MERGE.PHOTO_CONSENT] = payload.photoConsent
+      ? "Yes"
+      : "No";
     return mergeFields;
   }
 
@@ -83,6 +139,18 @@ function buildMergeFields(
   return mergeFields;
 }
 
+function getTagsForPayload(payload: SubscribePayload): string[] {
+  const tags: string[] = [
+    MAILCHIMP_SUBMISSION_TAGS[payload.formType as MailchimpFormType],
+  ];
+
+  if (payload.formType === "rise-up-proud" && payload.marketingConsent) {
+    tags.push(MAILCHIMP_NEWSLETTER_TAG);
+  }
+
+  return tags;
+}
+
 function isMemberExistsError(body: unknown): boolean {
   return (
     typeof body === "object" &&
@@ -101,7 +169,7 @@ export async function subscribeToMailchimp(
   }
 
   const email = payload.email.trim().toLowerCase();
-  const tag = MAILCHIMP_SUBMISSION_TAGS[payload.formType as MailchimpFormType];
+  const tags = getTagsForPayload(payload);
   const merge_fields = buildMergeFields(payload);
   const hash = subscriberHash(email);
   const memberPath = `/lists/${config.audienceId}/members/${hash}`;
@@ -115,7 +183,7 @@ export async function subscribeToMailchimp(
         email_address: email,
         status: "subscribed",
         merge_fields,
-        tags: [tag],
+        tags,
       }),
     }
   );
@@ -140,7 +208,7 @@ export async function subscribeToMailchimp(
     const tagResult = await mailchimpRequest(config, `${memberPath}/tags`, {
       method: "POST",
       body: JSON.stringify({
-        tags: [{ name: tag, status: "active" }],
+        tags: tags.map((name) => ({ name, status: "active" as const })),
       }),
     });
 

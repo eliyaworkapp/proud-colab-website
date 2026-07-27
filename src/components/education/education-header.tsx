@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/navigation-menu";
 import { MobileNavSheet } from "@/components/landing/mobile-nav-sheet";
 import { SocialNavLink } from "@/components/landing/social-nav-link";
-import { siteNavCta, siteNavLinks, siteSocialLinks } from "@/content/landing";
+import { siteNavConferenceCta, siteNavLinks, siteSocialLinks } from "@/content/landing";
 import { cn } from "@/lib/utils";
 
 function getNavHref(link: (typeof siteNavLinks)[number]): string | undefined {
@@ -128,10 +128,13 @@ export function EducationHeader() {
             <NavigationMenuItem>
               <NavigationMenuLink asChild>
                 <Link
-                  href={siteNavCta.href}
-                  className="rounded-full bg-proud-navy px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-proud-gold-accessible hover:bg-proud-navy/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring lg:text-sm"
+                  href={siteNavConferenceCta.href}
+                  className={cn(
+                    "rounded-full bg-proud-yellow px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-proud-dark-blue hover:bg-proud-yellow/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring lg:text-sm",
+                    pathname === siteNavConferenceCta.href && "ring-2 ring-proud-sage ring-offset-2"
+                  )}
                 >
-                  {siteNavCta.label}
+                  {siteNavConferenceCta.label}
                 </Link>
               </NavigationMenuLink>
             </NavigationMenuItem>
@@ -144,8 +147,8 @@ export function EducationHeader() {
           activeHref={pathname}
           menuBreakpoint="lg"
           footerLink={{
-            href: siteNavCta.href,
-            label: siteNavCta.label,
+            href: siteNavConferenceCta.href,
+            label: siteNavConferenceCta.label,
           }}
         />
       </div>
