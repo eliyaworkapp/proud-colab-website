@@ -8,10 +8,25 @@ const FORM_TYPES = new Set<MailchimpFormType>([
   "talent",
   "organisation",
   "waitlist",
+  "rise-up-proud",
 ]);
+
+const INTEREST_TRACKS = new Set(["leadership", "talent"]);
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
+}
+
+function isBoolean(value: unknown): value is boolean {
+  return typeof value === "boolean";
+}
+
+function optionalString(body: object, key: string): string | undefined {
+  if (!(key in body)) return undefined;
+  const value = (body as Record<string, unknown>)[key];
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : undefined;
 }
 
 export async function POST(request: Request) {
@@ -28,7 +43,10 @@ export async function POST(request: Request) {
 
   const { formType } = body as { formType: unknown };
 
-  if (!isNonEmptyString(formType) || !FORM_TYPES.has(formType as MailchimpFormType)) {
+  if (
+    !isNonEmptyString(formType) ||
+    !FORM_TYPES.has(formType as MailchimpFormType)
+  ) {
     return NextResponse.json({ error: "Invalid form type" }, { status: 400 });
   }
 
@@ -38,7 +56,10 @@ export async function POST(request: Request) {
       : null;
 
   if (!email || !email.includes("@")) {
-    return NextResponse.json({ error: "Valid email is required" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Valid email is required" },
+      { status: 400 }
+    );
   }
 
   let payload;
@@ -88,6 +109,60 @@ export async function POST(request: Request) {
       firstName,
       reason,
       country,
+    };
+  } else if (formType === "rise-up-proud") {
+    const name =
+      "name" in body && isNonEmptyString((body as { name: unknown }).name)
+        ? (body as { name: string }).name
+        : null;
+    const country =
+      "country" in body &&
+      isNonEmptyString((body as { country: unknown }).country)
+        ? (body as { country: string }).country
+        : null;
+    const interestTrack =
+      "interestTrack" in body &&
+      isNonEmptyString((body as { interestTrack: unknown }).interestTrack)
+        ? (body as { interestTrack: string }).interestTrack
+        : null;
+    const conferenceConsent =
+      "conferenceConsent" in body &&
+      isBoolean((body as { conferenceConsent: unknown }).conferenceConsent)
+        ? (body as { conferenceConsent: boolean }).conferenceConsent
+        : false;
+    const marketingConsent =
+      "marketingConsent" in body &&
+      isBoolean((body as { marketingConsent: unknown }).marketingConsent)
+        ? (body as { marketingConsent: boolean }).marketingConsent
+        : false;
+    const photoConsent =
+      "photoConsent" in body &&
+      isBoolean((body as { photoConsent: unknown }).photoConsent)
+        ? (body as { photoConsent: boolean }).photoConsent
+        : false;
+
+    if (
+      !name ||
+      !country ||
+      !interestTrack ||
+      !INTEREST_TRACKS.has(interestTrack) ||
+      !conferenceConsent
+    ) {
+      return NextResponse.json({ error: "Missing fields" }, { status: 400 });
+    }
+
+    payload = {
+      formType: "rise-up-proud" as const,
+      email,
+      name,
+      country,
+      interestTrack,
+      organisation: optionalString(body, "organisation"),
+      role: optionalString(body, "role"),
+      hearAbout: optionalString(body, "hearAbout"),
+      linkedin: optionalString(body, "linkedin"),
+      marketingConsent,
+      photoConsent,
     };
   } else {
     const firstName =

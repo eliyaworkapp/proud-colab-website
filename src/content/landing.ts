@@ -27,6 +27,11 @@ export const siteNavCta = {
   label: "Ready to rise up!",
 } as const;
 
+export const siteNavConferenceCta = {
+  href: "/rise-up-proud",
+  label: "Sign up for the conference",
+} as const;
+
 export const heroContent = {
   headline:
     "Feel at home, at work. Bring your authentic self to work and rise up to your highest potential",
