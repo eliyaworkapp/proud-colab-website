@@ -16,6 +16,7 @@ import {
   organisationSizeOptions,
   talentWaitlistReasons,
 } from "@/content/education";
+import { countryOptions } from "@/content/countries";
 
 const inputClass =
   "min-h-11 w-full rounded-lg border border-proud-navy/20 bg-white px-4 py-2.5 text-base text-proud-navy outline-none transition-colors placeholder:text-proud-placeholder focus-visible:border-proud-sage focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring sm:text-sm";
@@ -24,15 +25,6 @@ const labelClass = "mb-1.5 text-sm font-semibold text-proud-navy";
 
 const selectTriggerClass =
   "h-11 w-full min-h-11 border-proud-navy/20 bg-white text-proud-navy shadow-xs focus-visible:border-proud-sage focus-visible:ring-[3px] focus-visible:ring-proud-focus-ring data-[placeholder]:text-proud-placeholder";
-
-const countryOptions = [
-  { value: "AU", label: "Australia" },
-  { value: "NZ", label: "New Zealand" },
-  { value: "US", label: "United States" },
-  { value: "GB", label: "United Kingdom" },
-  { value: "FR", label: "France" },
-  { value: "OTHER", label: "Other" },
-] as const;
 
 type WaitlistVariant = "talent" | "organisation";
 

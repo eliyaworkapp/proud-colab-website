@@ -23,8 +23,14 @@ A submission from the education organisations waitlist form (organisation reserv
 _Avoid_: Organisation application, B2B lead
 
 **Rise Up Proud conference signup**:
-A submission from the Rise Up Proud conference signup page (`/rise-up-proud`). Tag: `rise-up-proud-signup`. Marketing opt-in also applies tag `newsletter-opt-in`.
+A submission from the Rise Up Proud conference signup page (`/rise-up-proud`). Tag: `rise-up-proud-signup`. Marketing opt-in also applies tag `newsletter-opt-in`. After a successful Mailchimp save, Resend sends a confirmation email (signup still succeeds if the email fails).
 _Avoid_: Event registration (too generic), webinar signup
+
+### Resend
+
+**Confirmation email**:
+Transactional email sent via Resend when someone completes the Rise Up Proud signup. Uses `RESEND_API_KEY` and `RESEND_FROM_EMAIL`. Separate from Mailchimp marketing.
+_Avoid_: Newsletter, campaign (those stay in Mailchimp)
 
 ### Mailchimp
 

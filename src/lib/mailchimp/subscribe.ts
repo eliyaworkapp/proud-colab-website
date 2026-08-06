@@ -10,16 +10,8 @@ import {
   subscriberHash,
 } from "@/lib/mailchimp/client";
 import { splitFullName } from "@/lib/split-full-name";
+import { countryLabelByCode } from "@/content/countries";
 import { riseUpProudFormContent } from "@/content/rise-up-proud";
-
-const COUNTRY_LABELS: Record<string, string> = {
-  AU: "Australia",
-  NZ: "New Zealand",
-  US: "United States",
-  GB: "United Kingdom",
-  FR: "France",
-  OTHER: "Other",
-};
 
 type SubscribePayload =
   | {
@@ -96,7 +88,7 @@ function buildMergeFields(payload: SubscribePayload): Record<string, string> {
     mergeFields.FNAME = firstName;
     if (lastName) mergeFields.LNAME = lastName;
     mergeFields[MAILCHIMP_MERGE.COUNTRY] =
-      COUNTRY_LABELS[payload.country] ?? payload.country;
+      countryLabelByCode[payload.country] ?? payload.country;
     mergeFields[MAILCHIMP_MERGE.INTEREST_TRACK] = getInterestTrackLabel(
       payload.interestTrack
     );
@@ -125,7 +117,7 @@ function buildMergeFields(payload: SubscribePayload): Record<string, string> {
   if (payload.formType === "talent") {
     mergeFields[MAILCHIMP_MERGE.REASON] = payload.reason;
     mergeFields[MAILCHIMP_MERGE.COUNTRY] =
-      COUNTRY_LABELS[payload.country] ?? payload.country;
+      countryLabelByCode[payload.country] ?? payload.country;
     return mergeFields;
   }
 
