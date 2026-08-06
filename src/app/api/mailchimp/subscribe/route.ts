@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import type { MailchimpFormType } from "@/lib/mailchimp/constants";
 import { subscribeToMailchimp } from "@/lib/mailchimp/subscribe";
+import { sendRiseUpProudConfirmationEmail } from "@/lib/resend/rise-up-proud-confirmation";
 
 const FORM_TYPES = new Set<MailchimpFormType>([
   "contact",
@@ -213,6 +214,20 @@ export async function POST(request: Request) {
       { error: "Unable to save your details. Please try again later." },
       { status }
     );
+  }
+
+  if (payload.formType === "rise-up-proud") {
+    const emailResult = await sendRiseUpProudConfirmationEmail({
+      email: payload.email,
+      name: payload.name,
+    });
+
+    if (!emailResult.ok) {
+      console.error(
+        "[rise-up-proud] Confirmation email not sent:",
+        emailResult.reason
+      );
+    }
   }
 
   return NextResponse.json({ ok: true });
