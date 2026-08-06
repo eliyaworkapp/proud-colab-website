@@ -1,3 +1,5 @@
+import { countryOptions } from "@/content/countries";
+
 export const riseUpProudPageContent = {
   metadata: {
     title: "Rise Up Proud Conference | Proud Co.Lab",
@@ -44,14 +46,7 @@ export const riseUpProudFormContent = {
     { value: "email", label: "Email" },
     { value: "other", label: "Other" },
   ],
-  countries: [
-    { value: "AU", label: "Australia" },
-    { value: "NZ", label: "New Zealand" },
-    { value: "US", label: "United States" },
-    { value: "GB", label: "United Kingdom" },
-    { value: "FR", label: "France" },
-    { value: "OTHER", label: "Other" },
-  ],
+  countries: countryOptions,
   consents: {
     conference:
       "I consent to PROUD Co.Lab contacting me about this conference and related coaching programmes.",
