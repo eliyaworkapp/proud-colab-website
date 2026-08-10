@@ -2,15 +2,20 @@ import { countryOptions } from "@/content/countries";
 
 export const riseUpProudPageContent = {
   metadata: {
-    title: "Rise Up Proud Conference | Proud Co.Lab",
+    title: "Rise Up Proud | Proud Co.Lab",
     description:
-      "Sign up for the free Rise Up Proud live conference — Leadership and Talent coaching tracks from Proud Co.Lab.",
+      "A free workshop for your next chapter — join Kayleb and Lucy Vittrup to reconnect with your purpose.",
   },
-  eyebrow: "Free live event",
-  headline: "Rise Up Proud Conference",
-  subheadline:
-    "Join us for a free live conference and discover Leadership Coaching for organisations or Talent Coaching for individuals.",
-  body: "Reserve your place below. We’ll send confirmation, the Zoom link, and your certificate details to your email.",
+  title: "Rise up Proud",
+  tagline: "A Free Workshop for Your Next Chapter",
+  paragraphs: [
+    "If you’ve ever felt like you’re thriving on the surface but quietly struggling underneath, you’re not alone.",
+    "I’ve been there. Years of building, creating, pushing forward and then I hit a wall. Everything looked good externally. Internally? I was burning out, disconnected, losing touch with who I actually was. It was painful.",
+    "Then I chose myself and tried & tested many different tools. My holistic coach Lucy Vittrup helped me find my purpose, that’s when everything changed.",
+    "Rise Up Proud is a free workshop to help you rediscover your spark. Join me + Lucy Vittrup (25+ years coaching experience) for an honest conversation about reconnecting with your purpose and charting a path toward work and life that actually serves you.",
+  ],
+  signature: "Kayleb 🌻",
+  cta: "Save your spot",
 } as const;
 
 export const riseUpProudFormContent = {
@@ -70,7 +75,7 @@ export const riseUpProudFormContent = {
     headline: "You're signed up.",
     body: "Check your inbox for confirmation and event details.",
   },
-  submit: "Sign up for the conference",
+  submit: "Save your spot",
   submitError:
     "We couldn't complete your signup. Please try again in a moment.",
 } as const;
