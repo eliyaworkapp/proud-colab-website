@@ -33,7 +33,7 @@ export default function RiseUpProudSignupPage() {
           <Button
             variant="proud"
             size="cta"
-            className="mt-6 h-auto min-h-11"
+            className="mt-6 h-auto min-h-11 lg:hidden"
             asChild
           >
             <a href="#rise-up-proud-signup">{cta}</a>
