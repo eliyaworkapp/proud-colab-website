@@ -5,6 +5,7 @@ import {
   Eyebrow,
   SectionHeadline,
 } from "@/components/education/education-ui";
+import { Button } from "@/components/ui/button";
 import { riseUpProudPageContent } from "@/content/rise-up-proud";
 
 export const metadata: Metadata = {
@@ -13,22 +14,34 @@ export const metadata: Metadata = {
 };
 
 export default function RiseUpProudSignupPage() {
-  const { eyebrow, headline, subheadline, body } = riseUpProudPageContent;
+  const { title, tagline, paragraphs, signature, cta } = riseUpProudPageContent;
 
   return (
     <EducationSection tone="cream">
       <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start lg:gap-12">
         <div>
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <SectionHeadline className="mt-3">{headline}</SectionHeadline>
-          <p className="mt-4 text-sm leading-relaxed text-proud-text-muted sm:text-base">
-            {subheadline}
+          <SectionHeadline>{title}</SectionHeadline>
+          <Eyebrow className="mt-3">{tagline}</Eyebrow>
+          <div className="mt-5 space-y-4 text-sm leading-relaxed text-proud-text-muted sm:text-base">
+            {paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <p className="mt-6 text-base font-semibold text-proud-navy sm:text-lg">
+            {signature}
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-proud-text-muted sm:text-base">
-            {body}
-          </p>
+          <Button
+            variant="proud"
+            size="cta"
+            className="mt-6 h-auto min-h-11"
+            asChild
+          >
+            <a href="#rise-up-proud-signup">{cta}</a>
+          </Button>
         </div>
-        <RiseUpProudSignupForm />
+        <div id="rise-up-proud-signup">
+          <RiseUpProudSignupForm />
+        </div>
       </div>
     </EducationSection>
   );
