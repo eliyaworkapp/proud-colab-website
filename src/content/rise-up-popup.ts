@@ -1,16 +1,22 @@
 export const riseUpPopupContent = {
-  dialogTitle: "Rise Up Proud Conference",
-  brandingAlt: "Rise Up Workshop by PROUD Co.Lab",
+  dialogTitle: "Rise Up Proud Workshop",
+  lockupSrc: "/img/rise-up-workshop.svg",
+  lockupAlt: "PROUD Co.Lab Rise Up Workshop — free workshop",
+  illustrationSrc: "/img/talent.png",
   illustrationAlt:
-    "Person stepping out of a box holding a Pride flag at the Rise Up conference",
-  headline: {
-    accentStart: "Transform",
-    middle: "your personal and",
-    accentEnd: "professional life",
-  },
-  subheadline: "It's time to stop shrinking to fit in at work!",
-  cta: "Sign up!",
+    "Person stepping out of a box with pride, ready to rise up",
+  headlineLines: [
+    { lead: "TRANSFORM", emphasis: "YOUR" },
+    { lead: "PERSONAL AND", emphasis: null },
+    { lead: "PROFESSIONAL", emphasis: "LIFE" },
+  ],
+  subheadlineLines: [
+    "It's time to stop shrinking",
+    "to fit in at work!",
+  ],
+  cta: "SIGN UP!",
+  flowerSrc: "/img/proud-leadership-coaching.png",
+  flowerAlt: "",
   meta: "Live webinar 25th August",
-  freeLabel: "FREE",
   href: "/rise-up-proud",
 } as const;

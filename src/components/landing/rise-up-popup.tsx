@@ -18,32 +18,6 @@ import {
 
 const OPEN_DELAY_MS = 400;
 
-function FreeBadge() {
-  return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute top-3 right-12 z-10 flex size-16 items-center justify-center sm:top-4 sm:right-14 sm:size-20"
-    >
-      <div className="absolute inset-0 bg-proud-yellow [mask-image:url('/img/star.png')] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]" />
-      <span className="relative text-[0.65rem] font-extrabold uppercase tracking-tight text-proud-navy sm:text-xs">
-        {riseUpPopupContent.freeLabel}
-      </span>
-    </div>
-  );
-}
-
-function ConferenceIllustration({ className }: { className?: string }) {
-  return (
-    <Image
-      src="/img/rise-up-conference.png"
-      alt={riseUpPopupContent.illustrationAlt}
-      width={1024}
-      height={1024}
-      className={className}
-    />
-  );
-}
-
 export function RiseUpPopup() {
   const [open, setOpen] = useState(false);
 
@@ -66,67 +40,101 @@ export function RiseUpPopup() {
     setOpen(false);
   }
 
-  const { headline } = riseUpPopupContent;
-
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent
         overlayClassName="z-[60]"
-        className="z-[60] max-w-4xl gap-0 overflow-hidden rounded-3xl border-proud-navy/10 bg-proud-light-blue p-0 shadow-2xl sm:max-w-4xl"
+        closeButtonClassName="right-3 top-3 rounded-full bg-white/70 p-1.5 text-proud-navy opacity-100"
+        className="z-[60] max-w-3xl gap-0 overflow-hidden rounded-2xl border-proud-navy/10 bg-proud-riseup-bg p-0 shadow-2xl sm:max-w-2xl lg:max-w-[44rem]"
       >
-        <FreeBadge />
+        <div className="max-h-[92vh] overflow-y-auto px-3 py-3 sm:px-4 sm:py-4 lg:px-5 lg:py-5">
+          <img
+            src={riseUpPopupContent.lockupSrc}
+            alt={riseUpPopupContent.lockupAlt}
+            className="mx-auto block h-auto w-full max-w-[20rem] sm:max-w-[28rem] lg:max-w-[min(100%,30rem)]"
+          />
 
-        <div className="grid max-h-[calc(100vh-2rem)] overflow-y-auto lg:max-h-[min(90vh,44rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:overflow-hidden">
-          <div className="flex flex-col gap-4 p-6 pb-8 sm:p-8 lg:justify-center">
-            <Image
-              src="/img/rise-up-branding.png"
-              alt={riseUpPopupContent.brandingAlt}
-              width={320}
-              height={120}
-              className="h-auto w-full max-w-[16rem] sm:max-w-[18rem]"
-              priority
-            />
+          <div className="mt-2 grid gap-3 lg:mt-3 lg:grid-cols-[2fr_3.5fr] lg:gap-x-4 lg:gap-y-0">
+            <div className="flex flex-col lg:min-h-[23rem] lg:justify-between">
+              <div className="lg:hidden">
+                <Image
+                  src={riseUpPopupContent.illustrationSrc}
+                  alt={riseUpPopupContent.illustrationAlt}
+                  width={484}
+                  height={504}
+                  className="mx-auto h-auto w-full max-w-[24rem] sm:max-w-[26rem]"
+                />
+              </div>
 
-            <div className="lg:hidden">
-              <ConferenceIllustration className="mx-auto h-auto w-full max-w-sm" />
+              <DialogTitle className="sr-only">
+                {riseUpPopupContent.dialogTitle}
+              </DialogTitle>
+
+              <div>
+                <div className="space-y-0.5 text-xl font-extrabold uppercase leading-[1.1] tracking-tight text-proud-orange sm:text-2xl lg:text-[1.65rem]">
+                  {riseUpPopupContent.headlineLines.map((line) => (
+                    <p key={line.lead}>
+                      {line.lead}
+                      {line.emphasis ? (
+                        <>
+                          {" "}
+                          <em className="font-extrabold italic">
+                            {line.emphasis}
+                          </em>
+                        </>
+                      ) : null}
+                    </p>
+                  ))}
+                </div>
+
+                <DialogDescription asChild>
+                  <div className="mt-2 text-base italic leading-snug text-proud-navy lg:mt-2.5 lg:text-[1.05rem]">
+                    {riseUpPopupContent.subheadlineLines.map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
+                  </div>
+                </DialogDescription>
+              </div>
+
+              <div className="mt-4 lg:mt-0">
+                <div className="flex items-end gap-2 sm:gap-3">
+                  <Button
+                    variant="proud"
+                    size="cta"
+                    className="shrink-0"
+                    asChild
+                  >
+                    <Link
+                      href={riseUpPopupContent.href}
+                      onClick={handleCtaClick}
+                    >
+                      {riseUpPopupContent.cta}
+                    </Link>
+                  </Button>
+                  <img
+                    src={riseUpPopupContent.flowerSrc}
+                    alt={riseUpPopupContent.flowerAlt}
+                    width={122}
+                    height={150}
+                    aria-hidden={riseUpPopupContent.flowerAlt === ""}
+                    className="h-14 w-auto shrink-0 object-contain sm:h-16 lg:h-[3.75rem]"
+                  />
+                </div>
+                <p className="mt-1.5 text-sm font-semibold text-proud-navy lg:text-[0.95rem]">
+                  {riseUpPopupContent.meta}
+                </p>
+              </div>
             </div>
 
-            <DialogTitle className="sr-only">
-              {riseUpPopupContent.dialogTitle}
-            </DialogTitle>
-
-            <p className="text-xl font-extrabold uppercase leading-tight tracking-tight text-proud-navy sm:text-2xl">
-              <span className="text-proud-orange">{headline.accentStart}</span>{" "}
-              <span className="text-proud-gold">{headline.middle}</span>{" "}
-              <span className="text-proud-orange">{headline.accentEnd}</span>
-            </p>
-
-            <DialogDescription className="text-base italic text-proud-navy sm:text-lg">
-              {riseUpPopupContent.subheadline}
-            </DialogDescription>
-
-            <div className="mt-2 flex flex-col gap-2">
-              <Button
-                variant="proud"
-                size="cta"
-                className="w-full sm:w-auto"
-                asChild
-              >
-                <Link
-                  href={riseUpPopupContent.href}
-                  onClick={handleCtaClick}
-                >
-                  {riseUpPopupContent.cta}
-                </Link>
-              </Button>
-              <p className="text-sm font-medium text-proud-navy">
-                {riseUpPopupContent.meta}
-              </p>
+            <div className="hidden lg:flex lg:items-end lg:justify-end lg:-mb-2 lg:-mr-2">
+              <Image
+                src={riseUpPopupContent.illustrationSrc}
+                alt={riseUpPopupContent.illustrationAlt}
+                width={484}
+                height={504}
+                className="h-auto w-full max-h-[min(28rem,58vh)] object-contain object-bottom"
+              />
             </div>
-          </div>
-
-          <div className="relative hidden min-h-0 bg-proud-mint/40 lg:block">
-            <ConferenceIllustration className="h-full w-full object-cover object-center" />
           </div>
         </div>
       </DialogContent>

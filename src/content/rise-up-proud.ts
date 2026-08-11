@@ -53,8 +53,8 @@ export const riseUpProudFormContent = {
   ],
   countries: countryOptions,
   consents: {
-    conference:
-      "I consent to PROUD Co.Lab contacting me about this conference and related coaching programmes.",
+    workshop:
+      "I consent to PROUD Co.Lab contacting me about this workshop and related coaching programmes.",
     marketing:
       "I consent to receiving PROUD’s newsletter and marketing emails.",
     photo:
@@ -68,8 +68,8 @@ export const riseUpProudFormContent = {
   validation: {
     country: "Please select your country.",
     interestTrack: "Please select an interest track.",
-    conferenceConsent:
-      "Please consent to being contacted about this conference to continue.",
+    workshopConsent:
+      "Please consent to being contacted about this workshop to continue.",
   },
   success: {
     headline: "You're signed up.",

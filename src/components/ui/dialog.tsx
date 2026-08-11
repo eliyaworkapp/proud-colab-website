@@ -51,10 +51,12 @@ function DialogContent({
   children,
   showCloseButton = true,
   overlayClassName,
+  closeButtonClassName,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
   overlayClassName?: string;
+  closeButtonClassName?: string;
 }) {
   return (
     <DialogPortal>
@@ -69,7 +71,12 @@ function DialogContent({
       >
         {children}
         {showCloseButton ? (
-          <DialogPrimitive.Close className="absolute top-4 right-4 rounded-md p-1 text-proud-text-subtle opacity-80 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-proud-focus-ring focus-visible:ring-offset-2 disabled:pointer-events-none">
+          <DialogPrimitive.Close
+            className={cn(
+              "absolute top-4 right-4 rounded-md p-1 text-proud-text-subtle opacity-80 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-proud-focus-ring focus-visible:ring-offset-2 disabled:pointer-events-none",
+              closeButtonClassName
+            )}
+          >
             <XIcon className="size-5" aria-hidden />
             <span className="sr-only">Close</span>
           </DialogPrimitive.Close>

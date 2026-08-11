@@ -27,9 +27,9 @@ export const siteNavCta = {
   label: "Ready to rise up!",
 } as const;
 
-export const siteNavConferenceCta = {
+export const siteNavWorkshopCta = {
   href: "/rise-up-proud",
-  label: "Sign up for the conference",
+  label: "Sign up for the workshop",
 } as const;
 
 export const heroContent = {
