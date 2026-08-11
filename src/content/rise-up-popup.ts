@@ -6,17 +6,16 @@ export const riseUpPopupContent = {
   illustrationAlt:
     "Person stepping out of a box with pride, ready to rise up",
   headlineLines: [
-    { lead: "TRANSFORM", emphasis: "YOUR" },
-    { lead: "PERSONAL AND", emphasis: null },
-    { lead: "PROFESSIONAL", emphasis: "LIFE" },
+    { lead: "Thriving on the surface but quietly", emphasis: null },
+    { lead: "struggling underneath?", emphasis: null },
+    { lead: "You're not alone.", emphasis: "I've been there too." },
   ],
   subheadlineLines: [
-    "It's time to stop shrinking",
-    "to fit in at work!",
+    "Rise Up Proud is a free workshop",
+    "to help you rediscover your spark.",
   ],
-  cta: "SIGN UP!",
+  cta: "Save your spot",
   flowerSrc: "/img/proud-leadership-coaching.png",
   flowerAlt: "",
-  meta: "Live webinar 25th August",
   href: "/rise-up-proud",
 } as const;

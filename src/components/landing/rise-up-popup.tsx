@@ -45,7 +45,7 @@ export function RiseUpPopup() {
       <DialogContent
         overlayClassName="z-[60]"
         closeButtonClassName="right-3 top-3 rounded-full bg-white/70 p-1.5 text-proud-navy opacity-100"
-        className="z-[60] max-w-3xl gap-0 overflow-hidden rounded-2xl border-proud-navy/10 bg-proud-riseup-bg p-0 shadow-2xl sm:max-w-2xl lg:max-w-[44rem]"
+        className="z-[60] max-w-[42rem] gap-0 overflow-hidden rounded-2xl border-proud-navy/10 bg-proud-riseup-bg p-0 shadow-2xl sm:max-w-[48rem] lg:max-w-[52rem]"
       >
         <div className="max-h-[92vh] overflow-y-auto px-3 py-3 sm:px-4 sm:py-4 lg:px-5 lg:py-5">
           <img
@@ -54,7 +54,7 @@ export function RiseUpPopup() {
             className="mx-auto block h-auto w-full max-w-[20rem] sm:max-w-[28rem] lg:max-w-[min(100%,30rem)]"
           />
 
-          <div className="mt-2 grid gap-3 lg:mt-3 lg:grid-cols-[2fr_3.5fr] lg:gap-x-4 lg:gap-y-0">
+          <div className="mt-2 grid gap-3 lg:mt-3 lg:grid-cols-[2.5fr_3fr] lg:gap-x-5 lg:gap-y-0">
             <div className="flex flex-col lg:min-h-[23rem] lg:justify-between">
               <div className="lg:hidden">
                 <Image
@@ -120,9 +120,6 @@ export function RiseUpPopup() {
                     className="h-14 w-auto shrink-0 object-contain sm:h-16 lg:h-[3.75rem]"
                   />
                 </div>
-                <p className="mt-1.5 text-sm font-semibold text-proud-navy lg:text-[0.95rem]">
-                  {riseUpPopupContent.meta}
-                </p>
               </div>
             </div>
 
