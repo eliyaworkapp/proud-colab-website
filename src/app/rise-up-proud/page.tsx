@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { RiseUpProudSignupForm } from "@/components/rise-up-proud/signup-form";
+import { MarkRiseUpCtaAnswered } from "@/components/rise-up-proud/mark-cta-answered";
 import {
   EducationSection,
   Eyebrow,
@@ -18,6 +19,7 @@ export default function RiseUpProudSignupPage() {
 
   return (
     <EducationSection tone="cream">
+      <MarkRiseUpCtaAnswered />
       <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start lg:gap-12">
         <div>
           <SectionHeadline>{title}</SectionHeadline>

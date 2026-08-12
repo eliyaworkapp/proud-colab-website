@@ -143,7 +143,7 @@ export function RiseUpProudSignupForm({ className }: { className?: string }) {
   const [country, setCountry] = useState("");
   const [interestTrack, setInterestTrack] = useState("");
   const [hearAbout, setHearAbout] = useState("");
-  const [conferenceConsent, setConferenceConsent] = useState(false);
+  const [workshopConsent, setWorkshopConsent] = useState(false);
   const [marketingConsent, setMarketingConsent] = useState(false);
   const [photoConsent, setPhotoConsent] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -156,8 +156,8 @@ export function RiseUpProudSignupForm({ className }: { className?: string }) {
     const errors: Record<string, string> = {};
     if (!country) errors.country = copy.validation.country;
     if (!interestTrack) errors.interestTrack = copy.validation.interestTrack;
-    if (!conferenceConsent) {
-      errors.conferenceConsent = copy.validation.conferenceConsent;
+    if (!workshopConsent) {
+      errors.workshopConsent = copy.validation.workshopConsent;
     }
 
     if (Object.keys(errors).length > 0) {
@@ -184,7 +184,7 @@ export function RiseUpProudSignupForm({ className }: { className?: string }) {
       role: showLeadershipFields ? data.get("role") || undefined : undefined,
       hearAbout: hearAbout || undefined,
       linkedin: data.get("linkedin") || undefined,
-      conferenceConsent,
+      conferenceConsent: workshopConsent,
       marketingConsent,
       photoConsent,
     };
@@ -378,19 +378,19 @@ export function RiseUpProudSignupForm({ className }: { className?: string }) {
       <fieldset className="mt-8 space-y-4">
         <legend className="sr-only">Consent</legend>
         <ConsentRow
-          id="rup-conference-consent"
-          checked={conferenceConsent}
+          id="rup-workshop-consent"
+          checked={workshopConsent}
           onCheckedChange={(checked) => {
-            setConferenceConsent(checked);
+            setWorkshopConsent(checked);
             setFieldErrors((prev) => {
               const next = { ...prev };
-              delete next.conferenceConsent;
+              delete next.workshopConsent;
               return next;
             });
           }}
-          label={copy.consents.conference}
+          label={copy.consents.workshop}
           required
-          error={fieldErrors.conferenceConsent}
+          error={fieldErrors.workshopConsent}
         />
         <ConsentRow
           id="rup-marketing-consent"
